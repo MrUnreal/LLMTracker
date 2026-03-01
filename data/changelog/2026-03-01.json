@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-03-01T18:04:21.870165+00:00",
+  "changes": [
+    {
+      "model_id": "opengvlab/internvl3-78b",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.15,
+        "output_per_million": 0.6
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-03-01T18:04:21.867665+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 1,
+    "other_changes": 0
+  }
+}
