@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-03-10T00:10:33.240056+00:00",
+  "changes": [
+    {
+      "model_id": "qwen/qwen3-next-80b-a3b-instruct",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 262144,
+      "new_value": 131072,
+      "percent_change": -50.0,
+      "detected_at": "2026-03-10T00:10:33.237745+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 0,
+    "other_changes": 1
+  }
+}
