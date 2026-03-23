@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-03-23T00:15:58.192683+00:00",
+  "changes": [
+    {
+      "model_id": "allenai/molmo-2-8b",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.2,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-03-23T00:15:58.189835+00:00"
+    },
+    {
+      "model_id": "allenai/olmo-3-7b-instruct",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-03-23T00:15:58.189835+00:00"
+    },
+    {
+      "model_id": "allenai/olmo-3-7b-think",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.12,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-03-23T00:15:58.189835+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 3,
+    "other_changes": 0
+  }
+}
