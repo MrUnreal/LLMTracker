@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-04-15T00:23:02.114952+00:00",
+  "changes": [
+    {
+      "model_id": "inception/mercury-coder",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.25,
+        "output_per_million": 0.75
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-04-15T00:23:02.112294+00:00"
+    },
+    {
+      "model_id": "inception/mercury",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.25,
+        "output_per_million": 0.75
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-04-15T00:23:02.112294+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 2,
+    "other_changes": 0
+  }
+}
