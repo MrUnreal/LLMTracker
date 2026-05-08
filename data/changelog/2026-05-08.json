@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-05-08T00:26:31.782286+00:00",
+  "changes": [
+    {
+      "model_id": "nvidia/llama-3.1-nemotron-70b-instruct",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 1.2,
+        "output_per_million": 1.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-05-08T00:26:31.779742+00:00"
+    },
+    {
+      "model_id": "mistralai/mixtral-8x7b-instruct",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.54,
+        "output_per_million": 0.54
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-05-08T00:26:31.779742+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 2,
+    "other_changes": 0
+  }
+}
