@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-05-28T00:29:52.350033+00:00",
+  "changes": [
+    {
+      "model_id": "minimax/minimax-m2.5:free",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 204800,
+      "new_value": 262144,
+      "percent_change": 28.0,
+      "detected_at": "2026-05-28T00:29:52.347723+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 0,
+    "price_decreases": 0,
+    "new_models": 0,
+    "removed_models": 0,
+    "other_changes": 1
+  }
+}
