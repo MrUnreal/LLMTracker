@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-08-01T01:59:55.763040+00:00",
+  "changes": [
+    {
+      "model_id": "moonshotai/kimi-k2.6",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.589,
+      "new_value": 0.6,
+      "percent_change": 1.87,
+      "detected_at": "2026-08-01T01:59:55.759669+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.6",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 2.48,
+      "new_value": 3.41,
+      "percent_change": 37.5,
+      "detected_at": "2026-08-01T01:59:55.759669+00:00"
+    },
+    {
+      "model_id": "thinkingmachines/inkling-small",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.58,
+      "new_value": 0.5,
+      "percent_change": -13.79,
+      "detected_at": "2026-08-01T01:59:55.759669+00:00"
+    },
+    {
+      "model_id": "thinkingmachines/inkling-small",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 1.44,
+      "new_value": 1.2,
+      "percent_change": -16.67,
+      "detected_at": "2026-08-01T01:59:55.759669+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-coder-30b-a3b-instruct",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.27,
+      "new_value": 0.28,
+      "percent_change": 3.7,
+      "detected_at": "2026-08-01T01:59:55.759669+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 3,
+    "price_decreases": 2,
+    "new_models": 0,
+    "removed_models": 0,
+    "other_changes": 0
+  }
+}
