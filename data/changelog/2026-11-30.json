@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-11-30T05:20:00.669852+00:00",
+  "changes": [
+    {
+      "model_id": "nvidia/nemotron-3.5-content-safety",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.2,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "minimax/minimax-m3.1-flash",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.15,
+      "percent_change": 100.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "minimax/minimax-m3.1-flash",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.3,
+      "new_value": 0.6,
+      "percent_change": 100.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "~deepseek/deepseek-v4-flash-latest",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0453,
+      "new_value": 0.0456,
+      "percent_change": 0.66,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "~deepseek/deepseek-v4-flash-latest",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.136,
+      "new_value": 0.27,
+      "percent_change": 98.53,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "tencent/hy3",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0825,
+      "new_value": 0.132,
+      "percent_change": 60.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "tencent/hy3",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.33,
+      "new_value": 0.528,
+      "percent_change": 60.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "tencent/hy4-preview",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.7506,
+      "new_value": 0.834,
+      "percent_change": 11.11,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "tencent/hy4-preview",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 2.2509,
+      "new_value": 2.501,
+      "percent_change": 11.11,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.5-9b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.085,
+      "percent_change": 13.33,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.5-9b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.111,
+      "new_value": 0.125,
+      "percent_change": 12.61,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.7",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.6,
+      "new_value": 0.4,
+      "percent_change": -33.33,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.7",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 2.2,
+      "new_value": 1.75,
+      "percent_change": -20.45,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-pro",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.89,
+      "new_value": 0.8882,
+      "percent_change": -0.2,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.3-flash",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.15,
+      "new_value": 0.105,
+      "percent_change": -30.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.3-flash",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.5,
+      "new_value": 0.34,
+      "percent_change": -32.0,
+      "detected_at": "2026-11-30T05:20:00.664274+00:00"
+    }
+  ],
+  "summary": {
+    "price_increases": 10,
+    "price_decreases": 5,
+    "new_models": 0,
+    "removed_models": 1,
+    "other_changes": 0
+  }
+}
