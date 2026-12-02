@@ -1,32 +1,56 @@
 {
-  "generated_at": "2026-12-01T08:12:28.736356+00:00",
+  "generated_at": "2026-12-02T09:49:44.542990+00:00",
   "changes": [
     {
-      "model_id": "inclusionai/ling-3.2-air",
+      "model_id": "bedrock_mantle/openai.gpt-daybreak-blue-6-luna",
       "change_type": "new_model",
       "field": "model",
       "old_value": null,
       "new_value": {
-        "input_per_million": 0.5,
-        "output_per_million": 1.0
+        "input_per_million": 0.11,
+        "output_per_million": 0.55
       },
       "percent_change": null,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "~google/gemini-neon-latest",
+      "model_id": "jina-reranker-v3",
       "change_type": "new_model",
       "field": "model",
       "old_value": null,
       "new_value": {
-        "input_per_million": 3.0,
-        "output_per_million": 15.0
+        "input_per_million": 0.05,
+        "output_per_million": 0.0
       },
       "percent_change": null,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "~google/gemini-carbon-latest",
+      "model_id": "amazon/ergo-1.0",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.0,
+        "output_per_million": 3.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "mistral/glm-5-latest",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "global.openai.gpt-daybreak-blue-6-sol",
       "change_type": "new_model",
       "field": "model",
       "old_value": null,
@@ -35,10 +59,10 @@
         "output_per_million": 10.0
       },
       "percent_change": null,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "~google/gemini-hydrogen-latest",
+      "model_id": "perplexity_orchestrator/google/gemini-4-hydrogen",
       "change_type": "new_model",
       "field": "model",
       "old_value": null,
@@ -47,563 +71,899 @@
         "output_per_million": 7.5
       },
       "percent_change": null,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "qwen/qwen3.5-9b",
+      "model_id": "z-ai/glm-5.4",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.4,
+        "output_per_million": 4.4
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "global.amazon.ergo-1.0",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.0,
+        "output_per_million": 3.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "us.openai.gpt-daybreak-blue-6-sol",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 2.2,
+        "output_per_million": 11.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "us.openai.gpt-daybreak-blue-6-luna",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.11,
+        "output_per_million": 0.55
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "bedrock_mantle/openai.gpt-6-cyber",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 22.0,
+        "output_per_million": 110.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "global.openai.gpt-6-cyber",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 20.0,
+        "output_per_million": 100.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gmi/tencent/hy4-flash",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.07,
+        "output_per_million": 0.281
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "bedrock_mantle/openai.gpt-daybreak-blue-6-sol",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 2.2,
+        "output_per_million": 11.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "us.openai.gpt-6-cyber",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 22.0,
+        "output_per_million": 110.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "global.openai.gpt-daybreak-blue-6-luna",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "perplexity_orchestrator/google/gemini-4-neon",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "us.amazon.ergo-1.0",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.1,
+        "output_per_million": 3.3
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "jina-embeddings-v3",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.05,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "jina-clip-v2",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.05,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "scaledown/toolcall:free",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/o3-mini:batch",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.55,
+        "output_per_million": 2.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "particle-ai/particle-1:free",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/o4-mini:batch",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.55,
+        "output_per_million": 2.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "sao10k/l3.1-euryale-70b",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.85,
+        "output_per_million": 0.85
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5-image-mini",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 2.5,
+        "output_per_million": 2.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "inclusionai/ling-3.2-flash",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.3,
+        "output_per_million": 0.9
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-2.5-pro",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 1.25,
+        "output_per_million": 10.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-4.1-nano:batch",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.05,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-2.5-flash",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.3,
+        "output_per_million": 2.5
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-4-turbo:batch",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 15.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "xiaomi/mimo-v2.6-flash-mopd",
       "change_type": "price_decrease",
       "field": "input_per_million",
-      "old_value": 0.085,
-      "new_value": 0.082,
-      "percent_change": -3.53,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3.5-9b",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.125,
-      "new_value": 0.12,
-      "percent_change": -4.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.4",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 3.3,
-      "new_value": 3.375,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.4",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 19.8,
-      "new_value": 20.25,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "z-ai/glm-5.2",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 6.8,
-      "new_value": 5.8,
-      "percent_change": -14.71,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "google/gemma-3-27b-it",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.16,
-      "new_value": 0.45,
-      "percent_change": 181.25,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4-pro-0813",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.0999,
-      "new_value": 0.111,
-      "percent_change": 11.11,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4-pro-0813",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 5.0,
-      "new_value": 4.3,
-      "percent_change": -14.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "openai/gpt-oss-20b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.075,
-      "new_value": 0.17,
-      "percent_change": 126.67,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "openai/gpt-oss-20b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.3,
-      "new_value": 0.36,
-      "percent_change": 20.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1017",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.15,
-      "new_value": 0.02,
-      "percent_change": -86.67,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1017",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.6,
-      "new_value": 0.2,
-      "percent_change": -66.67,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.4",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 3.3,
-      "new_value": 3.375,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.4",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 19.8,
-      "new_value": 20.25,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "gemini/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "gemini/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "gemini/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "gemini/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "openai/gpt-oss-safeguard-20b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.075,
-      "new_value": 0.17,
-      "percent_change": 126.67,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "openai/gpt-oss-safeguard-20b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.3,
-      "new_value": 0.36,
-      "percent_change": 20.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "tencent/hy3",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.0825,
-      "new_value": 0.132,
-      "percent_change": 60.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "tencent/hy3",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.33,
-      "new_value": 0.528,
-      "percent_change": 60.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.64,
-      "new_value": 2.7,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 15.84,
-      "new_value": 16.2,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "baseten/decision-models/baseten-bison-latest",
-      "change_type": "context_change",
-      "field": "context_window",
-      "old_value": 32768,
-      "new_value": 135168,
-      "percent_change": 312.5,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.64,
-      "new_value": 2.7,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 15.84,
-      "new_value": 16.2,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.64,
-      "new_value": 2.7,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.6-terra",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 15.84,
-      "new_value": 16.2,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4-pro",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.7691,
-      "new_value": 0.8882,
-      "percent_change": 15.49,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4-pro",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 1.5851,
-      "new_value": 1.5082,
-      "percent_change": -4.85,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "~deepseek/deepseek-v4-flash-latest",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.0453,
-      "new_value": 0.0456,
-      "percent_change": 0.66,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "~deepseek/deepseek-v4-flash-latest",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.136,
-      "new_value": 0.27,
-      "percent_change": 98.53,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "google/gemma-3-4b-it",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.04,
-      "new_value": 0.05,
-      "percent_change": 25.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "google/gemma-3-4b-it",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.05,
-      "new_value": 0.1,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "vertex_ai/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "vertex_ai/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "opencode_go/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "opencode_go/gemini-4-argon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "tencent/hy4-preview",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.7506,
-      "new_value": 0.834,
-      "percent_change": 11.11,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "tencent/hy4-preview",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 2.2509,
-      "new_value": 2.501,
-      "percent_change": 11.11,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "replicate/google/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "replicate/google/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "vertex_ai/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "vertex_ai/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.6-luna",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.264,
-      "new_value": 0.27,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "us-gov.openai.gpt-5.6-luna",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 1.584,
-      "new_value": 1.62,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "github_copilot/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 2.0,
-      "new_value": 4.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "github_copilot/gemini-4-carbon",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 10.0,
-      "new_value": 20.0,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "~deepseek/deepseek-flash-latest",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.036,
-      "new_value": 0.02,
-      "percent_change": -44.44,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
-    },
-    {
-      "model_id": "~deepseek/deepseek-flash-latest",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
       "old_value": 0.5,
-      "new_value": 0.2,
-      "percent_change": -60.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "new_value": 0.25,
+      "percent_change": -50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.4",
+      "model_id": "xiaomi/mimo-v2.6-flash-mopd",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 1.0,
+      "new_value": 0.5,
+      "percent_change": -50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "~google/gemini-pro-latest",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 3.3,
-      "new_value": 3.375,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 2.0,
+      "new_value": 4.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.4",
+      "model_id": "~google/gemini-pro-latest",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 19.8,
-      "new_value": 20.25,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 10.0,
+      "new_value": 20.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.6-luna",
+      "model_id": "mistral/voxtral-small-2507",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.4,
+      "new_value": 0.3,
+      "percent_change": -25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol-pro",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.264,
-      "new_value": 0.27,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-west-1/openai.gpt-5.6-luna",
+      "model_id": "openai/gpt-5.6-sol-pro",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 1.584,
-      "new_value": 1.62,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "reflection/beam-1.0-501b-a23b",
+      "model_id": "databricks/databricks-gpt-5-6-sol",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/databricks-gpt-5-6-sol",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol:batch",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.0,
+      "new_value": 2.5,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol:batch",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 10.0,
+      "new_value": 15.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-5.6-sol",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-5.6-sol",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "nvidia/nemotron-3.5-lightning",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.07,
+      "new_value": 0.05,
+      "percent_change": -28.57,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "nvidia/nemotron-3.5-lightning",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.2,
+      "new_value": 0.16,
+      "percent_change": -20.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "mistral/voxtral-small-latest",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.4,
+      "new_value": 0.3,
+      "percent_change": -25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "meta/muse-glimmer-30b",
       "change_type": "price_decrease",
       "field": "input_per_million",
       "old_value": 0.3,
       "new_value": 0.25,
       "percent_change": -16.67,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "nvidia/nemotron-3.5-super-vl",
-      "change_type": "price_increase",
+      "model_id": "meta/muse-glimmer-30b",
+      "change_type": "price_decrease",
       "field": "output_per_million",
-      "old_value": 0.45,
-      "new_value": 0.47,
-      "percent_change": 4.44,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 1.2,
+      "new_value": 1.1,
+      "percent_change": -8.33,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "minimax/minimax-m3.1-flash",
+      "model_id": "~google/gemini-carbon-latest",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.075,
+      "old_value": 2.0,
+      "new_value": 4.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "~google/gemini-carbon-latest",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 10.0,
+      "new_value": 20.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-5.6",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-5.6",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "~deepseek/deepseek-pro-latest",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 5.0,
+      "new_value": 4.4,
+      "percent_change": -12.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol-pro:batch",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.0,
+      "new_value": 2.5,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol-pro:batch",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 10.0,
+      "new_value": 15.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/system.ai.gemini-4-neon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 3.0,
+      "new_value": 3.75,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/system.ai.gemini-4-neon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 15.0,
+      "new_value": 18.75,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-carbon:batch",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 1.0,
+      "new_value": 2.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-carbon:batch",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 5.0,
+      "new_value": 10.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/databricks-gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.5,
+      "new_value": 5.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/databricks-gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 12.5,
+      "new_value": 25.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-flash",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.09,
+      "new_value": 0.12,
+      "percent_change": 33.33,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-flash",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.18,
+      "new_value": 0.17,
+      "percent_change": -5.56,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-latest",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0698,
+      "new_value": 0.4,
+      "percent_change": 473.07,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-latest",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 1.32,
+      "new_value": 2.464,
+      "percent_change": 86.67,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "fireworks_ai/accounts/fireworks/models/inkling-2-mini",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 1040000,
+      "new_value": 1048576,
+      "percent_change": 0.82,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "bedrock/us-gov-west-1/meta.llama3-70b-instruct-v1:0",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 8000,
+      "new_value": 8192,
+      "percent_change": 2.4,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-oss-120b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.05,
+      "new_value": 0.03,
+      "percent_change": -40.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-oss-120b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.25,
+      "new_value": 0.187,
+      "percent_change": -25.2,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.0,
+      "new_value": 4.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 10.0,
+      "new_value": 20.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 1048576,
+      "new_value": 1000000,
+      "percent_change": -4.63,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-argon:batch",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 1.0,
+      "new_value": 2.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-argon:batch",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 5.0,
+      "new_value": 10.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 1048576,
+      "new_value": 1000000,
+      "percent_change": -4.63,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "bedrock/us-gov-west-1/meta.llama3-8b-instruct-v1:0",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 8000,
+      "new_value": 8192,
+      "percent_change": 2.4,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-argon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.0,
+      "new_value": 4.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "google/gemini-4-argon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 10.0,
+      "new_value": 20.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "openai/gpt-5.6-sol",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "daybreak-blue-latest",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "daybreak-blue-latest",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.3-flash",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0356,
       "new_value": 0.15,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "percent_change": 321.35,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "minimax/minimax-m3.1-flash",
+      "model_id": "z-ai/glm-5.3-flash",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 0.3,
-      "new_value": 0.6,
-      "percent_change": 100.0,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 0.0815,
+      "new_value": 0.5,
+      "percent_change": 513.5,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.6-luna",
+      "model_id": "qwen/qwen3.5-9b",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.264,
-      "new_value": 0.27,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 0.082,
+      "new_value": 0.085,
+      "percent_change": 3.66,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     },
     {
-      "model_id": "bedrock_mantle/us-gov-east-1/openai.gpt-5.6-luna",
+      "model_id": "qwen/qwen3.5-9b",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 1.584,
-      "new_value": 1.62,
-      "percent_change": 2.27,
-      "detected_at": "2026-12-01T08:12:28.726371+00:00"
+      "old_value": 0.12,
+      "new_value": 0.125,
+      "percent_change": 4.17,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.6-27b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.32,
+      "new_value": 0.25,
+      "percent_change": -21.88,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.6-27b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 3.2,
+      "new_value": 2.0,
+      "percent_change": -37.5,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/system.ai.gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.5,
+      "new_value": 5.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/system.ai.gemini-4-carbon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 12.5,
+      "new_value": 25.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/databricks-gemini-4-argon",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 2.5,
+      "new_value": 5.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "databricks/databricks-gemini-4-argon",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 12.5,
+      "new_value": 25.0,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-daybreak-blue-latest",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 4.0,
+      "new_value": 5.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "gpt-daybreak-blue-latest",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 20.0,
+      "new_value": 30.0,
+      "percent_change": 50.0,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
+    },
+    {
+      "model_id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 1048576,
+      "new_value": 1000000,
+      "percent_change": -4.63,
+      "detected_at": "2026-12-02T09:49:44.536118+00:00"
     }
   ],
   "summary": {
-    "price_increases": 50,
-    "price_decreases": 10,
-    "new_models": 4,
-    "removed_models": 0,
-    "other_changes": 1
+    "price_increases": 45,
+    "price_decreases": 14,
+    "new_models": 21,
+    "removed_models": 10,
+    "other_changes": 6
   }
 }
