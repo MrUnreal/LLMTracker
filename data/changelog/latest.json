@@ -485,5 +485,7 @@
     "new_models": 17,
     "removed_models": 1,
     "other_changes": 1
-  }
+  },
+  "notified": true,
+  "notified_at": "2026-12-10T12:13:34.619980+00:00"
 }
