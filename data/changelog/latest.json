@@ -311,5 +311,7 @@
     "new_models": 7,
     "removed_models": 1,
     "other_changes": 0
-  }
+  },
+  "notified": true,
+  "notified_at": "2026-12-15T18:34:05.211826+00:00"
 }
