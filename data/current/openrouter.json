@@ -1,6 +1,6 @@
 {
   "source": "openrouter",
-  "fetched_at": "2026-12-18T03:21:07.053406+00:00",
+  "fetched_at": "2026-12-18T11:48:29.586409+00:00",
   "api_url": "https://openrouter.ai/api/v1/models",
   "model_count": 472,
   "data": [
@@ -359,8 +359,8 @@
       },
       "pricing": {
         "prompt": "0.000000034",
-        "completion": "0.00000046",
-        "input_cache_read": "0.000000009"
+        "completion": "0.0000005",
+        "input_cache_read": "0.000000011"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -1280,11 +1280,12 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000002",
-        "completion": "0.00000015"
+        "prompt": "0.00000006",
+        "completion": "0.00000036",
+        "input_cache_read": "0.000000003"
       },
       "top_provider": {
-        "context_length": 500000,
+        "context_length": 1048576,
         "max_completion_tokens": 65536,
         "is_moderated": false
       },
@@ -1383,9 +1384,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000029",
-        "completion": "0.000000175",
-        "input_cache_read": "0.00000000145"
+        "prompt": "0.000000036",
+        "completion": "0.00000022",
+        "input_cache_read": "0.0000000018"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -1897,15 +1898,14 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000001",
-        "completion": "0.000003",
-        "web_search": "0.012",
-        "input_cache_read": "0.00000003"
+        "prompt": "0.00000078",
+        "completion": "0.00000234",
+        "input_cache_read": "0.00000002574"
       },
       "top_provider": {
-        "context_length": 1048568,
+        "context_length": 1048576,
         "max_completion_tokens": 131072,
-        "is_moderated": true
+        "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -1988,9 +1988,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000006375",
-        "completion": "0.0000019875",
-        "input_cache_read": "0.00000002135625"
+        "prompt": "0.00000085",
+        "completion": "0.00000265",
+        "input_cache_read": "0.000000028475"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -3031,9 +3031,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000006",
-        "completion": "0.00000024",
-        "input_cache_read": "0.000000012"
+        "prompt": "0.00000002475",
+        "completion": "0.000000099",
+        "input_cache_read": "0.00000001176"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -3133,9 +3133,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000000241",
-        "completion": "0.0000000965",
-        "input_cache_read": "0.0000000113993"
+        "prompt": "0.00000006",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000002838"
       },
       "top_provider": {
         "context_length": 262144,
@@ -15053,9 +15053,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000132",
-        "completion": "0.00000396",
-        "input_cache_read": "0.000000044",
+        "prompt": "0.00000066",
+        "completion": "0.00000198",
+        "input_cache_read": "0.000000022",
         "overrides": [
           {
             "utc_days": [
@@ -15220,8 +15220,8 @@
       },
       "pricing": {
         "prompt": "0.000000034",
-        "completion": "0.00000046",
-        "input_cache_read": "0.000000009"
+        "completion": "0.0000005",
+        "input_cache_read": "0.000000011"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -16762,13 +16762,12 @@
       "pricing": {
         "prompt": "0.00000125",
         "completion": "0.00000425",
-        "web_search": "0.0025",
         "input_cache_read": "0.00000015"
       },
       "top_provider": {
         "context_length": 1048576,
         "max_completion_tokens": 943718,
-        "is_moderated": true
+        "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -17921,14 +17920,14 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000074",
-        "completion": "0.00000024",
-        "input_cache_read": "0.00000002"
+        "prompt": "0.000000042",
+        "completion": "0.000000184",
+        "input_cache_read": "0.000000041"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 131072,
-        "is_moderated": true
+        "max_completion_tokens": 943718,
+        "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -18180,14 +18179,14 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000074",
-        "completion": "0.00000024",
-        "input_cache_read": "0.00000002"
+        "prompt": "0.000000042",
+        "completion": "0.000000184",
+        "input_cache_read": "0.000000041"
       },
       "top_provider": {
         "context_length": 1048576,
-        "max_completion_tokens": 131072,
-        "is_moderated": true
+        "max_completion_tokens": 943718,
+        "is_moderated": false
       },
       "per_request_limits": null,
       "supported_parameters": [
@@ -19640,13 +19639,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000045",
-        "completion": "0.000003",
-        "input_cache_read": "0.0000001"
+        "prompt": "0.00000004",
+        "completion": "0.00000135",
+        "input_cache_read": "0.000000018"
       },
       "top_provider": {
-        "context_length": 1000000,
-        "max_completion_tokens": 900000,
+        "context_length": 262144,
+        "max_completion_tokens": 65536,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -19845,9 +19844,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000006",
-        "completion": "0.00000125",
-        "input_cache_read": "0.00000001632"
+        "prompt": "0.000000075",
+        "completion": "0.00000156",
+        "input_cache_read": "0.0000000204"
       },
       "top_provider": {
         "context_length": 262144,
@@ -20533,9 +20532,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000132",
-        "completion": "0.00000396",
-        "input_cache_read": "0.000000044",
+        "prompt": "0.00000066",
+        "completion": "0.00000198",
+        "input_cache_read": "0.000000022",
         "overrides": [
           {
             "utc_days": [
@@ -32588,12 +32587,13 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000032",
-        "completion": "0.0000032"
+        "prompt": "0.00000045",
+        "completion": "0.0000032",
+        "input_cache_read": "0.0000001"
       },
       "top_provider": {
         "context_length": 262144,
-        "max_completion_tokens": 81920,
+        "max_completion_tokens": 32768,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -32685,9 +32685,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000249",
-        "completion": "0.00000243",
-        "input_cache_read": "0.00000009462"
+        "prompt": "0.00000031",
+        "completion": "0.00000304",
+        "input_cache_read": "0.0000001178"
       },
       "top_provider": {
         "context_length": 262144,
@@ -34821,9 +34821,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000000765",
-        "completion": "0.0000002295",
-        "input_cache_read": "0.00000003825"
+        "prompt": "0.000000032878",
+        "completion": "0.000000120553",
+        "input_cache_read": "0.000000009225"
       },
       "top_provider": {
         "context_length": 262144,
@@ -35001,9 +35001,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000032",
-        "completion": "0.000000117",
-        "input_cache_read": "0.00000000864"
+        "prompt": "0.00000004",
+        "completion": "0.000000146",
+        "input_cache_read": "0.0000000108"
       },
       "top_provider": {
         "context_length": 262144,
@@ -35094,13 +35094,12 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000084",
-        "completion": "0.000000252",
-        "input_cache_read": "0.00000007"
+        "prompt": "0.0000002",
+        "completion": "0.0000004"
       },
       "top_provider": {
         "context_length": 262144,
-        "max_completion_tokens": 32768,
+        "max_completion_tokens": 16384,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -35280,9 +35279,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000096",
-        "completion": "0.000000296",
-        "input_cache_read": "0.00000005664"
+        "prompt": "0.00000012",
+        "completion": "0.00000037",
+        "input_cache_read": "0.0000000708"
       },
       "top_provider": {
         "context_length": 131072,
@@ -37276,9 +37275,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000076",
-        "completion": "0.000000112",
-        "input_cache_read": "0.000000068"
+        "prompt": "0.000000066",
+        "completion": "0.000000097",
+        "input_cache_read": "0.000000059"
       },
       "top_provider": {
         "context_length": 262144,
@@ -38438,9 +38437,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000018",
-        "completion": "0.0000015",
-        "input_cache_read": "0.000000045"
+        "prompt": "0.000000225",
+        "completion": "0.00000188",
+        "input_cache_read": "0.00000005625"
       },
       "top_provider": {
         "context_length": 262144,
@@ -46500,8 +46499,8 @@
         "input_cache_read": "0.0000001"
       },
       "top_provider": {
-        "context_length": 131072,
-        "max_completion_tokens": 32768,
+        "context_length": 262144,
+        "max_completion_tokens": 235929,
         "is_moderated": false
       },
       "per_request_limits": null,
@@ -52939,6 +52938,7 @@
         "max_tokens",
         "presence_penalty",
         "repetition_penalty",
+        "response_format",
         "seed",
         "stop",
         "structured_outputs",
