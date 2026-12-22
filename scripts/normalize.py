@@ -10,12 +10,14 @@ Input:
 
 Output:
 - data/current/prices.json (unified schema)
+- data/current/media.json (models billed per image, second, page, ... instead of per token)
 """
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Optional
 from pydantic import BaseModel, Field
 
@@ -39,6 +41,42 @@ CODE_NAME_PATTERN = re.compile(
 
 # LiteLLM long-context prices, e.g. input_cost_per_token_above_200k_tokens
 LITELLM_TIER_PATTERN = re.compile(r"(input_cost_per_token|output_cost_per_token|cache_read_input_token_cost)_above_(\d+)k_tokens")
+
+# How media.json reads LiteLLM cost fields: field -> (unit, side, factor, variant).
+# The units are a closed list:
+#   image, second, character_million, megapixel (1,000,000 pixels), page, query,
+#   video, message, session, generation (one finished result that is not an
+#   image: a song or a 3D mesh)
+# LiteLLM files the price per second of transcribed audio under either side; it
+# is always the input here. A field that is not listed is skipped and reported,
+# never guessed.
+MEDIA_FIELDS = {
+    "input_cost_per_image": ("image", "input", 1, None),
+    "output_cost_per_image": ("image", "output", 1, None),
+    "input_cost_per_second": ("second", "input", 1, None),
+    "input_cost_per_audio_per_second": ("second", "input", 1, "audio"),
+    "input_cost_per_video_per_second": ("second", "input", 1, "video"),
+    "output_cost_per_second": ("second", "output", 1, None),
+    "output_cost_per_video_per_second": ("second", "output", 1, None),
+    "input_cost_per_character": ("character_million", "input", 1_000_000, None),
+    "output_cost_per_character": ("character_million", "output", 1_000_000, None),
+    "input_cost_per_pixel": ("megapixel", "input", 1_000_000, None),
+    "output_cost_per_pixel": ("megapixel", "output", 1_000_000, None),
+    "input_cost_per_query": ("query", "input", 1, None),
+    "ocr_cost_per_page": ("page", "input", 1, None),
+    "ocr_cost_per_page_batches": ("page", "input", 1, "batch"),
+    "annotation_cost_per_page": ("page", "input", 1, "annotation"),
+    "annotation_cost_per_page_batches": ("page", "input", 1, "annotation/batch"),
+    "output_cost_per_video": ("video", "output", 1, None),
+    "input_cost_per_text_message": ("message", "input", 1, None),
+    "code_interpreter_cost_per_session": ("session", "output", 1, None),
+}
+
+# Prices by resolution: output_cost_per_second_1080p, output_cost_per_image_4K
+MEDIA_RESOLUTION_PATTERN = re.compile(r"(output_cost_per_(?:image|second))_(\d+p|[\d.]+[kK]|\d+)")
+
+# Quality, size and steps in front of a model name: azure/hd/1024-x-1024/dall-e-3
+MEDIA_ID_VARIANT_PATTERN = re.compile(r"low|medium|high|xhigh|max|hd|standard|(?:\d+|max)-x-(?:\d+|max)|(?:\d+|max)-steps")
 
 
 class PriceTier(BaseModel):
@@ -84,6 +122,26 @@ class ModelInfo(BaseModel):
     category: str = Field(default="general", description="Model category")
     sources: dict[str, SourceInfo] = Field(default_factory=dict)
     affiliate_links: dict[str, str] = Field(default_factory=dict)
+    deprecation_date: Optional[str] = Field(default=None, description="YYYY-MM-DD, null if none is announced")
+
+
+class MediaPrice(BaseModel):
+    """One price of a model that is not billed per token."""
+    unit: str = Field(description="See MEDIA_FIELDS")
+    side: str = Field(description="input or output")
+    price: float = Field(description="USD per unit")
+    variant: Optional[str] = Field(default=None, description="Resolution, quality or similar, null for the base price")
+
+
+class MediaModel(BaseModel):
+    """A model that is billed per image, second, page or similar."""
+    provider: str
+    model_id: str
+    display_name: str
+    model_type: str
+    prices: list[MediaPrice]
+    deprecation_date: Optional[str] = None
+    source: str = "litellm"
 
 
 class ProviderInfo(BaseModel):
@@ -215,6 +273,16 @@ def to_per_million(cost_per_token: Any) -> Optional[float]:
     if cost < 0:
         return None
     return round(cost * 1_000_000, 6)
+
+
+def parse_date(value: Any) -> Optional[str]:
+    """Return a YYYY-MM-DD date as is, and None for anything else."""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
 
 
 def get_price_status(input_price: Optional[float], output_price: Optional[float]) -> str:
@@ -422,7 +490,7 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
                 model_type=model_type,
                 supports_vision="image" in input_modalities,
                 supports_function_calling="tools" in supported_parameters,
-                supports_streaming=True,
+                supports_streaming=not model_id.endswith(":batch"),  # batches are asynchronous
                 category=categorize_model(model_id, model_type, input_per_million, output_per_million),
                 sources={
                     "openrouter": SourceInfo(
@@ -430,7 +498,8 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
                         price_output=output_per_million,
                         last_updated=fetched_at
                     )
-                }
+                },
+                deprecation_date=parse_date(item.get("expiration_date"))
             )
             
             models[model_id] = model_info
@@ -440,6 +509,49 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
             continue
     
     return models
+
+
+def get_litellm_model_type(model_key: str, mode: Optional[str]) -> str:
+    """Translate the LiteLLM mode. The name corrects a mode that is missing or generic."""
+    if mode in (None, "", "chat", "completion", "responses"):
+        name = model_key.lower()
+        if any(p in name for p in IMAGE_NAME_PATTERNS):
+            return "image_generation"
+        return "embedding" if "embed" in name else "chat"
+    
+    return {
+        "image_edit": "image_generation",
+        "audio_transcription": "audio",
+        "audio_speech": "audio",
+        "video_generation": "video",
+    }.get(mode, mode)
+
+
+def read_tiered_pricing(model_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """
+    Read LiteLLM's tiered_pricing if it lists token prices by prompt length.
+    
+    A tier with the range [32000, 128000] applies to the whole request when
+    32000 < prompt tokens <= 128000, the same meaning as PriceTier.
+    
+    Returns:
+        The tiers, shortest prompt first, or nothing unless the ranges start at
+        0, have no gaps and all have an input and an output price
+    """
+    tiers = model_data.get("tiered_pricing") or []
+    try:
+        tiers = sorted(tiers, key=lambda tier: tier["range"][0])
+        expected_start = 0
+        for tier in tiers:
+            start, end = tier["range"]
+            if start != expected_start or end <= start:
+                return []
+            if tier["input_cost_per_token"] < 0 or tier["output_cost_per_token"] < 0:
+                return []
+            expected_start = end
+    except (KeyError, TypeError, ValueError, IndexError):
+        return []
+    return tiers
 
 
 def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, ModelInfo]:
@@ -478,6 +590,11 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
             if model_key.startswith("sample_spec"):
                 continue
             
+            # The first tier is the base price, unless the entry has its own
+            token_tiers = read_tiered_pricing(model_data)
+            if token_tiers:
+                model_data = {**token_tiers[0], **model_data}
+            
             # Get pricing (LiteLLM uses cost per token)
             input_per_million = to_per_million(model_data.get("input_cost_per_token") or 0)
             output_per_million = to_per_million(model_data.get("output_cost_per_token") or 0)
@@ -495,6 +612,21 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
                 if match:
                     name = {"input_cost_per_token": "input", "output_cost_per_token": "output"}.get(match.group(1), "cache_read")
                     steps.setdefault(int(match.group(2)) * 1000, {})[name] = value
+            
+            # The same from tiered_pricing, if it starts at the base price
+            if token_tiers and all(
+                to_per_million(token_tiers[0][field]) == to_per_million(model_data[field])
+                for field in ("input_cost_per_token", "output_cost_per_token")
+            ):
+                for tier in token_tiers[1:]:
+                    steps.setdefault(int(tier["range"][0]), {
+                        "input": tier["input_cost_per_token"],
+                        "output": tier["output_cost_per_token"],
+                        "cache_read": tier.get("cache_read_input_token_cost")
+                    })
+            elif token_tiers:
+                print(f"⚠ Ignoring the tiers of {model_key}: they do not start at its base price")
+            
             tiers = build_tiers(
                 input_per_million, output_per_million,
                 to_per_million(model_data.get("cache_read_input_token_cost")), steps
@@ -507,37 +639,7 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
             # LiteLLM uses litellm_provider or we extract from key
             provider = model_data.get("litellm_provider", "") or extract_provider(model_key)
             
-            # Known model name patterns (override incorrect mode classifications)
-            model_name_lower = model_key.lower()
-            
-            is_image_by_name = any(p in model_name_lower for p in IMAGE_NAME_PATTERNS)
-            
-            # Embedding model patterns
-            embedding_patterns = ["embedding", "embed"]
-            is_embedding_by_name = any(p in model_name_lower for p in embedding_patterns)
-            
-            # Get model type from LiteLLM mode field
-            mode = model_data.get("mode", "chat")
-            
-            # Override with name-based detection
-            if is_image_by_name:
-                model_type = "image_generation"
-            elif is_embedding_by_name:
-                model_type = "embedding"
-            elif mode in ("chat", "completion", "responses"):
-                model_type = "chat"
-            elif mode in ("image_generation", "image_edit"):
-                model_type = "image_generation"
-            elif mode == "embedding":
-                model_type = "embedding"
-            elif mode in ("audio_transcription", "audio_speech"):
-                model_type = "audio"
-            elif mode == "video_generation":
-                model_type = "video"
-            elif mode == "rerank":
-                model_type = "rerank"
-            else:
-                model_type = mode if mode else "chat"
+            model_type = get_litellm_model_type(model_key, model_data.get("mode"))
             
             # Determine capabilities
             supports_vision = model_data.get("supports_vision", False) or False
@@ -570,7 +672,8 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
                         price_output=output_per_million,
                         last_updated=fetched_at
                     )
-                }
+                },
+                deprecation_date=parse_date(model_data.get("deprecation_date"))
             )
             
             models[model_key] = model_info
@@ -613,6 +716,7 @@ def merge_sources(
             # Model exists in OpenRouter - add LiteLLM as additional source
             existing = merged[model_id]
             existing.sources["litellm"] = litellm_model.sources.get("litellm")
+            # LiteLLM's shutdown date is about the maker's own API, not OpenRouter's listing
             
             # Fill unknown cache prices, but only if both sources describe the same offer
             pricing, other = existing.pricing, litellm_model.pricing
@@ -626,6 +730,153 @@ def merge_sources(
             merged[model_id] = litellm_model
     
     return merged
+
+
+def extract_media_prices(model_data: dict[str, Any]) -> tuple[list[MediaPrice], list[str]]:
+    """
+    Convert the non-token prices of a LiteLLM entry.
+    
+    Returns:
+        The prices, and the names of cost fields with an unknown meaning
+    """
+    prices: dict[tuple, float] = {}
+    unknown: list[str] = []
+    mode = model_data.get("mode")
+    comment = str((model_data.get("metadata") or {}).get("comment") or "")
+    
+    # LiteLLM has no field for a song or a mesh and files it as an image
+    modalities = model_data.get("supported_output_modalities") or ["image"]
+    is_image = "image" in modalities and " mesh" not in comment
+    
+    def add(unit: str, side: str, price: float, variant: Optional[str]) -> None:
+        if unit == "image" and side == "output" and not is_image:
+            unit = "generation"
+        if unit == "second" and mode == "audio_transcription":
+            side = "input"
+        prices.setdefault((unit, side, variant), float(f"{price:.10g}"))
+    
+    for field, value in model_data.items():
+        if field == "output_cost_per_video_clip" and isinstance(value, dict):
+            # {"5s": {"720p": 0.2}}
+            for length, by_resolution in value.items():
+                for resolution, price in by_resolution.items():
+                    if price > 0:
+                        add("video", "output", price, f"{length}/{resolution}")
+            continue
+        
+        if field == "tiered_pricing" and isinstance(value, list):
+            # Search prices by number of results. Token tiers are in prices.json.
+            for tier in value:
+                if "max_results_range" in tier and tier.get("input_cost_per_query", 0) > 0:
+                    first, last = tier["max_results_range"]
+                    add("query", "input", tier["input_cost_per_query"], f"{first}-{last} results")
+            continue
+        
+        if "cost" not in field or isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+            continue
+        
+        resolution = MEDIA_RESOLUTION_PATTERN.fullmatch(field)
+        if field in MEDIA_FIELDS:
+            unit, side, factor, variant = MEDIA_FIELDS[field]
+            add(unit, side, value * factor, variant)
+        elif resolution:
+            unit, side, factor, _ = MEDIA_FIELDS[resolution.group(1)]
+            add(unit, side, value * factor, resolution.group(2).lower())
+        elif field == "output_cost_per_billable_unit" and f"${value:g} per generation" in comment:
+            add("generation", "output", value, None)
+        else:
+            unknown.append(field)
+    
+    # Older entries file the price of a generated image under "input"
+    if mode == "image_generation" and not any(side == "output" for _, side, _ in prices):
+        prices = {(unit, "output", variant): price for (unit, _, variant), price in prices.items()}
+    
+    return [
+        MediaPrice(unit=unit, side=side, price=price, variant=variant)
+        for (unit, side, variant), price in prices.items()
+    ], unknown
+
+
+def normalize_media(
+    raw_data: dict[str, Any],
+    token_priced: set[str]
+) -> tuple[dict[str, MediaModel], Counter, Counter]:
+    """
+    Collect the LiteLLM models that are billed by something other than tokens.
+    
+    Args:
+        raw_data: Raw LiteLLM pricing data
+        token_priced: IDs that are in prices.json already
+        
+    Returns:
+        tuple: Models keyed by model_id, the number of skipped entries by
+        reason, and the number of entries by unknown cost field
+    """
+    models: dict[str, MediaModel] = {}
+    skipped: Counter = Counter()
+    unknown_fields: Counter = Counter()
+    
+    for model_key, model_data in raw_data.get("data", {}).items():
+        if model_key in token_priced:
+            continue
+        if not isinstance(model_data, dict) or model_key.startswith("sample_spec"):
+            skipped["not a model"] += 1
+            continue
+        if "cost_per_second" in model_data:
+            # Rent of dedicated capacity, not a price per second of media
+            skipped["reserved capacity"] += 1
+            continue
+        
+        try:
+            prices, unknown = extract_media_prices(model_data)
+        except (ValueError, TypeError, AttributeError) as e:
+            print(f"⚠ Skipping LiteLLM media model {model_key}: {e}")
+            skipped["malformed price"] += 1
+            continue
+        unknown_fields.update(unknown)
+        
+        if not prices:
+            if unknown:
+                skipped["only cost fields without a known unit"] += 1
+            elif model_data.get("tiered_pricing"):
+                skipped["tiered prices that could not be read"] += 1
+            elif any("cost" in field for field in model_data):
+                skipped["all prices are zero"] += 1
+            else:
+                skipped["no price in the source"] += 1
+            continue
+        
+        # Split "azure/hd/1024-x-1024/dall-e-3" into provider, variant and name
+        provider = (model_data.get("litellm_provider") or extract_provider(model_key)).lower()
+        parts = model_key.split("/")
+        if len(parts) > 1 and parts[0].lower() == provider:
+            parts = parts[1:]
+        id_variant = []
+        while len(parts) > 1 and MEDIA_ID_VARIANT_PATTERN.fullmatch(parts[0]):
+            id_variant.append(parts.pop(0))
+        for price in prices:
+            price.variant = "/".join([*id_variant, *filter(None, [price.variant])]) or None
+        
+        # The last part alone is often just "image-to-video"
+        name_parts = [part for part in parts if part != "fal-ai"] or parts
+        
+        model_type = get_litellm_model_type(model_key, model_data.get("mode"))
+        modalities = model_data.get("supported_output_modalities") or []
+        # Speech models without a mode are recognised by their price per character
+        is_speech = "mode" not in model_data and any(p.unit == "character_million" for p in prices)
+        if model_type == "chat" and ("audio" in modalities or is_speech):
+            model_type = "audio"
+        
+        models[model_key] = MediaModel(
+            provider=provider,
+            model_id=model_key,
+            display_name=" / ".join(create_display_name(part) for part in name_parts),
+            model_type=model_type,
+            prices=prices,
+            deprecation_date=parse_date(model_data.get("deprecation_date"))
+        )
+    
+    return models, skipped, unknown_fields
 
 
 def inject_affiliates(
@@ -682,6 +933,7 @@ def main() -> None:
     3. Merge sources
     4. Inject affiliate links
     5. Save to prices.json
+    6. Save the models that are not billed by tokens to media.json
     """
     print("=" * 60)
     print("LLM Price Tracker - Normalizer")
@@ -749,6 +1001,20 @@ def main() -> None:
     # Save result
     print("\n💾 Saving normalized data...")
     save_json(CURRENT_DIR / "prices.json", prices_data)
+    
+    media_models, skipped, unknown_fields = normalize_media(litellm_raw, set(final_models))
+    types = Counter(model.model_type for model in media_models.values())
+    save_json(CURRENT_DIR / "media.json", {
+        "generated_at": now,
+        "models": {k: v.model_dump() for k, v in media_models.items()},
+        "metadata": {"total_models": len(media_models), "types": dict(types.most_common())}
+    })
+    print(f"✓ Media: {len(media_models)} models {dict(types.most_common())}")
+    print(f"ℹ Entries in neither file: {skipped.total()}")
+    for reason, count in skipped.most_common():
+        print(f"   {count:>5}  {reason}")
+    if unknown_fields:
+        print(f"ℹ Cost fields without a known unit: {dict(unknown_fields.most_common())}")
     
     print("\n" + "=" * 60)
     print("✅ Normalization completed successfully!")

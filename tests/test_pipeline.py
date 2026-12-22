@@ -469,3 +469,188 @@ def test_undelivered_alerts_survive_new_changes(repo):
     dc.save_json(repo.root / "changelog" / "latest.json", {**latest(), "notified": True})
     repo.run(a=model(2.0), b=model(5.0))
     assert "undelivered" not in latest()
+
+
+# --- media.json and deprecation dates ----------------------------------------
+
+def media(model_id="x/m", **fields):
+    models, skipped, unknown = normalize.normalize_media({"data": {model_id: fields}}, set())
+    return models.get(model_id), dict(skipped), dict(unknown)
+
+
+def media_prices(model_id="x/m", **fields):
+    return {(p.unit, p.side, p.variant): p.price for p in media(model_id, **fields)[0].prices}
+
+
+@pytest.mark.parametrize("fields, expected", [
+    ({"output_cost_per_image": 0.04, "output_cost_per_image_4K": 0.1},
+     {("image", "output", None): 0.04, ("image", "output", "4k"): 0.1}),
+    ({"mode": "video_generation", "output_cost_per_second": 0.1, "output_cost_per_second_1080p": 0.2},
+     {("second", "output", None): 0.1, ("second", "output", "1080p"): 0.2}),
+    ({"output_cost_per_video_clip": {"5s": {"720p": 0.2, "1080p": 0}}}, {("video", "output", "5s/720p"): 0.2}),
+    ({"input_cost_per_character": 1.5e-05}, {("character_million", "input", None): 15}),
+    ({"input_cost_per_pixel": 1e-09, "output_cost_per_pixel": 1.5e-08},
+     {("megapixel", "input", None): 0.001, ("megapixel", "output", None): 0.015}),
+    ({"ocr_cost_per_page": 0.002, "annotation_cost_per_page_batches": 0.001},
+     {("page", "input", None): 0.002, ("page", "input", "annotation/batch"): 0.001}),
+    # Transcription is one price per second of audio, whichever field holds it
+    ({"mode": "audio_transcription", "input_cost_per_second": 0.0001, "output_cost_per_second": 0.0001},
+     {("second", "input", None): 0.0001}),
+    ({"mode": "audio_transcription", "output_cost_per_second": 0.0001}, {("second", "input", None): 0.0001}),
+    # A generated image filed under "input", unless there is an output price too
+    ({"mode": "image_generation", "input_cost_per_image": 0.02, "output_cost_per_pixel": 0.0},
+     {("image", "output", None): 0.02}),
+    ({"mode": "image_generation", "input_cost_per_image": 0.01, "output_cost_per_image": 0.03},
+     {("image", "input", None): 0.01, ("image", "output", None): 0.03}),
+    ({"mode": "embedding", "input_cost_per_image": 0.0001}, {("image", "input", None): 0.0001}),
+    ({"tiered_pricing": [{"input_cost_per_query": 0.005, "max_results_range": [0, 25]},
+                         {"input_cost_per_query": 0.025, "max_results_range": [26, 100]}]},
+     {("query", "input", "0-25 results"): 0.005, ("query", "input", "26-100 results"): 0.025}),
+    # Songs and meshes are not images
+    ({"output_cost_per_image": 0.08, "supported_output_modalities": ["audio"]}, {("generation", "output", None): 0.08}),
+    ({"output_cost_per_image": 0.02, "metadata": {"comment": "returns a GLB mesh"}}, {("generation", "output", None): 0.02}),
+    ({"output_cost_per_billable_unit": 0.8, "metadata": {"comment": "fal bills $0.8 per generation and"}},
+     {("generation", "output", None): 0.8}),
+])
+def test_media_units(fields, expected):
+    assert media_prices(**fields) == expected
+
+
+@pytest.mark.parametrize("model_id, variant, name", [
+    ("azure/hd/1024-x-1024/dall-e-3", "hd/1024-x-1024", "Dall E 3"),
+    ("1024-x-1024/50-steps/stable-diffusion", "1024-x-1024/50-steps", "Stable Diffusion"),
+    ("azure/fal-ai/kling/standard/text-to-video", None, "Kling / Standard / Text To Video"),
+])
+def test_media_variant_comes_from_the_id_prefix(model_id, variant, name):
+    model, _, _ = media(model_id, litellm_provider="azure", output_cost_per_image=0.1)
+    assert (model.prices[0].variant, model.display_name) == (variant, name)
+
+
+def test_media_types():
+    def kind(model_id="x/m", **fields):
+        return media(model_id, **fields)[0].model_type
+    
+    assert kind("x/flux-3/edit-video", mode="video_generation", output_cost_per_second=1) == "video"
+    assert kind(mode="image_edit", output_cost_per_image=1) == "image_generation"
+    assert kind("deepgram/aura", input_cost_per_character=1e-5) == "audio"
+    assert kind(mode="chat", input_cost_per_character=1e-5) == "chat"
+
+
+@pytest.mark.parametrize("fields, reason", [
+    ({}, "no price in the source"),
+    ({"output_cost_per_image": 0.0}, "all prices are zero"),
+    ({"tiered_pricing": [{"input_cost_per_token": 1e-6}]}, "tiered prices that could not be read"),
+    ({"cost_per_second": 0.01, "input_cost_per_second": 0.01}, "reserved capacity"),
+    ({"ocr_cost_per_credit": 0.015}, "only cost fields without a known unit"),
+    ({"output_cost_per_billable_unit": 0.01, "metadata": {"comment": "fal bills $0.01 per credit"}},
+     "only cost fields without a known unit"),
+    ({"output_cost_per_video_clip": {"5s": 0.2}}, "malformed price"),
+])
+def test_skipped_media_entries_are_counted(fields, reason):
+    model, skipped, _ = media(**fields)
+    assert model is None and skipped == {reason: 1}
+
+
+def test_unknown_cost_fields_are_reported():
+    model, _, unknown = media(output_cost_per_image=1, output_cost_per_hologram=2)
+    assert len(model.prices) == 1 and unknown == {"output_cost_per_hologram": 1}
+
+
+def test_main_puts_every_litellm_entry_in_one_place(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(normalize, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(normalize, "CURRENT_DIR", tmp_path)
+    entries = {
+        "tokens": {"input_cost_per_token": 1e-6, "output_cost_per_image": 1},
+        "picture": {"mode": "image_generation", "output_cost_per_image": 1, "deprecation_date": "2027-01-31"},
+        "nothing": {},
+    }
+    normalize.save_json(tmp_path / "openrouter.json", {"data": []})
+    normalize.save_json(tmp_path / "litellm.json", {"data": entries})
+    normalize.save_json(tmp_path / "affiliates.json", {})
+    normalize.main()
+    
+    result = json.loads((tmp_path / "media.json").read_text(encoding="utf-8"))
+    assert result["metadata"] == {"total_models": 1, "types": {"image_generation": 1}}
+    assert result["models"]["picture"]["deprecation_date"] == "2027-01-31"
+    assert list(json.loads((tmp_path / "prices.json").read_text(encoding="utf-8"))["models"]) == ["tokens"]
+    assert "neither file: 1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("value, expected", [
+    ("2027-01-31", "2027-01-31"), ("2027-02-30", None), ("2027-1-31", None), ("20270131", None),
+    ("soon", None), (None, None), (20270131, None),
+])
+def test_deprecation_date_is_validated(value, expected):
+    assert from_litellm(deprecation_date=value).deprecation_date == expected
+    assert from_openrouter(expiration_date=value).deprecation_date == expected
+
+
+def test_only_openrouter_dates_apply_to_its_listings():
+    def merged(own):
+        litellm = from_litellm("x/chat", deprecation_date="2027-01-01")
+        return normalize.merge_sources({"x/chat": from_openrouter(expiration_date=own)}, {"x/chat": litellm})["x/chat"]
+    
+    assert merged("2028-01-01").deprecation_date == "2028-01-01"
+    assert merged(None).deprecation_date is None
+
+
+def test_deprecation_date_is_not_a_change():
+    assert diff(model(1.0), {**model(1.0), "deprecation_date": "2027-01-01"}) == []
+
+
+# --- LiteLLM tiered_pricing --------------------------------------------------
+
+def tier(start, end, input_cost, output_cost, **fields):
+    return {"range": [start, end], "input_cost_per_token": input_cost, "output_cost_per_token": output_cost, **fields}
+
+
+def tiered_model(tiers, **fields):
+    return normalize.normalize_litellm({"data": {"m": {"tiered_pricing": tiers, **fields}}}, "t").get("m")
+
+
+TWO_TIERS = [
+    tier(0, 32000.0, 1e-6, 2e-6, cache_read_input_token_cost=1e-7, cache_creation_input_token_cost=1.25e-6),
+    tier(32000.0, 128000.0, 3e-6, 6e-6, cache_read_input_token_cost=3e-7),
+]
+
+
+@pytest.mark.parametrize("tiers", [TWO_TIERS, TWO_TIERS[::-1]])
+def test_tiered_pricing_gives_base_price_and_tiers(tiers):
+    result = tiered_model(tiers)
+    pricing = result.pricing
+    assert (pricing.input_per_million, pricing.output_per_million) == (1, 2)
+    assert (pricing.cache_read_per_million, pricing.cache_write_per_million) == (0.1, 1.25)
+    assert result.sources["litellm"].price_input == 1 and result.price_status == "priced"
+    assert pricing.tiered and [t.model_dump() for t in pricing.tiers] == [
+        {"above_tokens": 32000, "input_per_million": 3, "output_per_million": 6, "cache_read_per_million": 0.3}]
+
+
+def test_tiered_pricing_adds_tiers_but_never_changes_a_base_price():
+    same = tiered_model(TWO_TIERS, input_cost_per_token=1.0000000000000001e-06, output_cost_per_token=2e-6).pricing
+    assert (same.input_per_million, [t.above_tokens for t in same.tiers]) == (1, [32000])
+    
+    other = tiered_model(TWO_TIERS, input_cost_per_token=5e-6, output_cost_per_token=2e-6).pricing
+    assert (other.input_per_million, other.tiers) == (5, [])
+
+
+def test_flat_tier_fields_win_over_tiered_pricing():
+    pricing = tiered_model(TWO_TIERS, input_cost_per_token_above_32k_tokens=4e-6).pricing
+    assert [t.input_per_million for t in pricing.tiers] == [4]
+
+
+@pytest.mark.parametrize("tiers", [
+    [tier(1000, 2000, 1e-6, 2e-6)],                              # does not start at 0
+    [tier(0, 1000, 1e-6, 2e-6), tier(2000, 3000, 2e-6, 3e-6)],   # gap
+    [{"input_cost_per_token": 1e-6, "output_cost_per_token": 2e-6}],
+    [{"range": [0, 1000], "input_cost_per_token": 1e-6}],
+    [tier(0, 1000, -1, 2e-6)],
+    "text",
+])
+def test_unreadable_tiers_are_skipped(tiers):
+    assert tiered_model(tiers) is None
+
+
+def test_batch_models_do_not_stream():
+    assert not from_openrouter("x/chat:batch").supports_streaming
+    assert from_openrouter("x/chat:free").supports_streaming and from_litellm().supports_streaming
+    assert diff({**model(1.0), "supports_streaming": True}, {**model(1.0), "supports_streaming": False}) == []
