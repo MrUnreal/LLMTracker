@@ -39,7 +39,7 @@ def new_model(model_id, inp=1.0, out=2.0):
 def isolated(monkeypatch, tmp_path):
     """No real secrets, no real data directory, no sleeping."""
     for name in ("WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "SLACK_WEBHOOK_URL", "BUTTONDOWN_API_KEY",
-                 "BUTTONDOWN_SEND"):
+                 "BUTTONDOWN_SEND", "ALERT_MIN_PERCENT"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(sa, "CHANGELOG_DIR", tmp_path)
 
@@ -294,3 +294,102 @@ def test_undelivered_changes_are_added_per_channel():
     assert set(discord) == {"a", "c"}  # b went back to its old price
     assert (discord["a"]["old_value"], discord["a"]["new_value"], discord["a"]["percent_change"]) == (1, 4, 300)
     assert sa.changes_for(changelog, "slack") is changelog
+
+
+def move(model, percent, field="input"):
+    return price(model, field, old=1.0, new=1.0 + (percent or 1) / 100, percent=percent)
+
+
+def test_small_moves_are_only_counted(monkeypatch):
+    changelog = {"changes": [
+        move("big/a", 1.0), move("big/a", -5.0, "output"),
+        move("small/b", 4.9), move("small/c", -0.5), move("from/zero", None),
+    ]}
+    for text in all_text(changelog):
+        assert "big/a" in text and "input" in text and "output" in text
+        assert "from/zero" in text
+        assert "small/" not in text
+        assert "2 smaller price changes under 5%" in text
+    monkeypatch.setenv("ALERT_MIN_PERCENT", "0")
+    for text in all_text(changelog):
+        assert "small/b" in text and "small/c" in text and "smaller" not in text
+
+
+@pytest.mark.parametrize("raw,expected,warns", [
+    ("", 5.0, False), ("0", 0.0, False), ("12.5", 12.5, False),
+    ("five", 5.0, True), ("-1", 5.0, True), ("nan", 5.0, True), ("inf", 5.0, True)])
+def test_min_percent(monkeypatch, capsys, raw, expected, warns):
+    monkeypatch.setenv("ALERT_MIN_PERCENT", raw)
+    assert sa.min_percent() == expected
+    assert ("ALERT_MIN_PERCENT" in capsys.readouterr().out) is warns
+
+
+def test_alert_with_only_small_moves_is_skipped_and_marked(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("WEBHOOK_URL", DISCORD)  # default transport refuses requests
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
+    changes = [move("a/b", 1.0), {"model_id": "c/d", "change_type": "context_change",
+                                   "field": "context_window"}]
+    path = write_latest(tmp_path)
+    path.write_text(json.dumps({"changes": changes}), encoding="utf-8")
+    assert sa.main([]) == 0
+    data = read(path)
+    assert data["notified"] is True and data["notified_channels"] == ["discord", "slack"]
+    out = capsys.readouterr().out
+    assert "1 smaller price change under 5%; Other changes: 1" in out
+    assert "0 sent, 2 skipped, 0 failed" in out
+
+
+def test_skip_is_decided_per_channel(monkeypatch, tmp_path):
+    monkeypatch.setenv("WEBHOOK_URL", DISCORD)
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
+    path = write_latest(tmp_path)
+    path.write_text(json.dumps({
+        "changes": [move("a/b", 1.0)],
+        "undelivered": [{"notified_channels": ["discord"], "changes": [new_model("x/new-1")]}],
+    }), encoding="utf-8")
+    hosts = []
+
+    def handler(request):
+        hosts.append(request.url.host)
+        return httpx.Response(200)
+
+    set_transport(monkeypatch, handler)
+    assert sa.main([]) == 0
+    assert hosts == ["slack.test"]
+    assert read(path)["notified"] is True
+
+
+def test_new_models_grouped_across_hosts():
+    changelog = {"changes": [
+        new_model("aws/llama-9", 2.0, 4.0),
+        new_model("bedrock/eu/llama-9", 1.0, 4.0),
+        new_model("x/llama-9", None, 4.0),
+        new_model("y/llama-9:free", 0, 0),
+        new_model("fal/flux/v1.1"), new_model("fal/other/v1.1"),
+        new_model("a/dev"), new_model("b/dev"),
+    ]}
+    for text in all_text(changelog):
+        assert "3 hosts, input $1.00 to $2.00 or varies, output $4.00 per M tokens" in text
+        for untouched in ("y/llama-9:free", "fal/flux/v1.1", "fal/other/v1.1", "a/dev", "b/dev"):
+            assert untouched in text
+    discord, slack, email = all_text(changelog)
+    assert "• [llama-9](" in discord and "model=bedrock/eu/llama-9)" in discord
+    assert "8 new models" in slack and "8 new models" in email
+    assert "8 changes detected" in sa.format_email(changelog)[0]
+
+
+def test_undelivered_changes_never_hide_a_real_move():
+    def view(before, after):
+        changelog = {"changes": [after], "undelivered": [{"notified_channels": [], "changes": [before]}]}
+        return sa.changes_for(changelog, "discord")["changes"]
+
+    base = {"model_id": "a", "field": "input_per_million"}
+    drop = {**base, "change_type": "price_decrease", "old_value": 0.3, "new_value": 0.1, "percent_change": -66.67}
+    schedule = {**base, "change_type": "pricing_change", "old_value": 0.1, "new_value": 0.3, "percent_change": None}
+    assert view(schedule, drop) == [drop]
+
+    removed = {"model_id": "a", "field": "model", "change_type": "removed_model", "old_value": {"input_per_million": 1}}
+    added = {"model_id": "a", "field": "model", "change_type": "new_model", "new_value": {"input_per_million": 3}}
+    assert view(removed, added) == [added]
+    assert view(removed, {**added, "new_value": {"input_per_million": 1}}) == []
+    assert view(added, removed) == []

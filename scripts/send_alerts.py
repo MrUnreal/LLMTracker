@@ -11,6 +11,7 @@ Environment Variables:
 - SLACK_WEBHOOK_URL: Slack webhook for notifications  
 - BUTTONDOWN_API_KEY: Buttondown API key for email alerts
 - BUTTONDOWN_SEND: must be "true" before email goes out to all subscribers
+- ALERT_MIN_PERCENT: price moves below this are only counted (default 5, 0 lists all)
 
 Exit code is 1 if any configured channel failed. This script's output ends up in
 public GitHub Actions logs: never print exception text or URLs (the webhook URL
@@ -20,6 +21,7 @@ is the secret).
 import argparse
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -51,6 +53,7 @@ DISCORD_LIMIT = 4000
 SLACK_SECTION_LIMIT = 3000
 
 CHANNELS = ("discord", "slack", "email")
+DEFAULT_MIN_PERCENT = 5.0
 
 
 def load_json(filepath: Path) -> dict[str, Any]:
@@ -115,20 +118,35 @@ def format_change_line(changes: list[dict[str, Any]], style: str = "plain") -> s
         style: "discord" (with calculator link), "slack", "html" or "plain"
     """
     first = changes[0]
-    model_id = str(first.get("model_id", "unknown"))
     change_type = first.get("change_type", "")
+    hosted = change_type == "new_model" and len(changes) > 1
+    if hosted:  # One model on several hosts: link to the cheapest one
+        first = min(changes, key=launch_cost)
+    model_id = str(first.get("model_id", "unknown"))
 
     # The full id is shown: the same model is sold by several providers
+    if hosted:
+        model_id_shown = model_id.split("/")[-1]
+    else:
+        model_id_shown = model_id
+
     if style == "discord":
-        name = escape_discord(model_id)
+        name = escape_discord(model_id_shown)
         if change_type != "removed_model":  # No link for removed models
             name = f"[{name}]({calculator_url(model_id)})"
     elif style == "slack":
-        name = escape_slack(model_id)
+        name = escape_slack(model_id_shown)
     elif style == "html":
-        name = html.escape(model_id)
+        name = html.escape(model_id_shown)
     else:
-        name = model_id
+        name = model_id_shown
+
+    if hosted:
+        values = [c.get("new_value") if isinstance(c.get("new_value"), dict) else {} for c in changes]
+        ranges = [price_range([v.get(f"{side}_per_million") for v in values])
+                  for side in ("input", "output")]
+        return (f"{name}: {len(changes)} hosts, input {ranges[0]}, "
+                f"output {ranges[1]} per M tokens")
 
     if change_type == "removed_model":
         return name
@@ -151,21 +169,77 @@ def format_change_line(changes: list[dict[str, Any]], style: str = "plain") -> s
     return f"{name}: {', '.join(parts)}"
 
 
+def price_range(values: list) -> str:
+    """Lowest to highest price of several hosts."""
+    prices = [v for v in values if is_price(v)]
+    if not prices:
+        return "varies"
+    low, high = format_price(min(prices)), format_price(max(prices))
+    text = low if low == high else f"{low} to {high}"
+    return text if len(prices) == len(values) else f"{text} or varies"
+
+
+def launch_cost(change: dict[str, Any]) -> float:
+    """Input plus output price of a new model; unknown prices sort last."""
+    value = change.get("new_value")
+    value = value if isinstance(value, dict) else {}
+    prices = [value.get("input_per_million"), value.get("output_per_million")]
+    return sum(prices) if all(map(is_price, prices)) else math.inf
+
+
+def group_new_models(entries: list[list]) -> list[list]:
+    """
+    Merge launches of the same model on several hosts.
+
+    Only an identical last id segment counts, and only if it looks like a model
+    name with a version: "v1.1", "3.2" or "dev" say nothing on their own.
+    """
+    grouped: dict[str, list] = {}
+    for entry in entries:
+        model_id = str(entry[0].get("model_id", "unknown"))
+        name = model_id.split("/")[-1]
+        specific = re.search(r"\d", name) and re.search(r"[A-Za-z]{2}", name)
+        grouped.setdefault(name if specific else model_id, []).extend(entry)
+    return list(grouped.values())
+
+
+def min_percent() -> float:
+    """Smallest price move worth listing, from ALERT_MIN_PERCENT."""
+    raw = os.environ.get("ALERT_MIN_PERCENT", "").strip()
+    if not raw:
+        return DEFAULT_MIN_PERCENT
+    try:
+        value = float(raw)
+    except ValueError:
+        value = -1.0
+    if not math.isfinite(value) or value < 0:
+        print(f"⚠ ALERT_MIN_PERCENT is not a number of 0 or more, using {DEFAULT_MIN_PERCENT:g}")
+        return DEFAULT_MIN_PERCENT
+    return value
+
+
+def is_large(changes: list[dict[str, Any]], threshold: float) -> bool:
+    """True if any price of a model moved enough. No percent (from 0) is large."""
+    return any(c.get("percent_change") is None or abs(c["percent_change"]) >= threshold
+               for c in changes)
+
+
 def importance(change: dict[str, Any]) -> float:
     """Absolute percent change; unknown sorts last."""
     percent = change.get("percent_change")
     return abs(percent) if percent is not None else -1.0
 
 
-def group_changes(changelog: dict[str, Any]) -> tuple[dict[str, list], int]:
+def group_changes(changelog: dict[str, Any]) -> tuple[dict[str, list], list[str]]:
     """
     Group changes for display.
 
     Returns:
-        (groups, other_count). groups maps price_decrease / price_increase /
-        new_model / removed_model to a list of per-model change lists. Price
-        changes of one model are merged and filed under the direction of its
-        largest change. Everything else is only counted.
+        (groups, counted). groups maps price_decrease / price_increase /
+        new_model / removed_model to a list of change lists, one per line.
+        Price changes of one model are merged and filed under the direction of
+        its largest change; new models are merged across hosts. counted holds
+        the lines for what is only counted: small price moves and the rest.
     """
     groups: dict[str, list] = {
         "price_decrease": [], "price_increase": [], "new_model": [], "removed_model": []
@@ -187,10 +261,23 @@ def group_changes(changelog: dict[str, Any]) -> tuple[dict[str, list], int]:
         by_model.items(),
         key=lambda item: (-max(map(importance, item[1])), item[0])
     )
+    threshold = min_percent()
+    small = 0
     for _, changes in ranked:
-        groups[max(changes, key=importance)["change_type"]].append(changes)
+        if is_large(changes, threshold):
+            groups[max(changes, key=importance)["change_type"]].append(changes)
+        else:
+            small += 1
+    groups["new_model"] = group_new_models(groups["new_model"])
 
-    return groups, other
+    counted = []
+    if small:
+        counted.append(f"{small} smaller price change{'' if small == 1 else 's'} "
+                       f"under {threshold:g}%")
+    if other:
+        counted.append(f"Other changes: {other}")
+
+    return groups, counted
 
 
 SECTIONS = (
@@ -205,7 +292,7 @@ def summary_text(groups: dict[str, list]) -> str:
     """One-line summary, counted in models."""
     return (f"{len(groups['price_decrease'])} price decreases, "
             f"{len(groups['price_increase'])} price increases, "
-            f"{len(groups['new_model'])} new models, "
+            f"{sum(map(len, groups['new_model']))} new models, "
             f"{len(groups['removed_model'])} removed")
 
 
@@ -232,7 +319,7 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
     Returns:
         Discord webhook payload
     """
-    groups, other = group_changes(changelog)
+    groups, counted = group_changes(changelog)
     decreases, increases = len(groups["price_decrease"]), len(groups["price_increase"])
 
     if decreases > increases:
@@ -260,8 +347,7 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
     def build() -> str:
         parts = [f"{emoji} **LLM Price Alert**"]
         parts += [render_section(*section) for section in sections]
-        if other:
-            parts.append(f"Other changes: {other}")
+        parts += counted
         parts.append(quick_links)
         return "\n\n".join(parts)
 
@@ -297,7 +383,7 @@ def format_slack_message(changelog: dict[str, Any]) -> dict[str, Any]:
     Returns:
         Slack webhook payload
     """
-    groups, other = group_changes(changelog)
+    groups, counted = group_changes(changelog)
 
     def section(text: str) -> dict[str, Any]:
         return {"type": "section", "text": {"type": "mrkdwn", "text": text}}
@@ -323,8 +409,8 @@ def format_slack_message(changelog: dict[str, Any]) -> dict[str, Any]:
             text = render_section(header, lines, len(entries), "_")
         blocks.append(section(text))
 
-    if other:
-        blocks.append(section(f"Other changes: {other}"))
+    if counted:
+        blocks.append(section("\n".join(counted)))
 
     blocks.append({"type": "divider"})
     blocks.append({
@@ -350,8 +436,10 @@ def format_email(changelog: dict[str, Any]) -> tuple[str, str]:
     Returns:
         Tuple of (subject, html_body)
     """
-    groups, other = group_changes(changelog)
-    total = sum(map(len, groups.values())) + other
+    groups, counted = group_changes(changelog)
+    total = len({(c.get("model_id"), c.get("field")
+                  if c.get("change_type") not in ("price_increase", "price_decrease") else "price")
+                 for c in changelog.get("changes", [])})
 
     subject = f"🔔 LLM Price Alert: {total} change{'' if total == 1 else 's'} detected"
 
@@ -371,8 +459,7 @@ def format_email(changelog: dict[str, Any]) -> tuple[str, str]:
             html_parts.append(f"<li><em>...and {len(entries) - 15} more</em></li>")
         html_parts.append("</ul>")
 
-    if other:
-        html_parts.append(f"<p>Other changes: {other}</p>")
+    html_parts += [f"<p>{line}</p>" for line in counted]
 
     html_parts.extend([
         "<hr>",
@@ -540,8 +627,20 @@ def save_changelog(path: Path, changelog: dict[str, Any]) -> None:
     temp.replace(path)
 
 
+def has_news(changelog: dict[str, Any]) -> bool:
+    """False if nothing would be listed; prints why the alert is skipped."""
+    groups, counted = group_changes(changelog)
+    if any(groups.values()):
+        return True
+    reason = "; ".join(counted) or "the changes cancelled each other out"
+    print(f"ℹ Nothing worth an alert ({reason}), not sending")
+    return False
+
+
 def print_payloads(changelog: dict[str, Any]) -> None:
     """Show what would be sent, without sending anything."""
+    if not has_news(changelog):
+        return
     subject, body = format_email(changelog)
     for title, payload in (("Discord", format_discord_message(changelog)),
                            ("Slack", format_slack_message(changelog))):
@@ -571,12 +670,14 @@ def changes_for(changelog: dict[str, Any], channel: str) -> dict[str, Any]:
         if before is None:
             merged[key] = change
         elif key[1] == "model":
-            # Added then removed, or removed then added: nothing to report
-            if before.get("change_type") == change.get("change_type"):
+            # Added then removed, or back at the old price: nothing to report
+            came_back = change.get("change_type") == "new_model"
+            if (before.get("change_type") == change.get("change_type")
+                    or came_back and before.get("old_value") != change.get("new_value")):
                 merged[key] = change
         else:
             old, new = before.get("old_value"), change.get("new_value")
-            if old == new:
+            if old == new and "pricing_change" not in (before.get("change_type"), change.get("change_type")):
                 continue
             combined = {**change, "old_value": old}
             kinds = ("price_increase", "price_decrease")
@@ -584,27 +685,35 @@ def changes_for(changelog: dict[str, Any], channel: str) -> dict[str, Any]:
                 combined["change_type"] = kinds[0] if new > old else kinds[1]
                 combined["percent_change"] = round((new - old) / old * 100, 2) if old else None
             elif change.get("change_type") in kinds:
-                combined.update(change_type="pricing_change", percent_change=None)
+                combined = change  # Not comparable with the older price: report the real move
             merged[key] = combined
     return {**changelog, "changes": list(merged.values())}
 
 
 def deliver(changelog: dict[str, Any], channels: list[str],
-            on_sent: Callable[[str], None]) -> dict[str, bool]:
-    """Try every channel; one failure never stops the others."""
+            on_sent: Callable[[str], None]) -> dict[str, str]:
+    """
+    Try every channel; one failure never stops the others.
+
+    Returns "sent", "skipped" (nothing worth sending: handled) or "failed".
+    """
     senders = {
-        "discord": lambda: send_discord(format_discord_message(changes_for(changelog, "discord"))),
-        "slack": lambda: send_slack(format_slack_message(changes_for(changelog, "slack"))),
-        "email": lambda: send_email(changes_for(changelog, "email")),
+        "discord": lambda view: send_discord(format_discord_message(view)),
+        "slack": lambda view: send_slack(format_slack_message(view)),
+        "email": send_email,
     }
     results = {}
     for channel in channels:
         try:
-            results[channel] = senders[channel]()
+            view = changes_for(changelog, channel)
+            if not has_news(view):
+                results[channel] = "skipped"
+            else:
+                results[channel] = "sent" if senders[channel](view) else "failed"
         except Exception as e:
             print(f"❌ Failed to build {channel} notification: {type(e).__name__}")
-            results[channel] = False
-        if results[channel]:
+            results[channel] = "failed"
+        if results[channel] != "failed":
             on_sent(channel)
     return results
 
@@ -725,7 +834,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print("\n📤 Sending notifications...")
     results = deliver(changelog, pending, record)
 
-    failed = [c for c, ok in results.items() if not ok]
+    failed = [c for c, result in results.items() if result == "failed"]
+    skipped = sum(result == "skipped" for result in results.values())
 
     if not args.test and not failed:
         changelog["notified"] = True
@@ -735,7 +845,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("✓ Marked latest.json as notified (kept for API access)")
 
     print("\n" + "=" * 60)
-    print(f"Alert sending completed: {len(results) - len(failed)} sent, {len(failed)} failed")
+    print(f"Alert sending completed: {len(results) - len(failed) - skipped} sent, "
+          f"{skipped} skipped, {len(failed)} failed")
     if failed:
         print(f"❌ Failed channels: {', '.join(failed)}")
     if args.test:
