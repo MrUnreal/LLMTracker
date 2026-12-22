@@ -1,6 +1,6 @@
 # 💰 LLM Price Tracker
 
-**Compare pricing for 2,100+ AI models from OpenRouter and LiteLLM. Updated every 6 hours.**
+**Compare pricing for 5,600+ AI models from OpenRouter and LiteLLM. Updated every 6 hours.**
 
 🌐 **[Live Site](https://mrunreal.github.io/LLMTracker/)** · 📊 [Compare Models](https://mrunreal.github.io/LLMTracker/compare.html) · 🧮 [Cost Calculator](https://mrunreal.github.io/LLMTracker/calculator.html)
 
@@ -10,8 +10,8 @@
 
 | Feature | Description |
 |---------|-------------|
-| 📊 **Model Comparison** | Side-by-side comparison of 2,100+ models with sorting and filtering |
-| 🧮 **Cost Calculator** | Estimate monthly costs based on your token usage |
+| 📊 **Model Comparison** | Side-by-side comparison of 5,600+ models with sorting and filtering |
+| 🧮 **Cost Calculator** | Estimate monthly costs based on your token usage, with price history charts per model |
 | 🔍 **Model Finder** | Find models by category, price range, or context window |
 | 📈 **Price Changes** | Track historical price changes over time |
 | 🔌 **Free API** | Access raw JSON data for your own applications |
@@ -20,8 +20,10 @@
 
 Pricing data is aggregated from:
 
-- **[OpenRouter](https://openrouter.ai/)** — 350+ models with real-time pricing
-- **[LiteLLM](https://github.com/BerriAI/litellm)** — 2,200+ model configurations
+- **[OpenRouter](https://openrouter.ai/)** — about 490 models with real-time pricing
+- **[LiteLLM](https://github.com/BerriAI/litellm)** — 5,100+ priced model entries
+
+Models listed by both sources are merged into one entry. Where a model has time-of-day pricing, its listed price is the peak price.
 
 Data is automatically updated every 6 hours via GitHub Actions.
 
@@ -33,16 +35,54 @@ Access the pricing data directly as JSON (no authentication required):
 https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json
 ```
 
+The repository has these data files:
+
+- `data/current/prices.json`: current prices for every model
+- `data/changelog/latest.json`: what this run changed, compared with the previous run (used for alerts)
+- `data/changelog/YYYY-MM-DD.json`: net changes of that day, compared with the last snapshot of an earlier day
+- `data/history/YYYY/MM/DD.json`: the full price data as it was on that day
+
 See the [data documentation](https://mrunreal.github.io/LLMTracker/api.html) for schema details.
 
 ## How It Works
 
 1. **GitHub Actions** scrapes pricing APIs every 6 hours
 2. **Data is normalized** into a unified schema and committed to Git
-3. **Static website** is regenerated and deployed to GitHub Pages
-4. **Price changes** are detected and logged in the changelog
+3. **Price changes** are detected and logged in the changelog
+4. **Static website** is regenerated, deployed to GitHub Pages, and alerts are sent when prices changed
+
+The deploy step is called explicitly from the scrape workflow. Commits pushed with the default `GITHUB_TOKEN` do not trigger other workflows, so the push trigger in the deploy workflow would never run for them.
 
 No databases, no servers — just Git as the source of truth.
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/scrape.py
+python scripts/normalize.py
+python scripts/detect_changes.py
+python scripts/generate_site.py
+python -m pytest tests
+```
+
+The scripts run in this order and write into `data/` and `website/`. The scrape step needs network access.
+
+## Alerts
+
+Alerts are sent by `scripts/send_alerts.py` when an update has changes. Configure these repository secrets:
+
+- `WEBHOOK_URL` or `DISCORD_WEBHOOK_URL`: Discord webhook
+- `SLACK_WEBHOOK_URL`: Slack webhook
+- `BUTTONDOWN_API_KEY`: Buttondown API key for subscriber email
+
+Subscriber email also needs the repository variable `BUTTONDOWN_SEND` set to `true`. Without it, email is not sent to subscribers.
+
+To preview what would be sent without sending anything:
+
+```bash
+python scripts/send_alerts.py --dry-run
+```
 
 ## License
 
