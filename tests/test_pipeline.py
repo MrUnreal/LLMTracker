@@ -273,7 +273,6 @@ def repo(monkeypatch, tmp_path):
     """An empty data directory, with helpers to run the detection on it."""
     class Repo:
         root = tmp_path
-        output = tmp_path / "github_output"
         
         def path(self, day):
             return tmp_path / "history" / f"{day:%Y/%m/%d}.json"
@@ -292,7 +291,6 @@ def repo(monkeypatch, tmp_path):
     for name in ("current", "history", "changelog"):
         monkeypatch.setattr(dc, f"{name.upper()}_DIR", tmp_path / name)
     monkeypatch.setattr(backfill_changelog, "CHANGELOG_DIR", tmp_path / "changelog")
-    monkeypatch.setenv("GITHUB_OUTPUT", str(Repo.output))
     return Repo()
 
 
@@ -311,7 +309,6 @@ def test_daily_file_is_the_net_diff_of_all_runs(repo):
     assert "compared_to" not in repo.log("latest")
     assert ids(repo.log()) == ["b", "a"]
     assert repo.log()["compared_to"] == str(TODAY - timedelta(days=2))
-    assert repo.output.read_text() == "has_changes=true\nhas_changes=true\n"
 
 
 def test_reverted_change_empties_the_daily_file(repo):
@@ -327,7 +324,6 @@ def test_quiet_run_writes_no_changelog(repo):
     repo.history(1, a=model(1.0))
     assert not repo.run(a=model(1.0))
     assert repo.log() is None and repo.log("latest") is None
-    assert repo.output.read_text() == "has_changes=false\n"
 
 
 def test_history_is_compact_and_current_is_indented(repo):
@@ -337,25 +333,11 @@ def test_history_is_compact_and_current_is_indented(repo):
     assert json.loads(text) == snapshot(a=model(1.0))
 
 
-@pytest.mark.parametrize("hours, notified, expected", [(1, None, True), (47, False, True), (49, None, False), (1, True, False)])
-def test_failed_alert_is_retried(repo, hours, notified, expected):
-    repo.history(0, a=model(1.0))
-    latest = {
-        "generated_at": (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(),
-        "changes": [{"model_id": "a"}],
-    }
-    if notified is not None:
-        latest["notified"] = notified
-    dc.save_json(repo.root / "changelog" / "latest.json", latest)
-    assert repo.run(a=model(1.0)) is expected
-
-
 def test_missing_or_empty_prices_fail(repo):
     with pytest.raises(FileNotFoundError):
         dc.main()
     with pytest.raises(ValueError):
         repo.run()
-    assert not repo.output.exists()
 
 
 # --- backfill_changelog.py ---------------------------------------------------
@@ -448,27 +430,6 @@ def test_tier_prices():
     [tier] = litellm.pricing.tiers
     assert (tier.above_tokens, tier.input_per_million, tier.cache_read_per_million) == (200000, 4, 0.2)
     assert tier.output_per_million == litellm.pricing.output_per_million
-
-
-def test_undelivered_alerts_survive_new_changes(repo):
-    def latest():
-        return dc.load_json(repo.root / "changelog" / "latest.json")
-    
-    repo.history(0, a=model(1.0), b=model(1.0))
-    repo.run(a=model(2.0), b=model(1.0))
-    dc.save_json(repo.root / "changelog" / "latest.json", {**latest(), "notified_channels": ["slack"]})
-    repo.run(a=model(2.0), b=model(3.0))
-    
-    assert [c["model_id"] for c in latest()["changes"]] == ["b"]
-    [entry] = latest()["undelivered"]
-    assert [c["model_id"] for c in entry["changes"]] == ["a"] and entry["notified_channels"] == ["slack"]
-    
-    repo.run(a=model(2.0), b=model(4.0))
-    assert [e["notified_channels"] for e in latest()["undelivered"]] == [["slack"], []]
-    
-    dc.save_json(repo.root / "changelog" / "latest.json", {**latest(), "notified": True})
-    repo.run(a=model(2.0), b=model(5.0))
-    assert "undelivered" not in latest()
 
 
 # --- media.json and deprecation dates ----------------------------------------

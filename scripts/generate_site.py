@@ -3054,7 +3054,7 @@ def generate_changelog(prices: dict, changelogs: list[dict]) -> str:
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div>
                     <h2 class="text-xl md:text-2xl font-bold mb-1">🔔 Never Miss a Price Drop</h2>
-                    <p class="text-white/90 text-sm md:text-base">Join our Discord to get instant alerts when prices change</p>
+                    <p class="text-white/90 text-sm md:text-base">Join our Discord for a daily summary of price changes</p>
                 </div>
                 <a href="https://discord.gg/AZUajwQuvA" target="_blank" rel="noopener" 
                    class="whitespace-nowrap bg-white text-brand-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all hover:shadow-lg">
@@ -3268,7 +3268,7 @@ ENDPOINTS = [
      "(<code>compared_to</code>). It is recomputed on each update during the day. Use this for a record of changes."),
     ("Changes of the Latest Update", f"{RAW_URL}changelog/latest.json",
      "Only what the most recent update with changes found, compared with the update before it. "
-     "Use this for alerts. It is not a summary of the day."),
+     "It is not a summary of the day."),
     ("Price History per Model", f"{BASE_URL}data/history.json",
      "The dates on which each current model changed price, as <code>[date, price]</code> points. The first point is "
      "the price when tracking began. <code>partial</code> marks models with changes that were not recorded."),

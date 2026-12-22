@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -10,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
+import detect_changes as dc  # noqa: E402
 import send_alerts as sa  # noqa: E402
 
 DISCORD = "https://discord.test/api/webhooks/1/DISCORD-SECRET"
@@ -41,7 +43,8 @@ def isolated(monkeypatch, tmp_path):
     for name in ("WEBHOOK_URL", "DISCORD_WEBHOOK_URL", "SLACK_WEBHOOK_URL", "BUTTONDOWN_API_KEY",
                  "BUTTONDOWN_SEND", "ALERT_MIN_PERCENT"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setattr(sa, "CHANGELOG_DIR", tmp_path)
+    monkeypatch.setattr(sa, "STATE_PATH", tmp_path / "alerts.json")
+    monkeypatch.setattr(dc, "HISTORY_DIR", tmp_path / "history")
 
     def refuse(request):
         raise AssertionError("unexpected request")
@@ -56,13 +59,6 @@ def set_transport(monkeypatch, handler):
     monkeypatch.setattr(
         sa.httpx, "Client",
         lambda **kwargs: REAL_CLIENT(transport=httpx.MockTransport(handler), **kwargs))
-
-
-def write_latest(tmp_path, **extra):
-    data = {"changes": [price("p/modèle")], "summary": {"price_decreases": 1}, **extra}
-    path = tmp_path / "latest.json"
-    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    return path
 
 
 def read(path):
@@ -151,50 +147,6 @@ def test_escaping():
     assert "&lt;d&gt;&amp;" in email and "<d>" not in email
 
 
-def test_nothing_configured_leaves_file_alone(tmp_path):
-    path = write_latest(tmp_path)
-    before = path.read_bytes()
-    assert sa.main([]) == 0
-    assert path.read_bytes() == before
-
-
-def test_partial_failure_then_retry(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("WEBHOOK_URL", DISCORD)
-    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
-    path = write_latest(tmp_path, custom="kept")
-    calls, slack_up = [], False
-
-    def handler(request):
-        calls.append(request.url.host)
-        ok = request.url.host == "discord.test" or slack_up
-        return httpx.Response(204 if ok else 404)
-
-    set_transport(monkeypatch, handler)
-    assert sa.main([]) == 1
-    data = read(path)
-    assert data["notified_channels"] == ["discord"] and "notified" not in data
-
-    calls.clear()
-    slack_up = True
-    assert sa.main([]) == 0
-    assert calls == ["slack.test"]
-    data = read(path)
-    assert data["notified"] is True and data["notified_at"]
-    assert data["notified_channels"] == ["discord", "slack"]
-    assert data["custom"] == "kept"
-    assert "modèle" in path.read_text(encoding="utf-8")
-    assert "SECRET" not in capsys.readouterr().out
-
-
-def test_first_channel_failing_does_not_stop_others(monkeypatch, tmp_path):
-    monkeypatch.setenv("DISCORD_WEBHOOK_URL", DISCORD)
-    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
-    path = write_latest(tmp_path)
-    set_transport(monkeypatch, lambda r: httpx.Response(400 if r.url.host == "discord.test" else 200))
-    assert sa.main([]) == 1
-    assert read(path)["notified_channels"] == ["slack"]
-
-
 @pytest.mark.parametrize("failure", ["status", "transport", "invalid_url"])
 def test_secrets_never_printed(monkeypatch, capsys, failure):
     url = "https://discord.test:bad/SECRET" if failure == "invalid_url" else DISCORD
@@ -246,16 +198,6 @@ def test_buttondown_request(monkeypatch):
     assert json.loads(seen[0].content)["status"] == "about_to_send"
 
 
-def test_dry_run_sends_and_writes_nothing(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("WEBHOOK_URL", DISCORD)
-    path = write_latest(tmp_path, notified=True)
-    before = path.read_bytes()
-    assert sa.main(["--dry-run"]) == 0
-    assert path.read_bytes() == before
-    out = capsys.readouterr().out
-    assert "p/modèle" in out and "SECRET" not in out
-
-
 def test_test_mode_skips_email_and_writes_nothing(monkeypatch, tmp_path):
     monkeypatch.setenv("WEBHOOK_URL", DISCORD)
     monkeypatch.setenv("BUTTONDOWN_API_KEY", "key")
@@ -270,30 +212,6 @@ def test_test_mode_skips_email_and_writes_nothing(monkeypatch, tmp_path):
     assert sa.main(["--test"]) == 0
     assert hosts == ["discord.test"]
     assert not list(tmp_path.iterdir())
-
-
-def test_email_needs_explicit_opt_in(monkeypatch, tmp_path):
-    monkeypatch.setenv("BUTTONDOWN_API_KEY", "key")  # default transport refuses requests
-    path = write_latest(tmp_path)
-    before = path.read_bytes()
-    assert sa.main([]) == 0
-    assert path.read_bytes() == before
-
-
-def test_undelivered_changes_are_added_per_channel():
-    def move(model, old, new):
-        kind = "price_increase" if new > old else "price_decrease"
-        return {"model_id": model, "field": "input_per_million", "change_type": kind,
-                "old_value": old, "new_value": new, "percent_change": 1}
-
-    changelog = {
-        "changes": [move("a", 2, 4), move("b", 5, 1)],
-        "undelivered": [{"notified_channels": ["slack"], "changes": [move("a", 1, 2), move("b", 1, 5), move("c", 1, 2)]}],
-    }
-    discord = {c["model_id"]: c for c in sa.changes_for(changelog, "discord")["changes"]}
-    assert set(discord) == {"a", "c"}  # b went back to its old price
-    assert (discord["a"]["old_value"], discord["a"]["new_value"], discord["a"]["percent_change"]) == (1, 4, 300)
-    assert sa.changes_for(changelog, "slack") is changelog
 
 
 def move(model, percent, field="input"):
@@ -324,41 +242,6 @@ def test_min_percent(monkeypatch, capsys, raw, expected, warns):
     assert ("ALERT_MIN_PERCENT" in capsys.readouterr().out) is warns
 
 
-def test_alert_with_only_small_moves_is_skipped_and_marked(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("WEBHOOK_URL", DISCORD)  # default transport refuses requests
-    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
-    changes = [move("a/b", 1.0), {"model_id": "c/d", "change_type": "context_change",
-                                   "field": "context_window"}]
-    path = write_latest(tmp_path)
-    path.write_text(json.dumps({"changes": changes}), encoding="utf-8")
-    assert sa.main([]) == 0
-    data = read(path)
-    assert data["notified"] is True and data["notified_channels"] == ["discord", "slack"]
-    out = capsys.readouterr().out
-    assert "1 smaller price change under 5%; Other changes: 1" in out
-    assert "0 sent, 2 skipped, 0 failed" in out
-
-
-def test_skip_is_decided_per_channel(monkeypatch, tmp_path):
-    monkeypatch.setenv("WEBHOOK_URL", DISCORD)
-    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
-    path = write_latest(tmp_path)
-    path.write_text(json.dumps({
-        "changes": [move("a/b", 1.0)],
-        "undelivered": [{"notified_channels": ["discord"], "changes": [new_model("x/new-1")]}],
-    }), encoding="utf-8")
-    hosts = []
-
-    def handler(request):
-        hosts.append(request.url.host)
-        return httpx.Response(200)
-
-    set_transport(monkeypatch, handler)
-    assert sa.main([]) == 0
-    assert hosts == ["slack.test"]
-    assert read(path)["notified"] is True
-
-
 def test_new_models_grouped_across_hosts():
     changelog = {"changes": [
         new_model("aws/llama-9", 2.0, 4.0),
@@ -375,21 +258,133 @@ def test_new_models_grouped_across_hosts():
     discord, slack, email = all_text(changelog)
     assert "• [llama-9](" in discord and "model=bedrock/eu/llama-9)" in discord
     assert "8 new models" in slack and "8 new models" in email
-    assert "8 changes detected" in sa.format_email(changelog)[0]
+    assert ": 8 changes" in sa.format_email(changelog)[0]
 
 
-def test_undelivered_changes_never_hide_a_real_move():
-    def view(before, after):
-        changelog = {"changes": [after], "undelivered": [{"notified_channels": [], "changes": [before]}]}
-        return sa.changes_for(changelog, "discord")["changes"]
+# --- Daily summary -----------------------------------------------------------
 
-    base = {"model_id": "a", "field": "input_per_million"}
-    drop = {**base, "change_type": "price_decrease", "old_value": 0.3, "new_value": 0.1, "percent_change": -66.67}
-    schedule = {**base, "change_type": "pricing_change", "old_value": 0.1, "new_value": 0.3, "percent_change": None}
-    assert view(schedule, drop) == [drop]
+TODAY = datetime.now(timezone.utc).date()
 
-    removed = {"model_id": "a", "field": "model", "change_type": "removed_model", "old_value": {"input_per_million": 1}}
-    added = {"model_id": "a", "field": "model", "change_type": "new_model", "new_value": {"input_per_million": 3}}
-    assert view(removed, added) == [added]
-    assert view(removed, {**added, "new_value": {"input_per_million": 1}}) == []
-    assert view(added, removed) == []
+
+def ago(days):
+    return TODAY - timedelta(days=days)
+
+
+def snapshot(days_ago, **prices):
+    """Write the snapshot of a day: model name -> input price."""
+    dc.save_json(dc.HISTORY_DIR / f"{ago(days_ago):%Y/%m/%d}.json", {"models": {
+        f"p/{name}": {"price_status": "x", "pricing": {"input_per_million": p, "output_per_million": 1.0}}
+        for name, p in prices.items()}}, compact=True)
+
+
+@pytest.fixture
+def channels(monkeypatch):
+    """Discord and Slack are configured; returns the sent bodies and per-host status."""
+    monkeypatch.setenv("WEBHOOK_URL", DISCORD)
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", SLACK)
+    sent, status = [], {}
+
+    def handler(request):
+        code = status.get(request.url.host, 200)
+        if code == 200:
+            sent.append((request.url.host.split(".")[0], json.loads(request.content)))
+        return httpx.Response(code)
+
+    set_transport(monkeypatch, handler)
+    return sent, status
+
+
+def state():
+    return read(sa.STATE_PATH)["last_sent"]
+
+
+def test_one_summary_per_day_with_net_changes(channels):
+    sent, _ = channels
+    snapshot(2, a=1.0, b=1.0)
+    snapshot(1, a=2.0, b=1.0)
+    snapshot(0, a=2.0, b=9.0)  # Today is not over: b is not reported yet
+    assert sa.main([]) == 0
+    assert [host for host, _ in sent] == ["discord", "slack"]
+    text = sent[0][1]["embeds"][0]["description"]
+    assert "p/a" in text and "p/b" not in text and str(ago(1).year) in text
+    assert state() == {"discord": str(ago(1)), "slack": str(ago(1))}
+    before = sa.STATE_PATH.read_bytes()
+    assert sa.main([]) == 0
+    assert len(sent) == 2 and sa.STATE_PATH.read_bytes() == before
+
+
+def test_failed_channel_catches_up_with_net_changes(channels, monkeypatch, capsys):
+    sent, status = channels
+    snapshot(3, a=1.0, b=1.0)
+    snapshot(2, a=2.0, b=5.0)
+    snapshot(1, a=4.0, b=1.0)
+    dc.save_json(sa.STATE_PATH, {"last_sent": {"discord": str(ago(3)), "slack": str(ago(2))}, "x": 1})
+    status["discord.test"] = 404
+    assert sa.main([]) == 1
+    assert [host for host, _ in sent] == ["slack"]
+    assert state() == {"discord": str(ago(3)), "slack": str(ago(1))}
+    status.clear()
+    assert sa.main([]) == 0
+    assert [host for host, _ in sent] == ["slack", "discord"]
+    text = sent[1][1]["embeds"][0]["description"]
+    assert "$1.00 → $4.00" in text and "p/b" not in text  # b came back to its old price
+    assert " to " in text.splitlines()[0]
+    assert read(sa.STATE_PATH)["x"] == 1
+    assert "SECRET" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("days,last,expected", [
+    ([0], None, None), ([1, 0], None, None),        # Nothing to compare yet
+    ([3, 2, 1, 0], None, (2, 1)),                   # New channel: one day only
+    ([3, 2, 1, 0], 1, None), ([3, 2, 1, 0], 0, None),
+    ([4, 2, 1], 3, (4, 1)),                         # No snapshot on the last day sent
+    ([5, 4], 4, None),                              # Scraper down: nothing new
+    ([30, 9, 8, 1], 30, (8, 1)),                    # Off for long: at most 7 days
+    ([3, 2, 1], 5, (3, 1)),
+])
+def test_pick_days(days, last, expected):
+    result = sa.pick_days([ago(d) for d in days], None if last is None else ago(last), TODAY)
+    assert result == (expected and tuple(map(ago, expected)))
+
+
+def test_period_text():
+    assert sa.period_text(date(2026, 12, 21), date(2026, 12, 22)) == "December 22, 2026"
+    assert sa.period_text(date(2026, 12, 30), date(2027, 1, 1)) == "December 31 to January 1, 2027"
+
+
+def test_quiet_day_is_recorded_without_a_message(channels, capsys):
+    sent, _ = channels
+    snapshot(2, a=1.0)
+    snapshot(1, a=1.01)
+    assert sa.main([]) == 0
+    assert not sent and state() == {"discord": str(ago(1)), "slack": str(ago(1))}
+    out = capsys.readouterr().out
+    assert "1 smaller price change under 5%" in out and "0 sent, 2 skipped, 0 failed" in out
+
+
+def test_unreadable_state_sends_nothing(channels):
+    sent, _ = channels
+    snapshot(2, a=1.0)
+    snapshot(1, a=2.0)
+    sa.STATE_PATH.write_text("{", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        sa.main([])
+    assert not sent
+
+
+def test_nothing_is_recorded_without_a_channel_or_email_opt_in(monkeypatch):
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "key")  # default transport refuses requests
+    snapshot(2, a=1.0)
+    snapshot(1, a=2.0)
+    assert sa.main([]) == 0
+    assert not sa.STATE_PATH.exists()
+
+
+def test_dry_run_sends_and_writes_nothing(channels, capsys):
+    sent, _ = channels
+    snapshot(2, a=1.0)
+    snapshot(1, a=2.0)
+    assert sa.main(["--dry-run"]) == 0
+    assert not sent and not sa.STATE_PATH.exists()
+    out = capsys.readouterr().out
+    assert "p/a" in out and "SECRET" not in out

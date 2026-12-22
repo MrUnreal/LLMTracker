@@ -1,4 +1,4 @@
-name: Send Alerts
+name: Send Daily Summary
 
 on:
   workflow_call:
@@ -11,6 +11,10 @@ jobs:
   send-alerts:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A manual run must not send the same summary at the same time
+    concurrency:
+      group: alerts
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repository
@@ -28,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Send alerts
+      - name: Send summary
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -41,20 +45,21 @@ jobs:
         run: python scripts/send_alerts.py
 
       # Also after a partial failure, so channels that worked are not sent twice
-      - name: Commit notified status
+      - name: Record what was sent
         if: ${{ !cancelled() }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/changelog/latest.json
+          # The file does not exist while no channel is configured
+          if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Mark changelog as notified"
+          git commit -m "Record daily summary as sent"
           for attempt in 1 2 3; do
             git push origin HEAD:main && exit 0
             git pull --rebase origin main
           done
-          echo "::error::Could not push the notified status"
+          echo "::error::Could not record the summary as sent"
           exit 1

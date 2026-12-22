@@ -1,10 +1,18 @@
 """
 LLM Price Tracker - Alert Sender Module
 
-Purpose: Send notifications to Discord, Slack, and Email when price changes are detected.
+Purpose: Send one summary of price changes per day to Discord, Slack, and Email.
+
+Runs after every scrape, but only sends once a UTC day is over: the first run of
+a new day compares the last snapshot of the day before with the snapshot each
+channel was last told about. A missed or failed summary is therefore included in
+the next one, and a price that moved and came back is not reported.
 
 Input:
-- data/changelog/latest.json
+- data/history/YYYY/MM/DD.json (one snapshot per day)
+
+Input and output:
+- data/alerts.json: the last day each channel has been told about
 
 Environment Variables:
 - DISCORD_WEBHOOK_URL (or WEBHOOK_URL): Discord webhook for notifications
@@ -28,16 +36,18 @@ import sys
 import time
 import httpx
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any, Callable, Optional
 from urllib.parse import quote
+
+from detect_changes import detect_price_changes, generate_changelog, list_snapshots, save_json
 
 
 # Paths
 PROJECT_ROOT = Path(__file__).parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
-CHANGELOG_DIR = DATA_DIR / "changelog"
+STATE_PATH = DATA_DIR / "alerts.json"
 
 # Configuration
 WEBSITE_URL = "https://mrunreal.github.io/LLMTracker"
@@ -54,6 +64,9 @@ SLACK_SECTION_LIMIT = 3000
 
 CHANNELS = ("discord", "slack", "email")
 DEFAULT_MIN_PERCENT = 5.0
+
+# A channel that was off for longer is not sent everything it missed
+MAX_CATCH_UP = timedelta(days=7)
 
 
 def load_json(filepath: Path) -> dict[str, Any]:
@@ -288,6 +301,12 @@ SECTIONS = (
 )
 
 
+def heading(changelog: dict[str, Any]) -> str:
+    """Title of the message, with the days it covers if known."""
+    period = changelog.get("period")
+    return f"LLM price changes, {period}" if period else "LLM price changes"
+
+
 def summary_text(groups: dict[str, list]) -> str:
     """One-line summary, counted in models."""
     return (f"{len(groups['price_decrease'])} price decreases, "
@@ -345,7 +364,7 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
     )
 
     def build() -> str:
-        parts = [f"{emoji} **LLM Price Alert**"]
+        parts = [f"{emoji} **{heading(changelog)}**"]
         parts += [render_section(*section) for section in sections]
         parts += counted
         parts.append(quick_links)
@@ -358,7 +377,7 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
         description = build()
 
     embed = {
-        "title": "LLM Price Tracker Update",
+        "title": "LLM Price Tracker: Daily Summary",
         "description": description,
         "url": f"{WEBSITE_URL}/changelog.html",
         "color": color,
@@ -391,7 +410,7 @@ def format_slack_message(changelog: dict[str, Any]) -> dict[str, Any]:
     blocks = [
         {
             "type": "header",
-            "text": {"type": "plain_text", "text": "🔔 LLM Price Alert", "emoji": True}
+            "text": {"type": "plain_text", "text": f"🔔 {heading(changelog)}", "emoji": True}
         },
         section(f"*Summary:* {summary_text(groups)}"),
         {"type": "divider"}
@@ -441,10 +460,10 @@ def format_email(changelog: dict[str, Any]) -> tuple[str, str]:
                   if c.get("change_type") not in ("price_increase", "price_decrease") else "price")
                  for c in changelog.get("changes", [])})
 
-    subject = f"🔔 LLM Price Alert: {total} change{'' if total == 1 else 's'} detected"
+    subject = f"🔔 {heading(changelog)}: {total} change{'' if total == 1 else 's'}"
 
     html_parts = [
-        "<h2>🔔 LLM Price Alert</h2>",
+        f"<h2>🔔 {heading(changelog)}</h2>",
         f"<p><strong>Summary:</strong> {summary_text(groups)}</p>",
         "<hr>"
     ]
@@ -538,7 +557,7 @@ def channel_secret(channel: str) -> str:
 
 
 def email_enabled() -> bool:
-    """Email reaches every subscriber, up to 4 times a day, so it is opt-in."""
+    """Email reaches every subscriber, so it is opt-in."""
     return os.environ.get("BUTTONDOWN_SEND", "").strip().lower() == "true"
 
 
@@ -581,6 +600,7 @@ def create_test_changelog() -> dict[str, Any]:
     """
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "period": "test message",
         "changes": [
             {
                 "model_id": "openai/gpt-4o",
@@ -619,14 +639,6 @@ def create_test_changelog() -> dict[str, Any]:
     }
 
 
-def save_changelog(path: Path, changelog: dict[str, Any]) -> None:
-    """Write the changelog back atomically."""
-    temp = path.with_name(path.name + ".tmp")
-    with open(temp, "w", encoding="utf-8") as f:
-        json.dump(changelog, f, indent=2, ensure_ascii=False)
-    temp.replace(path)
-
-
 def has_news(changelog: dict[str, Any]) -> bool:
     """False if nothing would be listed; prints why the alert is skipped."""
     groups, counted = group_changes(changelog)
@@ -649,72 +661,67 @@ def print_payloads(changelog: dict[str, Any]) -> None:
     print(f"\n----- Email -----\nSubject: {subject}\n{body}")
 
 
-def changes_for(changelog: dict[str, Any], channel: str) -> dict[str, Any]:
+def period_text(base: date, end: date) -> str:
+    """The days covered by the changes from the end of base to the end of end."""
+    first = base + timedelta(days=1)
+    last_text = f"{end:%B} {end.day}, {end.year}"
+    return last_text if first >= end else f"{first:%B} {first.day} to {last_text}"
+
+
+def pick_days(days: list[date], last_sent: Optional[date], today: date) -> Optional[tuple[date, date]]:
     """
-    Add the changes of earlier alerts that this channel never received.
+    Choose the two snapshots to compare for a channel.
 
-    Several changes of one price become one, from the oldest to the newest
-    value. Changes that cancelled each other out are dropped.
+    Args:
+        days: Days that have a snapshot, oldest first
+        last_sent: Last day the channel was told about, None for a new channel
+        today: Still running, so never summarized
+
+    Returns:
+        (base, end), or None if there is no finished day the channel is missing
     """
-    earlier = [
-        entry["changes"] for entry in changelog.get("undelivered", [])
-        if channel not in entry.get("notified_channels", [])
-    ]
-    if not earlier:
-        return changelog
-
-    merged: dict[tuple, dict[str, Any]] = {}
-    for change in [c for changes in [*earlier, changelog.get("changes", [])] for c in changes]:
-        key = (change.get("model_id"), change.get("field"))
-        before = merged.pop(key, None)
-        if before is None:
-            merged[key] = change
-        elif key[1] == "model":
-            # Added then removed, or back at the old price: nothing to report
-            came_back = change.get("change_type") == "new_model"
-            if (before.get("change_type") == change.get("change_type")
-                    or came_back and before.get("old_value") != change.get("new_value")):
-                merged[key] = change
-        else:
-            old, new = before.get("old_value"), change.get("new_value")
-            if old == new and "pricing_change" not in (before.get("change_type"), change.get("change_type")):
-                continue
-            combined = {**change, "old_value": old}
-            kinds = ("price_increase", "price_decrease")
-            if before.get("change_type") in kinds and change.get("change_type") in kinds:
-                combined["change_type"] = kinds[0] if new > old else kinds[1]
-                combined["percent_change"] = round((new - old) / old * 100, 2) if old else None
-            elif change.get("change_type") in kinds:
-                combined = change  # Not comparable with the older price: report the real move
-            merged[key] = combined
-    return {**changelog, "changes": list(merged.values())}
+    finished = [day for day in days if day < today]
+    if len(finished) < 2:
+        return None
+    end = finished[-1]
+    if last_sent is None:
+        return finished[-2], end
+    if last_sent >= end:
+        return None
+    start = max(last_sent, end - MAX_CATCH_UP)
+    return max((day for day in finished if day <= start), default=finished[0]), end
 
 
-def deliver(changelog: dict[str, Any], channels: list[str],
-            on_sent: Callable[[str], None]) -> dict[str, str]:
+def build_digest(snapshots: dict[date, Path], base: date, end: date) -> dict[str, Any]:
+    """Net changes between two daily snapshots, as a changelog."""
+    changes = detect_price_changes(load_json(snapshots[base]), load_json(snapshots[end]))
+    return {**generate_changelog(changes), "period": period_text(base, end)}
+
+
+def deliver(changelogs: dict[str, dict[str, Any]],
+            on_done: Callable[[str], None]) -> dict[str, str]:
     """
-    Try every channel; one failure never stops the others.
+    Send each channel its changelog; one failure never stops the others.
 
     Returns "sent", "skipped" (nothing worth sending: handled) or "failed".
     """
     senders = {
-        "discord": lambda view: send_discord(format_discord_message(view)),
-        "slack": lambda view: send_slack(format_slack_message(view)),
+        "discord": lambda changelog: send_discord(format_discord_message(changelog)),
+        "slack": lambda changelog: send_slack(format_slack_message(changelog)),
         "email": send_email,
     }
     results = {}
-    for channel in channels:
+    for channel, changelog in changelogs.items():
         try:
-            view = changes_for(changelog, channel)
-            if not has_news(view):
+            if not has_news(changelog):
                 results[channel] = "skipped"
             else:
-                results[channel] = "sent" if senders[channel](view) else "failed"
+                results[channel] = "sent" if senders[channel](changelog) else "failed"
         except Exception as e:
             print(f"❌ Failed to build {channel} notification: {type(e).__name__}")
             results[channel] = "failed"
         if results[channel] != "failed":
-            on_sent(channel)
+            on_done(channel)
     return results
 
 
@@ -723,15 +730,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     Main entry point for the alert sender.
 
     Workflow:
-    1. Load changelog/latest.json (or use test data with --test flag)
-    2. Send to each configured channel that has not received it yet
-    3. Record successful channels in latest.json
+    1. Find the finished days each configured channel has not been told about
+    2. Send it one summary of them (or test data with --test)
+    3. Record the last day sent per channel in data/alerts.json
 
     Usage:
-        python send_alerts.py                       # Send real changelog alerts
+        python send_alerts.py                       # Send the summaries that are due
         python send_alerts.py --test                # Send dummy test notification
-        python send_alerts.py --dry-run             # Print payloads, send nothing
-        python send_alerts.py --dry-run --file X    # Same, for another changelog
+        python send_alerts.py --dry-run             # Print the last finished day, send nothing
+        python send_alerts.py --dry-run --file X    # Same, for a changelog file
 
     Returns:
         1 if any configured channel failed, else 0
@@ -765,40 +772,20 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(f"Started at: {datetime.now(timezone.utc).isoformat()}")
     print("=" * 60)
 
-    changelog_path = args.file or CHANGELOG_DIR / "latest.json"
-
-    # Load changelog (or use test data)
-    if args.test:
-        print("\n📂 Creating test changelog...")
-        changelog = create_test_changelog()
-        print("✓ Created test changelog with sample price changes")
-    else:
-        if not changelog_path.exists():
-            print("⚠ No changelog found at", changelog_path)
-            print("  Run detect_changes.py first to generate changelog")
-            print("  Or use --test to send a test notification")
-            return 1 if args.file else 0
-
-        print("\n📂 Loading changelog...")
-        changelog = load_json(changelog_path)
-
-        # Check if already notified to prevent duplicate alerts
-        if changelog.get("notified", False) and not args.dry_run:
-            print("⚠ This changelog was already notified at:", changelog.get("notified_at", "unknown"))
-            print("  Skipping to avoid duplicate alerts")
-            print("  (latest.json is kept for API access)")
-            return 0
-
-    changes = changelog.get("changes", [])
-
-    print(f"✓ Changelog has {len(changes)} changes")
-    print(f"  Summary: {changelog.get('summary', {})}")
-
-    if not changes:
-        print("\n⚠ No changes to report, skipping notifications")
-        return 0
+    now = datetime.now(timezone.utc)
+    snapshots = dict(list_snapshots())
+    days = sorted(snapshots)
 
     if args.dry_run:
+        if args.file:
+            changelog = load_json(args.file)
+        else:
+            span = pick_days(days, None, now.date())
+            if span is None:
+                print("\n⚠ No finished day to summarize yet")
+                return 0
+            changelog = build_digest(snapshots, *span)
+        print(f"✓ {heading(changelog)}: {changelog.get('summary', {})}")
         print_payloads(changelog)
         print("\n✓ Dry run: nothing was sent")
         return 0
@@ -818,31 +805,41 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("\n⚠ No notification channel configured, nothing sent")
         return 0
 
-    done = [] if args.test else list(changelog.get("notified_channels", []))
-    for channel in configured:
-        if channel in done:
-            print(f"✓ {channel}: already sent for this changelog")
-    pending = [c for c in configured if c not in done]
+    # {"last_sent": {"discord": "2026-12-22"}}. An unreadable file fails the run
+    # on purpose: starting over could send a summary twice.
+    state = load_json(STATE_PATH) if STATE_PATH.exists() else {}
+    last_sent = state.setdefault("last_sent", {})
+
+    changelogs, ends = {}, {}
+    if args.test:
+        changelogs = {channel: create_test_changelog() for channel in configured}
+    else:
+        digests = {}
+        for channel in configured:
+            last = last_sent.get(channel)
+            span = pick_days(days, date.fromisoformat(last) if last else None, now.date())
+            if span is None:
+                print(f"✓ {channel}: up to date (last summary: {last or 'none'})")
+                continue
+            if span not in digests:
+                digests[span] = build_digest(snapshots, *span)
+                print(f"✓ {heading(digests[span])}: {digests[span]['summary']}")
+            changelogs[channel], ends[channel] = digests[span], span[1]
+        if not changelogs:
+            print("\n✓ No summary is due")
+            return 0
 
     def record(channel: str) -> None:
-        done.append(channel)
         if not args.test:
             # Saved after each send, so a later crash cannot cause a re-send
-            changelog["notified_channels"] = done
-            save_changelog(changelog_path, changelog)
+            last_sent[channel] = ends[channel].isoformat()
+            save_json(STATE_PATH, state)
 
     print("\n📤 Sending notifications...")
-    results = deliver(changelog, pending, record)
+    results = deliver(changelogs, record)
 
     failed = [c for c, result in results.items() if result == "failed"]
     skipped = sum(result == "skipped" for result in results.values())
-
-    if not args.test and not failed:
-        changelog["notified"] = True
-        changelog["notified_at"] = datetime.now(timezone.utc).isoformat()
-        changelog["notified_channels"] = done
-        save_changelog(changelog_path, changelog)
-        print("✓ Marked latest.json as notified (kept for API access)")
 
     print("\n" + "=" * 60)
     print(f"Alert sending completed: {len(results) - len(failed) - skipped} sent, "

@@ -40,7 +40,7 @@ https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.j
 The repository has these data files:
 
 - `data/current/prices.json`: current prices for every model
-- `data/changelog/latest.json`: what this run changed, compared with the previous run (used for alerts)
+- `data/changelog/latest.json`: what this run changed, compared with the previous run
 - `data/changelog/YYYY-MM-DD.json`: net changes of that day, compared with the last snapshot of an earlier day
 - `data/history/YYYY/MM/DD.json`: the full price data as it was on that day
 
@@ -51,7 +51,7 @@ See the [data documentation](https://mrunreal.github.io/LLMTracker/api.html) for
 1. **GitHub Actions** scrapes pricing APIs every 6 hours
 2. **Data is normalized** into a unified schema and committed to Git
 3. **Price changes** are detected and logged in the changelog
-4. **Static website** is regenerated, deployed to GitHub Pages, and alerts are sent when prices changed
+4. **Static website** is regenerated, deployed to GitHub Pages, and a summary of price changes is sent once a day
 
 The deploy step is called explicitly from the scrape workflow. Commits pushed with the default `GITHUB_TOKEN` do not trigger other workflows, so the push trigger in the deploy workflow would never run for them.
 
@@ -72,7 +72,9 @@ The scripts run in this order and write into `data/` and `website/`. The scrape 
 
 ## Alerts
 
-Alerts are sent by `scripts/send_alerts.py` when an update has changes. Configure these repository secrets:
+`scripts/send_alerts.py` sends one summary a day, with the net changes of the previous UTC day. It goes out with the first update after midnight UTC. A day with nothing to report is skipped, and a summary that could not be sent is included in the next one (up to 7 days back). `data/alerts.json` records the last day each channel was told about.
+
+Configure these repository secrets:
 
 - `WEBHOOK_URL` or `DISCORD_WEBHOOK_URL`: Discord webhook
 - `SLACK_WEBHOOK_URL`: Slack webhook
@@ -80,9 +82,9 @@ Alerts are sent by `scripts/send_alerts.py` when an update has changes. Configur
 
 Subscriber email also needs the repository variable `BUTTONDOWN_SEND` set to `true`. Without it, email is not sent to subscribers.
 
-Price changes under 5% are counted but not listed. Set the repository variable `ALERT_MIN_PERCENT` to change that (`0` lists everything). A price that drifts in steps smaller than this is never listed.
+Net price changes under 5% are counted but not listed. Set the repository variable `ALERT_MIN_PERCENT` to change that (`0` lists everything). A price that drifts in steps smaller than this is never listed.
 
-To preview what would be sent without sending anything:
+To preview the summary of the last finished day without sending anything:
 
 ```bash
 python scripts/send_alerts.py --dry-run

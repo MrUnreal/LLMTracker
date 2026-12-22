@@ -20,8 +20,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
-    outputs:
-      has_changes: ${{ steps.detect.outputs.has_changes }}
 
     steps:
       - name: Checkout repository
@@ -44,9 +42,7 @@ jobs:
       - name: Normalize data
         run: python scripts/normalize.py
 
-      # Writes has_changes to $GITHUB_OUTPUT. A crash here fails the run.
       - name: Detect changes
-        id: detect
         run: python scripts/detect_changes.py
 
       - name: Generate website
@@ -79,9 +75,9 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy.yml
 
+  # Every run: sends yesterday's summary once, then nothing until the next day
   alerts:
     needs: scrape
-    if: needs.scrape.outputs.has_changes == 'true'
     permissions:
       contents: write
     uses: ./.github/workflows/alerts.yml

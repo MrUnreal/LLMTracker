@@ -9,20 +9,18 @@ Input:
 
 Output:
 - data/changelog/latest.json: what this run changed since the previous run,
-  used for alerts, written only when there are changes
+  written only when there are changes
 - data/changelog/YYYY-MM-DD.json: net changes of the whole day, against the
   most recent snapshot of an earlier day
 - Copies current prices to data/history/YYYY/MM/DD.json
-- has_changes=true/false in the file named by $GITHUB_OUTPUT, if set
 
 Exits nonzero only on failure, whether or not there are changes.
 """
 
 import json
-import os
 import sys
 from pathlib import Path
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from typing import Any, Optional
 from pydantic import BaseModel, Field
 from enum import Enum
@@ -34,9 +32,6 @@ DATA_DIR = PROJECT_ROOT / "data"
 CURRENT_DIR = DATA_DIR / "current"
 HISTORY_DIR = DATA_DIR / "history"
 CHANGELOG_DIR = DATA_DIR / "changelog"
-
-# Changes whose alert failed are kept for another attempt for this long
-ALERT_RETRY_WINDOW = timedelta(hours=48)
 
 # Snapshots from before price_status existed hold prices rounded to 4 decimals
 LEGACY_ROUNDING_ERROR = 0.00005 + 1e-9
@@ -321,59 +316,6 @@ def generate_changelog(
     return changelog
 
 
-def collect_undelivered(now: datetime) -> list[dict[str, Any]]:
-    """
-    Collect changes that some alert channel has not received yet.
-    
-    latest.json is about to be replaced, so its changes would be lost to every
-    channel that failed. Entries are oldest first and name the channels that
-    already have them.
-    """
-    latest_path = CHANGELOG_DIR / "latest.json"
-    if not latest_path.exists():
-        return []
-    
-    latest = load_json(latest_path)
-    if latest.get("notified") is True:
-        return []
-    
-    sent = latest.get("notified_channels", [])
-    entries = [
-        {**entry, "notified_channels": sorted({*entry.get("notified_channels", []), *sent})}
-        for entry in latest.get("undelivered", [])
-    ]
-    entries.append({
-        "generated_at": latest["generated_at"],
-        "changes": latest.get("changes", []),
-        "notified_channels": sorted(sent)
-    })
-    return [
-        entry for entry in entries
-        if entry["changes"] and now - datetime.fromisoformat(entry["generated_at"]) <= ALERT_RETRY_WINDOW
-    ]
-
-
-def has_unsent_changes(now: datetime) -> bool:
-    """Check if latest.json holds recent changes whose alert never went out."""
-    latest_path = CHANGELOG_DIR / "latest.json"
-    if not latest_path.exists():
-        return False
-    
-    latest = load_json(latest_path)
-    if not latest.get("changes") or latest.get("notified") is True:
-        return False
-    
-    return now - datetime.fromisoformat(latest["generated_at"]) <= ALERT_RETRY_WINDOW
-
-
-def write_github_output(has_changes: bool) -> None:
-    """Tell later GitHub Actions steps whether there is something to alert on."""
-    output_path = os.environ.get("GITHUB_OUTPUT")
-    if output_path:
-        with open(output_path, "a", encoding="utf-8") as f:
-            f.write(f"has_changes={str(has_changes).lower()}\n")
-
-
 def main() -> bool:
     """
     Main entry point for change detection.
@@ -383,10 +325,9 @@ def main() -> bool:
     2. Compare with the newest snapshot: latest.json, if anything changed
     3. Compare with the newest snapshot of an earlier day: today's changelog
     4. Save current prices to history, replacing today's earlier snapshot
-    5. Report has_changes to GitHub Actions
     
     Returns:
-        True if there are changes to alert on, False otherwise
+        True if anything changed since the previous run
         
     Raises:
         FileNotFoundError: If prices.json is missing
@@ -417,7 +358,7 @@ def main() -> bool:
     if not snapshots:
         print("ℹ First run detected - no changes to compare")
     else:
-        # Changes since the previous run, for alerts
+        # Changes since the previous run
         previous_path = snapshots[-1][1]
         print(f"✓ Previous run: {previous_path}")
         run_changes = detect_price_changes(load_json(previous_path), current_data, now.isoformat())
@@ -425,10 +366,6 @@ def main() -> bool:
         if run_changes:
             changelog = generate_changelog(run_changes, now.isoformat())
             print(f"📊 Changes since the previous run: {changelog['summary']}")
-            undelivered = collect_undelivered(now)
-            if undelivered:
-                print(f"ℹ Keeping {len(undelivered)} earlier alert(s) that were not delivered everywhere")
-                changelog["undelivered"] = undelivered
             save_json(CHANGELOG_DIR / "latest.json", changelog)
         else:
             print("✓ No changes since the previous run")
@@ -453,11 +390,6 @@ def main() -> bool:
     save_json(HISTORY_DIR / f"{today:%Y/%m/%d}.json", current_data, compact=True)
     
     has_changes = bool(run_changes)
-    if not has_changes and has_unsent_changes(now):
-        print("ℹ The last alert was not sent - asking for a retry")
-        has_changes = True
-    write_github_output(has_changes)
-    
     print("\n" + "=" * 60)
     print(f"✅ Change detection completed - has_changes={str(has_changes).lower()}")
     print("=" * 60)
