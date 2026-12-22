@@ -4,120 +4,40 @@
     <meta charset="UTF-8">
     <title>LLM Price Tracker - Compare AI Model Pricing in Real-Time</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare real-time pricing for 5,639 AI language models from OpenAI, Anthropic, Google, Meta, and more.">
+    <meta name="description" content="Compare real-time pricing for 5,724 AI language models from OpenAI, Anthropic, Google, Meta, and more.">
     <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
     <meta property="og:title" content="LLM Price Tracker - Compare AI Model Pricing in Real-Time">
-    <meta property="og:description" content="Compare real-time pricing for 5,639 AI language models from OpenAI, Anthropic, Google, Meta, and more.">
+    <meta property="og:description" content="Compare real-time pricing for 5,724 AI language models from OpenAI, Anthropic, Google, Meta, and more.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/">
     <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
     <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/jpeg" href="images/icon.jpg">
-    <link rel="apple-touch-icon" href="images/icon.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#ecfeff',
-                            100: '#cffafe',
-                            200: '#a5f3fc',
-                            300: '#67e8f9',
-                            400: '#22d3ee',
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            700: '#0e7490',
-                            800: '#155e75',
-                            900: '#164e63',
-                        },
-                        dark: {
-                            900: '#0d1b2a',
-                            800: '#1b2838',
-                            700: '#2a3f54',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        
-        .gradient-bg { 
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .neon-glow {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.1);
-        }
-        .dark-section {
-            background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%);
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .price-decrease { color: #10b981; }
-        .price-increase { color: #ef4444; }
-        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        /* Table styles */
-        .data-table th { 
-            position: sticky; 
-            top: 0; 
-            background: white; 
-            z-index: 10;
-            border-bottom: 2px solid #e2e8f0;
-        }
-        .data-table tbody tr:hover { background: #f8fafc; }
-    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="site.css?v=cc5312e5">
 
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
     
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-brand-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+    <nav aria-label="Main" class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="index.html" class="flex items-center space-x-2 group">
-                        <img src="images/icon.jpg" alt="LLM Price Tracker" class="w-8 h-8 rounded-lg">
+                        <img src="images/logo-64.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
                         <span class="text-xl font-bold bg-gradient-to-r from-brand-500 to-cyan-400 bg-clip-text text-transparent">
                             LLM Prices
                         </span>
                     </a>
                 </div>
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="compare.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📊 Compare</a>
-                    <a href="calculator.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🧮 Calculator</a>
-                    <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🔍 Find Model</a>
-                    <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
-                    <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📁 Data</a>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="compare.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📁 Data</a>
                 </div>
-                <div class="flex items-center md:hidden">
+                <div class="flex items-center lg:hidden">
                     <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
                             onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
@@ -128,12 +48,8 @@
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
-            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a>
-            <a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a>
-            <a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a>
-            <a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a>
-            <a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
         </div>
     </nav>
 
@@ -152,41 +68,41 @@
                 LLM Price Tracker
             </h1>
             <p class="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl mx-auto">
-                Compare pricing for <span class="font-bold">5,639</span> AI models from 174 providers.
+                Compare pricing for <span class="font-bold">5,724</span> AI models from 174 providers.
                 Find the best value for your needs.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="find.html" class="bg-white text-brand-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <a href="find.html" class="bg-white text-brand-700 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                     🔍 Find a Model
                 </a>
                 <a href="compare.html" class="bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition-all border border-white/30">
                     📊 Compare All
                 </a>
             </div>
-            <p class="text-sm text-white/70 mt-6">Last updated: December 22, 2026 at 17:14 UTC</p>
+            <p class="text-sm text-white/70 mt-6">Last updated: December 22, 2026 at 18:17 UTC</p>
         </div>
     </header>
     
     <!-- Support Banner -->
-    <div class="max-w-7xl mx-auto px-4 -mt-4 mb-4 relative z-20">
+    <aside aria-label="Support this site" class="max-w-7xl mx-auto px-4 -mt-4 mb-4 relative z-20">
         <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" rel="noopener" 
            class="block bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-xl p-4 hover:shadow-md transition-all group">
             <div class="flex items-center justify-center gap-3 text-center">
                 <span class="text-2xl">☕</span>
                 <span class="text-gray-700">If this tool saves you money on AI costs, consider <span class="font-semibold text-yellow-700 group-hover:text-yellow-800">buying me a coffee</span>!</span>
-                <span class="text-yellow-600 group-hover:translate-x-1 transition-transform">→</span>
+                <span class="text-yellow-800 group-hover:translate-x-1 transition-transform">→</span>
             </div>
         </a>
-    </div>
+    </aside>
     
-    <main class="max-w-7xl mx-auto px-4 py-12 -mt-8 relative z-10">
+    <main id="main" tabindex="-1" class="outline-none max-w-7xl mx-auto px-4 py-12 -mt-8 relative z-10">
         <!-- Stats Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
             <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
                 <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                     <span class="text-2xl">🤖</span>
                 </div>
-                <div class="text-4xl font-bold text-gray-900">5,639</div>
+                <div class="text-4xl font-bold text-gray-900">5,724</div>
                 <div class="text-gray-600 text-sm">Models Tracked</div>
             </div>
             <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
@@ -214,9 +130,9 @@
         
         <!-- Categories Pills -->
         <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Categories</h3>
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Categories</h2>
             <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">budget: 2,353</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">standard: 2,017</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">flagship: 857</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">code: 259</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">embedding: 153</span>
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">budget: 2,404</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">standard: 2,038</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">flagship: 857</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">code: 272</span><span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">embedding: 153</span>
             </div>
         </div>
         
@@ -227,16 +143,16 @@
                 <div class="p-6 border-b border-gray-100">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl font-bold text-gray-900">💰 Top 10 Cheapest Models</h2>
-                        <a href="compare.html" class="text-brand-600 hover:text-brand-700 text-sm font-medium whitespace-nowrap">
+                        <a href="compare.html" class="text-brand-700 hover:text-brand-800 text-sm font-medium whitespace-nowrap">
                             View all →
                         </a>
                     </div>
-                    <p class="text-gray-500 text-sm mt-1">Paid chat models ranked by blended price: 3 parts input to 1 part output. $ per million tokens.</p>
+                    <p class="text-gray-600 text-sm mt-1">Paid chat models ranked by blended price: 3 parts input to 1 part output. $ per million tokens.</p>
                 </div>
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cheapest models">
                     <table class="w-full data-table">
                         <thead>
-                            <tr class="text-left text-gray-500 text-sm uppercase tracking-wider">
+                            <tr class="text-left text-gray-600 text-sm uppercase tracking-wider">
                                 <th class="py-3 px-4 font-semibold">Model</th>
                                 <th class="py-3 px-4 font-semibold">Input/M</th>
                                 <th class="py-3 px-4 font-semibold">Output/M</th>
@@ -249,7 +165,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Qwen2.5 Coder 7b<span class="ml-2 text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full whitespace-nowrap">🏆 Lowest price</span></div>
-                <div class="text-sm text-gray-500">nebius</div>
+                <div class="text-sm text-gray-600">nebius</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.01</td>
             <td class="py-4 px-4 font-mono text-sm">$0.03</td>
@@ -260,7 +176,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Qwen2.5 Coder 3b Instruct</div>
-                <div class="text-sm text-gray-500">nscale</div>
+                <div class="text-sm text-gray-600">nscale</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.01</td>
             <td class="py-4 px-4 font-mono text-sm">$0.03</td>
@@ -271,7 +187,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Llama3.2 11b Vision Instruct</div>
-                <div class="text-sm text-gray-500">lambda_ai</div>
+                <div class="text-sm text-gray-600">lambda_ai</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.015</td>
             <td class="py-4 px-4 font-mono text-sm">$0.025</td>
@@ -282,7 +198,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Llama3.2 3b Instruct</div>
-                <div class="text-sm text-gray-500">lambda_ai</div>
+                <div class="text-sm text-gray-600">lambda_ai</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.015</td>
             <td class="py-4 px-4 font-mono text-sm">$0.025</td>
@@ -293,7 +209,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Llama 3.2 1b Instruct</div>
-                <div class="text-sm text-gray-500">novita</div>
+                <div class="text-sm text-gray-600">novita</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
@@ -304,7 +220,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Paddleocr Vl</div>
-                <div class="text-sm text-gray-500">novita</div>
+                <div class="text-sm text-gray-600">novita</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
@@ -314,19 +230,8 @@
         </tr>
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
-                <div class="font-semibold text-gray-900">Qwen2 1.5b Instruct</div>
-                <div class="text-sm text-gray-500">together_ai</div>
-            </td>
-            <td class="py-4 px-4 font-mono text-sm">$0.02</td>
-            <td class="py-4 px-4 font-mono text-sm">$0.02</td>
-            <td class="py-4 px-4 font-mono text-sm">$0.02</td>
-            <td class="py-4 px-4 text-sm text-gray-600">32k</td>
-            <td class="py-4 px-4"><span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">budget</span></td>
-        </tr>
-        <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-            <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Meta Llama 3.1 8b Instruct Turbo</div>
-                <div class="text-sm text-gray-500">deepinfra</div>
+                <div class="text-sm text-gray-600">deepinfra</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
             <td class="py-4 px-4 font-mono text-sm">$0.04</td>
@@ -337,7 +242,7 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Deepseek R1 Distill Llama 8b</div>
-                <div class="text-sm text-gray-500">nscale</div>
+                <div class="text-sm text-gray-600">nscale</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.025</td>
             <td class="py-4 px-4 font-mono text-sm">$0.025</td>
@@ -348,12 +253,23 @@
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
             <td class="py-4 px-4">
                 <div class="font-semibold text-gray-900">Llama 3.1 8b Instruct</div>
-                <div class="text-sm text-gray-500">novita</div>
+                <div class="text-sm text-gray-600">novita</div>
             </td>
             <td class="py-4 px-4 font-mono text-sm">$0.02</td>
             <td class="py-4 px-4 font-mono text-sm">$0.05</td>
             <td class="py-4 px-4 font-mono text-sm">$0.0275</td>
             <td class="py-4 px-4 text-sm text-gray-600">16k</td>
+            <td class="py-4 px-4"><span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">budget</span></td>
+        </tr>
+        <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+            <td class="py-4 px-4">
+                <div class="font-semibold text-gray-900">Lfm2.5 1.2b Instruct</div>
+                <div class="text-sm text-gray-600">zerogpu</div>
+            </td>
+            <td class="py-4 px-4 font-mono text-sm">$0.02</td>
+            <td class="py-4 px-4 font-mono text-sm">$0.05</td>
+            <td class="py-4 px-4 font-mono text-sm">$0.0275</td>
+            <td class="py-4 px-4 text-sm text-gray-600">32k</td>
             <td class="py-4 px-4"><span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">budget</span></td>
         </tr></tbody>
                     </table>
@@ -365,7 +281,7 @@
                 <div class="p-6 border-b border-gray-100">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl font-bold text-gray-900">📈 Recent Changes</h2>
-                        <a href="changelog.html" class="text-brand-600 hover:text-brand-700 text-sm font-medium whitespace-nowrap">
+                        <a href="changelog.html" class="text-brand-700 hover:text-brand-800 text-sm font-medium whitespace-nowrap">
                             View all →
                         </a>
                     </div>
@@ -377,35 +293,35 @@
                 <span class="text-xl" aria-hidden="true">📉</span>
                 <span class="font-medium text-gray-900 break-words min-w-0" title="deepseek/deepseek-v4.1-flash-1214:batch">DeepSeek: DeepSeek V4.1 Flash 1214 (batch)</span>
             </div>
-            <span class="text-green-600 font-semibold text-right text-sm">-1.0%<span class="block text-xs font-normal text-gray-500">Output</span></span>
+            <span class="text-green-700 font-semibold text-right text-sm">-1.0%<span class="block text-xs font-normal text-gray-600">Output</span></span>
         </div>
         <div class="flex items-center justify-between gap-3 py-3 border-b border-gray-100 last:border-0">
             <div class="flex items-center space-x-3 min-w-0">
                 <span class="text-xl" aria-hidden="true">📉</span>
                 <span class="font-medium text-gray-900 break-words min-w-0" title="amazon/ergo-1.0:batch">Amazon Ergo (batch)</span>
             </div>
-            <span class="text-green-600 font-semibold text-right text-sm">-10%<span class="block text-xs font-normal text-gray-500">Input</span></span>
+            <span class="text-green-700 font-semibold text-right text-sm">-10%<span class="block text-xs font-normal text-gray-600">Input</span></span>
         </div>
         <div class="flex items-center justify-between gap-3 py-3 border-b border-gray-100 last:border-0">
             <div class="flex items-center space-x-3 min-w-0">
                 <span class="text-xl" aria-hidden="true">📈</span>
                 <span class="font-medium text-gray-900 break-words min-w-0" title="google/gemma-4-26b-a4b-it">Google: Gemma 4 26B A4B </span>
             </div>
-            <span class="text-red-600 font-semibold text-right text-sm">+18%<span class="block text-xs font-normal text-gray-500">Input</span></span>
+            <span class="text-red-600 font-semibold text-right text-sm">+18%<span class="block text-xs font-normal text-gray-600">Input</span></span>
         </div>
         <div class="flex items-center justify-between gap-3 py-3 border-b border-gray-100 last:border-0">
             <div class="flex items-center space-x-3 min-w-0">
                 <span class="text-xl" aria-hidden="true">🆕</span>
                 <span class="font-medium text-gray-900 break-words min-w-0" title="vertex_ai/claude-opus-5-6@default">Claude Opus 5 6@default</span>
             </div>
-            <span class="text-blue-600 font-semibold text-right text-sm">New<span class="block text-xs font-normal text-gray-500"></span></span>
+            <span class="text-blue-600 font-semibold text-right text-sm">New<span class="block text-xs font-normal text-gray-600"></span></span>
         </div>
         <div class="flex items-center justify-between gap-3 py-3 border-b border-gray-100 last:border-0">
             <div class="flex items-center space-x-3 min-w-0">
                 <span class="text-xl" aria-hidden="true">🆕</span>
                 <span class="font-medium text-gray-900 break-words min-w-0" title="databricks/system.ai.claude-opus-5-6">System.ai.claude Opus 5 6</span>
             </div>
-            <span class="text-blue-600 font-semibold text-right text-sm">New<span class="block text-xs font-normal text-gray-500"></span></span>
+            <span class="text-blue-600 font-semibold text-right text-sm">New<span class="block text-xs font-normal text-gray-600"></span></span>
         </div>
                 </div>
             </div>
@@ -436,18 +352,33 @@
         <div class="mt-12 grid md:grid-cols-3 gap-6">
             <a href="calculator.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
                 <div class="text-3xl mb-4">🧮</div>
-                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-600 transition-colors">Cost Calculator</h3>
-                <p class="text-gray-500 text-sm mt-2">Estimate your monthly costs based on token usage</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Cost Calculator</h3>
+                <p class="text-gray-600 text-sm mt-2">Estimate your monthly costs based on token usage</p>
             </a>
             <a href="find.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
                 <div class="text-3xl mb-4">🔍</div>
-                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-600 transition-colors">Find Perfect Model</h3>
-                <p class="text-gray-500 text-sm mt-2">Get recommendations based on your requirements</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Find Perfect Model</h3>
+                <p class="text-gray-600 text-sm mt-2">Get recommendations based on your requirements</p>
+            </a>
+            <a href="hosts.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
+                <div class="text-3xl mb-4">🏷️</div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Same Model, Different Price</h3>
+                <p class="text-gray-600 text-sm mt-2">See which host sells a model for less</p>
+            </a>
+            <a href="media.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
+                <div class="text-3xl mb-4">🎨</div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Image, Video and Audio</h3>
+                <p class="text-gray-600 text-sm mt-2">Prices per image, second, minute or character</p>
+            </a>
+            <a href="changelog.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
+                <div class="text-3xl mb-4">📈</div>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Price Changes</h3>
+                <p class="text-gray-600 text-sm mt-2">Every price drop, increase and new model by day</p>
             </a>
             <a href="api.html" class="bg-white rounded-2xl shadow-lg p-6 card-hover group">
                 <div class="text-3xl mb-4">🔌</div>
-                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-600 transition-colors">Raw Data</h3>
-                <p class="text-gray-500 text-sm mt-2">Access pricing data as JSON for your own projects</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition-colors">Raw Data</h3>
+                <p class="text-gray-600 text-sm mt-2">Access pricing data as JSON for your own projects</p>
             </a>
         </div>
     </main>
@@ -462,21 +393,23 @@
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,724 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Tools</h4>
+                    <h2 class="font-semibold mb-4">Tools</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="compare.html" class="hover:text-white transition-colors">Model Comparison</a></li>
                         <li><a href="calculator.html" class="hover:text-white transition-colors">Cost Calculator</a></li>
+                        <li><a href="hosts.html" class="hover:text-white transition-colors">Host Comparison</a></li>
                         <li><a href="find.html" class="hover:text-white transition-colors">Model Finder</a></li>
+                        <li><a href="media.html" class="hover:text-white transition-colors">Image, Video and Audio</a></li>
                         <li><a href="api.html" class="hover:text-white transition-colors">Raw Data</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Data Sources</h4>
+                    <h2 class="font-semibold mb-4">Data Sources</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
                         <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
@@ -485,8 +418,8 @@
                 </div>
             </div>
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-500 text-sm">
-                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
+                <p class="text-gray-400 text-sm">
+                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-300 underline hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
                     <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
@@ -504,9 +437,9 @@
 
     
     <script>
-        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
+        const DATA_GENERATED_AT = "2026-12-22T18:17:51.542558+00:00";
         
-        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32, undated: 64, batch: 128 };
         
         // Model names, ids and providers come from third-party feeds: escape them in HTML
         function esc(value) {
@@ -551,16 +484,60 @@
             return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
         }
         
+        const collator = new Intl.Collator('en');  // much faster than localeCompare()
+        
         // Compare two values; null sorts last in both directions
         function compareValues(a, b, direction) {
             if (a === null || b === null) return (a === null) - (b === null);
-            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            const order = typeof a === 'string' ? collator.compare(a, b) : a - b;
             return direction === 'desc' ? -order : order;
         }
         
+        const today = () => new Date().toISOString().slice(0, 10);
+        const formatDate = date => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        
+        function isShutDown(m, date) {
+            return Boolean(m.shutdown) && m.shutdown < date;
+        }
+        
+        const batchBadge = m => m.flags & FLAG.batch ?
+            '<span class="inline-block text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded sm:whitespace-nowrap" title="Asynchronous: results come within hours, not in the response">Batch, not real-time</span>' : '';
+        
+        function shutdownText(m, date) {
+            return (isShutDown(m, date) ? 'Shut down on ' : 'Shuts down on ') + formatDate(m.shutdown);
+        }
+        
+        // Red once it is gone, amber in the last 90 days, gray before that
+        function shutdownBadge(m) {
+            if (!m.shutdown) return '';
+            const soon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            const colors = isShutDown(m, today()) ? 'bg-red-100 text-red-800' : m.shutdown <= soon ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600';
+            return `<span class="inline-block text-xs ${colors} px-1.5 py-0.5 rounded sm:whitespace-nowrap">${shutdownText(m, today())}</span>`;
+        }
+        
+        // Search text: lower case as it is, and with . - _ as spaces
+        function searchForms(text) {
+            const raw = text.toLowerCase();
+            return { raw, spaced: raw.replace(/[.\-_\s]+/g, ' ') };
+        }
+        
+        // One entry per word: the word and a pattern for its other spellings. "llama-3.1", "llama 3 1"
+        // and "llama31" are the same, but "4.1" is neither "41" nor the start of "4-1106".
+        function searchWords(query) {
+            return query.toLowerCase().trim().replace(/\b(\d)\s+(?=\d\b)/g, '$1.').split(/\s+/).map(word => {
+                let pattern = word.replace(/[.\-_]+/g, ' ').trim().replace(/[^a-z0-9 ]/g, '\\$&');
+                if (/^[a-z]/.test(pattern)) pattern = pattern.replace(/\d(?=\d)/g, '$& ?');
+                pattern = pattern.replace(/([a-z]) ?(?=\d)|(\d) ?(?=[a-z])/g, '$1$2 ?');
+                return { word, other: new RegExp(pattern + (/\d$/.test(pattern) ? '(?!\\d)' : '')) };
+            });
+        }
+        
+        // Every word must occur in the name, id or provider
+        let lastSearch = {};
         function matchesSearch(m, query) {
-            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
-            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+            if (lastSearch.query !== query) lastSearch = { query, words: searchWords(query) };
+            m.search = m.search || searchForms(m.name + ' | ' + m.id + ' | ' + m.provider);
+            return lastSearch.words.every(({ word, other }) => m.search.raw.includes(word) || other.test(m.search.spaced));
         }
         
         function decodeModels(data) {

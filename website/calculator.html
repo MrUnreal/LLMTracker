@@ -13,111 +13,31 @@
     <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
     <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/calculator.html">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/jpeg" href="images/icon.jpg">
-    <link rel="apple-touch-icon" href="images/icon.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#ecfeff',
-                            100: '#cffafe',
-                            200: '#a5f3fc',
-                            300: '#67e8f9',
-                            400: '#22d3ee',
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            700: '#0e7490',
-                            800: '#155e75',
-                            900: '#164e63',
-                        },
-                        dark: {
-                            900: '#0d1b2a',
-                            800: '#1b2838',
-                            700: '#2a3f54',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        
-        .gradient-bg { 
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .neon-glow {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.1);
-        }
-        .dark-section {
-            background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%);
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .price-decrease { color: #10b981; }
-        .price-increase { color: #ef4444; }
-        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        /* Table styles */
-        .data-table th { 
-            position: sticky; 
-            top: 0; 
-            background: white; 
-            z-index: 10;
-            border-bottom: 2px solid #e2e8f0;
-        }
-        .data-table tbody tr:hover { background: #f8fafc; }
-    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="site.css?v=cc5312e5">
 
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
     
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-brand-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+    <nav aria-label="Main" class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="index.html" class="flex items-center space-x-2 group">
-                        <img src="images/icon.jpg" alt="LLM Price Tracker" class="w-8 h-8 rounded-lg">
+                        <img src="images/logo-64.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
                         <span class="text-xl font-bold bg-gradient-to-r from-brand-500 to-cyan-400 bg-clip-text text-transparent">
                             LLM Prices
                         </span>
                     </a>
                 </div>
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="compare.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📊 Compare</a>
-                    <a href="calculator.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">🧮 Calculator</a>
-                    <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🔍 Find Model</a>
-                    <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
-                    <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📁 Data</a>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="compare.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" aria-current="page" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">🧮 Calculator</a><a href="hosts.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📁 Data</a>
                 </div>
-                <div class="flex items-center md:hidden">
+                <div class="flex items-center lg:hidden">
                     <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
                             onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
@@ -128,17 +48,13 @@
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
-            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a>
-            <a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a>
-            <a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a>
-            <a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a>
-            <a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" aria-current="page" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
         </div>
     </nav>
 
     
-    <main class="max-w-5xl mx-auto px-4 py-8">
+    <main id="main" tabindex="-1" class="outline-none max-w-5xl mx-auto px-4 py-8">
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-2">🧮 Cost Calculator</h1>
             <p class="text-gray-600">Estimate your LLM costs based on token usage</p>
@@ -152,22 +68,23 @@
                 <div class="space-y-6">
                     <div>
                         <label for="model-search" class="block text-sm font-medium text-gray-700 mb-2">Search Model</label>
-                        <div class="relative">
+                        <div id="model-picker" class="relative">
                             <input type="text" id="model-search" placeholder="Type to search (e.g. gpt-4, claude, llama...)" 
-                                   autocomplete="off"
+                                   autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none">
-                            <div id="search-results" class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg max-h-80 overflow-y-auto hidden">
-                            </div>
+                            <div id="search-results" role="listbox" tabindex="-1" aria-label="Models" class="absolute z-40 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg max-h-80 overflow-y-auto hidden"></div>
                         </div>
-                        <div id="selected-model" class="mt-3 p-3 bg-brand-50 border border-brand-200 rounded-xl hidden">
+                        <p id="missing-model" role="status" class="hidden mt-3 text-sm text-amber-800 break-words"></p>
+                        <div id="selected-model" tabindex="-1" role="group" aria-label="Selected model" class="mt-3 p-3 bg-brand-50 border border-brand-200 rounded-xl scroll-mt-20 min-h-[7rem] outline-none focus:ring-2 focus:ring-brand-500">
                             <div class="flex justify-between items-start gap-3">
                                 <div class="min-w-0 break-words">
-                                    <div class="font-medium text-gray-900" id="selected-name">-</div>
-                                    <div class="text-sm text-gray-500" id="selected-provider">-</div>
+                                    <div class="font-medium text-gray-900" id="selected-name">Loading...</div>
+                                    <div class="text-xs text-gray-600 font-mono break-all" id="selected-id"></div>
+                                    <div class="text-sm text-gray-600" id="selected-provider"></div>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-sm font-medium text-brand-700" id="selected-prices">-</div>
-                                    <button type="button" id="clear-model" class="text-xs text-gray-500 hover:text-red-600">✕ Clear</button>
+                                    <div class="text-sm font-medium text-brand-700" id="selected-prices"></div>
+                                    <button type="button" id="clear-model" class="text-xs text-gray-600 hover:text-red-600">✕ Clear</button>
                                 </div>
                             </div>
                         </div>
@@ -177,26 +94,26 @@
                         <div>
                             <label for="input-tokens" class="block text-sm font-medium text-gray-700 mb-2">Input Tokens</label>
                             <input type="number" id="input-tokens" value="2000" min="0" step="100" aria-describedby="input-tokens-hint"
-                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-500">
-                            <p id="input-tokens-hint" class="text-xs text-gray-500 mt-1">Per request</p>
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-600">
+                            <p id="input-tokens-hint" class="text-xs text-gray-600 mt-1">Per request</p>
                         </div>
                         <div>
                             <label for="output-tokens" class="block text-sm font-medium text-gray-700 mb-2">Output Tokens</label>
                             <input type="number" id="output-tokens" value="500" min="0" step="100" aria-describedby="output-tokens-hint"
-                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-500">
-                            <p id="output-tokens-hint" class="text-xs text-gray-500 mt-1">Per request</p>
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-600">
+                            <p id="output-tokens-hint" class="text-xs text-gray-600 mt-1">Per request</p>
                         </div>
                         <div>
                             <label for="requests" class="block text-sm font-medium text-gray-700 mb-2">Requests per Day</label>
                             <input type="number" id="requests" value="100" min="0" step="10" aria-describedby="requests-hint"
-                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-500">
-                            <p id="requests-hint" class="text-xs text-gray-500 mt-1">A month counts 30 days</p>
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-600">
+                            <p id="requests-hint" class="text-xs text-gray-600 mt-1">A month counts 30 days</p>
                         </div>
                         <div>
                             <label for="cached-percent" class="block text-sm font-medium text-gray-700 mb-2">Cached Input (%)</label>
                             <input type="number" id="cached-percent" value="0" min="0" step="5" max="100" aria-describedby="cached-hint"
-                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-500">
-                            <p id="cached-hint" class="text-xs text-gray-500 mt-1">Share of input read from cache</p>
+                                   class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:text-gray-600">
+                            <p id="cached-hint" class="text-xs text-gray-600 mt-1">Share of input read from cache</p>
                         </div>
                     </div>
                 </div>
@@ -239,26 +156,50 @@
         </div>
         
         <!-- Price history -->
-        <div id="history-card" class="mt-8 bg-white rounded-2xl shadow-lg p-6 hidden">
+        <div id="history-card" class="mt-8 bg-white rounded-2xl shadow-lg p-6">
             <h2 class="text-lg font-semibold text-gray-900 mb-4">📈 Price History</h2>
-            <div id="history"></div>
+            <div id="history"><p class="text-gray-600">Loading...</p></div>
+        </div>
+        
+        <!-- Other hosts -->
+        <div id="hosts" class="mt-8 bg-white rounded-2xl shadow-lg p-4 sm:p-6 scroll-mt-20 hidden">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">🏷️ Same Model, Other Hosts</h2>
+            <p class="text-sm text-gray-600 mb-4">Monthly cost of the usage above at each host's cheapest listing. Speed and quantisation can differ. <span id="host-undated" class="hidden">This name has dated snapshots too, so hosts may serve different ones.</span></p>
+            <table class="w-full text-sm text-left">
+                <thead><tr class="text-gray-600">
+                    <th class="py-2 px-1 sm:px-3 font-medium">Host</th><th class="py-2 px-1 sm:px-3 font-medium">Per month</th><th class="py-2 px-1 sm:px-3 font-medium">Difference</th>
+                    <th class="hidden sm:table-cell py-2 px-3 font-medium">Input / output per M</th><th class="py-2 px-1 sm:px-3 font-medium">Context</th>
+                </tr></thead>
+                <tbody id="host-rows"></tbody>
+            </table>
+            <button type="button" id="all-hosts" class="hidden mt-3 text-sm font-medium text-brand-700 hover:underline">Show all hosts</button>
         </div>
         
         <!-- Alternatives -->
         <div class="mt-8 bg-white rounded-2xl shadow-lg p-6">
             <h2 class="text-lg font-semibold text-gray-900 mb-1">💡 Cheaper Alternatives</h2>
-            <p class="text-sm text-gray-500 mb-4">Lowest total cost for the usage above, among models of the same type whose context fits it. Price only: quality differs.</p>
+            <p class="text-sm text-gray-600 mb-2">Lowest total cost for the usage above. Price only: quality differs. <span id="alt-needs" class="font-medium text-gray-900"></span></p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4 text-sm text-gray-700">
+                <label for="alt-context" class="flex flex-wrap items-center gap-2">Context window
+                    <select id="alt-context" class="max-w-full px-3 py-2 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                        <option value="half">Comparable (half, at most 200k)</option>
+                        <option value="same">Same or larger</option>
+                        <option value="any">Any that fits the usage</option>
+                    </select>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer py-1"><input type="checkbox" id="alt-batch" class="w-4 h-4 accent-brand-700"> Include batch (not real-time)</label>
+            </div>
             <div id="alternatives" class="grid md:grid-cols-3 gap-4">
-                <p class="text-gray-500 md:col-span-3 text-center py-4">Loading models...</p>
+                <p class="text-gray-600 md:col-span-3 text-center py-4">Loading models...</p>
             </div>
         </div>
         
         <!-- Support CTA -->
         <div class="mt-8 text-center">
             <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" rel="noopener" 
-               class="inline-flex items-center gap-2 text-gray-500 hover:text-yellow-600 transition-colors group">
+               class="inline-flex items-center gap-2 text-gray-600 hover:text-yellow-800 transition-colors group">
                 <span class="text-lg group-hover:animate-bounce">☕</span>
-                <span class="text-sm">Did this help? <span class="font-medium text-yellow-600">Buy me a coffee</span></span>
+                <span class="text-sm">Did this help? <span class="font-medium text-yellow-800">Buy me a coffee</span></span>
             </a>
         </div>
     </main>
@@ -273,21 +214,23 @@
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,724 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Tools</h4>
+                    <h2 class="font-semibold mb-4">Tools</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="compare.html" class="hover:text-white transition-colors">Model Comparison</a></li>
                         <li><a href="calculator.html" class="hover:text-white transition-colors">Cost Calculator</a></li>
+                        <li><a href="hosts.html" class="hover:text-white transition-colors">Host Comparison</a></li>
                         <li><a href="find.html" class="hover:text-white transition-colors">Model Finder</a></li>
+                        <li><a href="media.html" class="hover:text-white transition-colors">Image, Video and Audio</a></li>
                         <li><a href="api.html" class="hover:text-white transition-colors">Raw Data</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Data Sources</h4>
+                    <h2 class="font-semibold mb-4">Data Sources</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
                         <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
@@ -296,8 +239,8 @@
                 </div>
             </div>
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-500 text-sm">
-                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
+                <p class="text-gray-400 text-sm">
+                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-300 underline hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
                     <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
@@ -315,9 +258,9 @@
 
     
     <script>
-        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
+        const DATA_GENERATED_AT = "2026-12-22T18:17:51.542558+00:00";
         
-        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32, undated: 64, batch: 128 };
         
         // Model names, ids and providers come from third-party feeds: escape them in HTML
         function esc(value) {
@@ -362,16 +305,60 @@
             return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
         }
         
+        const collator = new Intl.Collator('en');  // much faster than localeCompare()
+        
         // Compare two values; null sorts last in both directions
         function compareValues(a, b, direction) {
             if (a === null || b === null) return (a === null) - (b === null);
-            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            const order = typeof a === 'string' ? collator.compare(a, b) : a - b;
             return direction === 'desc' ? -order : order;
         }
         
+        const today = () => new Date().toISOString().slice(0, 10);
+        const formatDate = date => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        
+        function isShutDown(m, date) {
+            return Boolean(m.shutdown) && m.shutdown < date;
+        }
+        
+        const batchBadge = m => m.flags & FLAG.batch ?
+            '<span class="inline-block text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded sm:whitespace-nowrap" title="Asynchronous: results come within hours, not in the response">Batch, not real-time</span>' : '';
+        
+        function shutdownText(m, date) {
+            return (isShutDown(m, date) ? 'Shut down on ' : 'Shuts down on ') + formatDate(m.shutdown);
+        }
+        
+        // Red once it is gone, amber in the last 90 days, gray before that
+        function shutdownBadge(m) {
+            if (!m.shutdown) return '';
+            const soon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            const colors = isShutDown(m, today()) ? 'bg-red-100 text-red-800' : m.shutdown <= soon ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600';
+            return `<span class="inline-block text-xs ${colors} px-1.5 py-0.5 rounded sm:whitespace-nowrap">${shutdownText(m, today())}</span>`;
+        }
+        
+        // Search text: lower case as it is, and with . - _ as spaces
+        function searchForms(text) {
+            const raw = text.toLowerCase();
+            return { raw, spaced: raw.replace(/[.\-_\s]+/g, ' ') };
+        }
+        
+        // One entry per word: the word and a pattern for its other spellings. "llama-3.1", "llama 3 1"
+        // and "llama31" are the same, but "4.1" is neither "41" nor the start of "4-1106".
+        function searchWords(query) {
+            return query.toLowerCase().trim().replace(/\b(\d)\s+(?=\d\b)/g, '$1.').split(/\s+/).map(word => {
+                let pattern = word.replace(/[.\-_]+/g, ' ').trim().replace(/[^a-z0-9 ]/g, '\\$&');
+                if (/^[a-z]/.test(pattern)) pattern = pattern.replace(/\d(?=\d)/g, '$& ?');
+                pattern = pattern.replace(/([a-z]) ?(?=\d)|(\d) ?(?=[a-z])/g, '$1$2 ?');
+                return { word, other: new RegExp(pattern + (/\d$/.test(pattern) ? '(?!\\d)' : '')) };
+            });
+        }
+        
+        // Every word must occur in the name, id or provider
+        let lastSearch = {};
         function matchesSearch(m, query) {
-            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
-            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+            if (lastSearch.query !== query) lastSearch = { query, words: searchWords(query) };
+            m.search = m.search || searchForms(m.name + ' | ' + m.id + ' | ' + m.provider);
+            return lastSearch.words.every(({ word, other }) => m.search.raw.includes(word) || other.test(m.search.spaced));
         }
         
         function decodeModels(data) {
@@ -423,10 +410,105 @@
         showStaleBanner();
         const DEFAULT_MODEL = "anthropic/claude-sonnet-5.6";
 
+        // One row per host, its cheapest listing first. price() gives what to compare, or null.
+        function cheapestPerHost(listings, price) {
+            const best = new Map();
+            for (const m of listings) {
+                const value = price(m);
+                if (value === null || value <= 0) continue;
+                const row = { model: m, host: m.host || m.provider, price: value };
+                const other = best.get(row.host);
+                // On a tie, prefer the listing that is not tied to a region
+                if (!other || value < other.price || (value === other.price && !m.region && other.model.region)) best.set(row.host, row);
+            }
+            const rows = [...best.values()].sort((a, b) => a.price - b.price || a.host.localeCompare(b.host));
+            // A price more than 5 times away from the others is more often a stale or wrong
+            // entry in the price feed than an offer. With two hosts there is no telling which.
+            const middle = rows.length ? (rows[(rows.length - 1) >> 1].price + rows[rows.length >> 1].price) / 2 : 0;
+            const twoFarApart = rows.length === 2 && rows[1].price > 5 * rows[0].price;
+            rows.forEach(row => { row.odd = twoFarApart || (rows.length > 2 && (row.price > 5 * middle || row.price < middle / 5)); });
+            return rows;
+        }
+
         const el = id => document.getElementById(id);
+        let extraParams = () => [];  // what a page keeps in the URL besides its controls
+        
+        function readState() {
+            const state = {};
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                state[key] = control.type === 'checkbox' ? (control.checked ? '1' : '0') : control.value.trim();
+                if (control.type === 'number' && !state[key]) state[key] = '0';
+            }
+            return state;
+        }
+        
+        function setControl(key, value) {
+            const control = el(CONTROLS[key]);
+            if (control.type === 'checkbox') { control.checked = value === '1'; return; }
+            control.value = value;
+            if (control.value !== value) control.value = DEFAULTS[key];  // not an option
+        }
+        
+        // The URL holds what differs from the defaults, so a view can be shared
+        function stateToQuery(state, extra = []) {
+            const params = new URLSearchParams(extra);
+            for (const key in DEFAULTS) {
+                if (state[key] !== DEFAULTS[key]) params.set(key, state[key] || 'all');
+            }
+            return params.toString();
+        }
+        
+        function restoreState() {
+            const params = new URLSearchParams(location.search);
+            for (const key in CONTROLS) {
+                const value = params.has(key) ? params.get(key) : DEFAULTS[key];
+                setControl(key, key !== 'q' && value === 'all' ? '' : value);
+            }
+        }
+        
+        // Browsers limit how often the URL may change, for example while a slider moves
+        const showUrl = debounce(query => history.replaceState(null, '', (query ? '?' + query : location.pathname) + location.hash), 150);
+        
+        // Show the state in the URL and in the column headers
+        function showState(state) {
+            showUrl(stateToQuery(state, extraParams()));
+            const [sortKey, direction] = (state.sort || '').split('_');
+            document.querySelectorAll('th[data-key]').forEach(th => {
+                const active = th.dataset.key === sortKey;
+                if (active) th.setAttribute('aria-sort', direction === 'desc' ? 'descending' : 'ascending');
+                else th.removeAttribute('aria-sort');
+                th.querySelector('.sort-arrow').textContent = active ? (direction === 'desc' ? '▼' : '▲') : '';
+            });
+        }
+        
+        function listenToFilters() {
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                if (key === 'q') control.addEventListener('input', debounce(update, 200));
+                else control.addEventListener(['range', 'number'].includes(control.type) ? 'input' : 'change', update);
+            }
+            el('reset')?.addEventListener('click', () => {
+                for (const key in CONTROLS) setControl(key, DEFAULTS[key]);
+                update();
+            });
+            document.querySelector('thead')?.addEventListener('click', e => {
+                const th = e.target.closest('th[data-key]');
+                if (!th || !e.target.closest('button')) return;
+                const [key, direction] = el('sort').value.split('_');
+                const next = th.dataset.key !== key ? th.dataset.first || 'asc' : direction === 'asc' ? 'desc' : 'asc';
+                el('sort').value = th.dataset.key + '_' + next;
+                update();
+            });
+        }
+
+        const DEFAULTS = { in: '2000', out: '500', req: '100', cached: '0', context: 'half', batch: '0' };
+        const CONTROLS = { in: 'input-tokens', out: 'output-tokens', req: 'requests', cached: 'cached-percent', context: 'alt-context', batch: 'alt-batch' };
+        const ENOUGH_CONTEXT = 200000;  // a model with a huge context window does not need its half elsewhere
         let models = [];
         let byId = new Map();
         let selected = null;
+        let modelInUrl = false;   // false while the page shows its own default model
         let priceHistory = null;  // promise for history.json
         
         // Long-prompt prices that apply to a prompt of this length, if any
@@ -451,35 +533,67 @@
             return { input, output, total: input + output };
         }
         
-        // Models of the same type that cost less in total for this usage, cheapest first.
-        // Those with too small a context window are only used when nothing else is left.
-        function findAlternatives(models, selected, usage, limit) {
+        // What an alternative must offer, from the selected model and the controls
+        function alternativeNeeds(selected, usage, state) {
+            const tokens = usage.input + usage.output;
+            const share = { half: 0.5, same: 1 }[state.context] || 0;
+            const half = Math.min(ENOUGH_CONTEXT, selected.context * 0.5);
+            return {
+                context: Math.max(tokens, share === 1 ? selected.context : share ? half : 0),
+                flags: selected.flags & (FLAG.vision | FLAG.functions),
+                batch: state.batch === '1' || Boolean(selected.flags & FLAG.batch)
+            };
+        }
+        
+        function needsText(selected, usage, need) {
+            const list = [selected.type === 'chat' ? 'chat model' : 'type ' + selected.type.replace(/_/g, ' ')];
+            if (need.flags & FLAG.vision) list.push('vision');
+            if (need.flags & FLAG.functions) list.push('function calling');
+            list.push(need.context > usage.input + usage.output ? 'at least ' + formatContext(need.context) + ' context' : 'room for ' + need.context.toLocaleString('en-US') + ' tokens');
+            if (!need.batch) list.push('answers in real time');
+            return 'Required: ' + list.join(', ') + '.';
+        }
+        
+        // Models of the same type that meet the needs and cost less in total for this usage, cheapest first
+        function findAlternatives(models, selected, usage, need, limit) {
             const cost = requestCost(selected, usage);
             if (!cost) return [];
-            const cheaper = models
-                .filter(m => m.id !== selected.id && m.type === selected.type && m.name !== selected.name && hasFullPrice(m))
-                .map(m => ({ model: m, cost: requestCost(m, usage) }))
-                .filter(a => a.cost && a.cost.total > 0 && a.cost.total < cost.total)
-                .sort((a, b) => a.cost.total - b.cost.total);
-            const fitting = cheaper.filter(a => a.model.context >= usage.input + usage.output);
             const names = new Set();  // hosts spell the same model "Llama3.2 3b" and "Llama 3.2 3B"
             const isNew = name => !names.has(name) && names.add(name);
-            return (fitting.length ? fitting : cheaper)
+            return models
+                .filter(m => m.id !== selected.id && m.type === selected.type && m.name !== selected.name && hasFullPrice(m) &&
+                    !isShutDown(m, today()) &&
+                    (m.context >= need.context || (!m.context && !selected.context)) &&
+                    (m.flags & need.flags) === need.flags &&
+                    (need.batch || !(m.flags & FLAG.batch)))
+                .map(m => ({ model: m, cost: requestCost(m, usage) }))
+                .filter(a => a.cost && a.cost.total > 0 && a.cost.total < cost.total)
+                .sort((a, b) => a.cost.total - b.cost.total)
                 .filter(a => isNew(a.model.name.toLowerCase().replace(/\s/g, '')))
                 .slice(0, limit);
         }
         
+        // What every host of the same model charges for this usage, cheapest first.
+        // The selected listing represents its host.
+        function compareHosts(models, selected, usage) {
+            if (!selected.group) return [];
+            const listings = models.filter(m => m.group === selected.group &&
+                (m === selected || (m.host !== selected.host && !isShutDown(m, today()))));
+            return cheapestPerHost(listings, m => requestCost(m, usage)?.total ?? null);
+        }
+        
         function searchModels(models, query) {
-            const q = query.toLowerCase();
-            const starts = m => m.name.toLowerCase().startsWith(q) || m.id.toLowerCase().startsWith(q);
+            const start = searchForms(query).spaced;
+            const starts = m => m.search.spaced.startsWith(start) || searchForms(m.id).spaced.startsWith(start);
             return models
-                .filter(m => matchesSearch(m, q))
-                .sort((a, b) => starts(b) - starts(a) || compareValues(a.blended, b.blended, 'asc'))
-                .slice(0, 20);
+                .filter(m => matchesSearch(m, query))
+                .map(m => [starts(m), m])
+                .sort(([x, a], [y, b]) => y - x || compareValues(a.blended, b.blended, 'asc'))
+                .slice(0, 20).map(pair => pair[1]);
         }
         
         function readUsage() {
-            const number = id => Math.max(0, parseFloat(el(id).value) || 0);
+            const number = id => Math.min(1e12, Math.max(0, parseFloat(el(id).value) || 0));
             return {
                 input: number('input-tokens'),
                 output: number('output-tokens'),
@@ -488,30 +602,52 @@
             };
         }
         
-        function showResults(query) {
-            const box = el('search-results');
-            if (query.trim().length < 2) {
-                box.classList.add('hidden');
-                return;
-            }
-            box.innerHTML = searchModels(models, query.trim()).map(m => `
-                <button type="button" data-model-id="${esc(m.id)}" class="w-full text-left px-4 py-3 hover:bg-gray-50 focus:bg-gray-50 border-b border-gray-100 last:border-0 flex justify-between items-start gap-3">
-                    <span class="min-w-0 break-words">
-                        <span class="block font-medium text-gray-900">${esc(m.name)}</span>
-                        <span class="block text-xs text-gray-500">${esc(m.provider)} • ${esc(m.category)}</span>
-                    </span>
-                    <span class="text-sm text-brand-700 font-medium whitespace-nowrap">${formatPrice(m.input)} / ${formatOutput(m)}</span>
-                </button>`).join('') || '<div class="p-4 text-gray-500 text-sm">No models found</div>';
-            box.classList.remove('hidden');
+        // ---- Model search: a combobox, so focus stays in the input
+        
+        let activeOption = -1;
+        
+        function closeResults() {
+            activeOption = -1;
+            el('search-results').classList.add('hidden');
+            el('model-search').setAttribute('aria-expanded', 'false');
+            el('model-search').removeAttribute('aria-activedescendant');
         }
         
-        function selectModel(id) {
-            const m = byId.get(id);
-            if (!m) return;
+        function showResults(query) {
+            const box = el('search-results');
+            closeResults();
+            if (query.trim().length < 2) return;
+            box.innerHTML = searchModels(models, query.trim()).map((m, i) => `
+                <div role="option" id="option-${i}" aria-selected="false" data-model-id="${esc(m.id)}" class="px-4 py-3 cursor-pointer hover:bg-gray-50 aria-selected:bg-brand-100 border-b border-gray-100 last:border-0 flex justify-between items-start gap-3">
+                    <span class="min-w-0">
+                        <span class="block font-medium text-gray-900 break-words">${esc(m.name)}</span>
+                        <span class="block text-xs text-gray-600 font-mono break-all">${esc(m.id)}</span>
+                        <span class="block text-xs text-gray-600">${esc(m.provider)} • ${esc(m.category)}</span>
+                        ${batchBadge(m)} ${shutdownBadge(m)}
+                    </span>
+                    <span class="text-sm text-brand-700 font-medium whitespace-nowrap">${formatPrice(m.input)} / ${formatOutput(m)}</span>
+                </div>`).join('') || '<div role="option" aria-disabled="true" aria-selected="false" class="p-4 text-gray-600 text-sm">No models found</div>';
+            box.classList.remove('hidden');
+            box.scrollTop = 0;
+            el('model-search').setAttribute('aria-expanded', 'true');
+        }
+        
+        function moveOption(step) {
+            const options = [...el('search-results').querySelectorAll('[data-model-id]')];
+            if (!options.length) return;
+            activeOption = activeOption < 0 ? (step > 0 ? 0 : options.length - 1) : (activeOption + step + options.length) % options.length;
+            options.forEach((option, i) => option.setAttribute('aria-selected', i === activeOption));
+            options[activeOption].scrollIntoView({ block: 'nearest' });
+            el('model-search').setAttribute('aria-activedescendant', options[activeOption].id);
+        }
+        
+        function showSelected(m) {
             selected = m;
+            showAllHosts = false;
             el('model-search').value = '';
-            el('search-results').classList.add('hidden');
+            closeResults();
             el('selected-name').textContent = m.name;
+            el('selected-id').textContent = m.id;
             el('selected-provider').textContent = m.provider + ' • ' + m.category + (m.context ? ' • ' + formatContext(m.context) + ' context' : '');
             el('selected-prices').textContent = formatPrice(m.input) + ' input / ' + formatOutput(m) + ' output per M tokens';
             el('selected-model').classList.remove('hidden');
@@ -519,22 +655,75 @@
             el('cached-percent').disabled = !cacheKnown;
             el('cached-hint').textContent = cacheKnown ? 'Cached input costs ' + formatPrice(m.cache_read) + ' per M tokens' : 'No cached-input price is known for this model';
             calculate();
-            showHistory();
+            return showHistory();
+        }
+        
+        // The user picked a model: also take them to it
+        function selectModel(id) {
+            const m = byId.get(id);
+            if (!m) return;
+            modelInUrl = true;
+            el('missing-model').classList.add('hidden');
+            showSelected(m);
+            el('selected-model').focus({ preventScroll: true });
+            el('selected-model').scrollIntoView({ block: 'nearest' });
         }
         
         function clearSelection() {
             selected = null;
+            modelInUrl = false;
             el('selected-model').classList.add('hidden');
             el('history-card').classList.add('hidden');
             calculate();
             el('model-search').focus();
         }
         
+        function update() {
+            modelInUrl = Boolean(selected);  // shared numbers belong to a model
+            calculate();
+        }
+        
+        function hostRowHtml(row, own, usage) {
+            const m = row.model, isSelected = m === selected, monthly = usage.requests * 30;
+            const difference = (row.price - own.total) * monthly;
+            const percent = Math.round(Math.abs(row.price / own.total - 1) * 100);
+            const notes = [
+                m.region && 'Region ' + m.region,
+                row.odd && 'Far from the other hosts: check this price',
+                m.context && usage.input + usage.output > m.context && 'Context window too small'
+            ].filter(Boolean);
+            const change = isSelected ? 'Selected' : Math.abs(row.price / own.total - 1) < 0.0005 ? 'Same' :
+                `<span class="${difference < 0 ? 'text-green-700' : 'text-red-700'}">${difference < 0 ? '-' : '+'}${formatCost(Math.abs(difference))} <span class="whitespace-nowrap">(${difference < 0 ? '-' : '+'}${percent.toLocaleString('en-US')}%)</span></span>`;
+            return `<tr class="border-t border-gray-100 ${isSelected ? 'bg-brand-50' : ''}">
+                <td class="py-2 px-1 sm:px-3">${isSelected ? `<span class="font-semibold text-gray-900">${esc(row.host)}</span>` : `<button type="button" data-model-id="${esc(m.id)}" class="font-medium text-brand-700 hover:underline text-left">${esc(row.host)}</button>`}
+                    ${notes.map(note => `<div class="text-xs text-gray-600">${esc(note)}</div>`).join('')}</td>
+                <td class="py-2 px-1 sm:px-3 font-semibold text-gray-900">${formatCost(row.price * monthly)}</td>
+                <td class="py-2 px-1 sm:px-3">${change}</td>
+                <td class="hidden sm:table-cell py-2 px-3 text-gray-600">${formatPrice(m.input)} / ${formatPrice(m.output)}</td>
+                <td class="py-2 px-1 sm:px-3 text-gray-600">${formatContext(m.context)}</td></tr>`;
+        }
+        
+        const HOST_LIMIT = 8;
+        let showAllHosts = false;
+        
+        function renderHosts(usage, own) {
+            const rows = selected && own && own.total > 0 ? compareHosts(models, selected, usage) : [];
+            el('hosts').classList.toggle('hidden', rows.length < 2);
+            if (rows.length < 2) return;
+            const shown = rows.filter((row, i) => showAllHosts || i < HOST_LIMIT || row.model === selected);
+            el('host-rows').innerHTML = shown.map(row => hostRowHtml(row, own, usage)).join('');
+            el('host-undated').classList.toggle('hidden', !(selected.flags & FLAG.undated));
+            el('all-hosts').classList.toggle('hidden', shown.length === rows.length);
+            el('all-hosts').textContent = `Show all ${rows.length} hosts`;
+        }
+        
         function message(text) {
-            return `<p class="text-gray-500 md:col-span-3 text-center py-4">${esc(text)}</p>`;
+            return `<p class="text-gray-600 md:col-span-3 text-center py-4">${esc(text)}</p>`;
         }
         
         function calculate() {
+            const state = readState();
+            showState(state);
             const usage = readUsage();
             if (selected && selected.cache_read === null) usage.cachedShare = 0;
             const cost = selected ? requestCost(selected, usage) : null;
@@ -553,33 +742,40 @@
             const nextTier = selected && !tier && (selected.tiers || [])[0];
             if (tier) notes.push(`Long-prompt price applied: ${formatPrice(tier[1])} input / ${formatPrice(tier[2])} output per M tokens above ${tier[0].toLocaleString('en-US')} prompt tokens.`);
             if (nextTier) notes.push(`Prompts above ${nextTier[0].toLocaleString('en-US')} tokens cost more.`);
+            if (selected && selected.flags & FLAG.batch) notes.push('Batch price: results come within hours, not in the response.');
+            if (selected && selected.shutdown) notes.push(shutdownText(selected, today()) + '.');
             if (selected && selected.flags & FLAG.timeVarying) notes.push('Peak price: cheaper at off-peak hours.');
             el('cost-note').textContent = notes.join(' ');
             el('cost-note').classList.toggle('hidden', !notes.length);
             
+            renderHosts(usage, cost);
+            
             const box = el('alternatives');
+            const need = selected && alternativeNeeds(selected, usage, state);
+            el('alt-needs').textContent = selected ? needsText(selected, usage, need) : '';
             if (!selected) { box.innerHTML = message('Select a model to see alternatives'); return; }
             if (!cost) { box.innerHTML = message('Alternatives need a fixed price to compare with'); return; }
             if (!tokens) { box.innerHTML = message('Enter a number of tokens to see alternatives'); return; }
             if (cost.total === 0) { box.innerHTML = message('This usage is free with the selected model'); return; }
-            const alternatives = findAlternatives(models, selected, usage, 6);
+            const alternatives = findAlternatives(models, selected, usage, need, 6);
             const monthly = usage.requests * 30;
             box.innerHTML = alternatives.map(({ model: m, cost: c }) => `
                 <button type="button" data-model-id="${esc(m.id)}" class="text-left border border-gray-200 rounded-xl p-4 hover:border-brand-500 transition-colors min-w-0">
                     <span class="block font-medium text-gray-900 mb-1 break-words">${esc(m.name)}</span>
-                    <span class="block text-sm text-gray-500 mb-2">${esc(m.provider)} • ${m.context ? formatContext(m.context) + ' context' : 'context unknown'}</span>
+                    <span class="block text-xs font-mono text-gray-600 mb-1 break-all">${esc(m.id)}</span>
+                    ${batchBadge(m)}
+                    <span class="block text-sm text-gray-600 mb-2">${esc(m.provider)} • ${m.context ? formatContext(m.context) + ' context' : 'context unknown'}</span>
                     <span class="flex flex-wrap items-baseline gap-2">
                         <span class="text-lg font-semibold text-green-700">${formatCost(c.total * monthly)}/mo</span>
                         <span class="text-xs text-green-700">Save ${Math.min(99.9, Math.floor((1 - c.total / cost.total) * 1000) / 10)}%</span>
                     </span>
-                </button>`).join('') || message('Nothing of the same type is cheaper for this usage');
+                </button>`).join('') || message(state.context === 'any' ? 'Nothing cheaper meets these requirements' : 'Nothing cheaper meets these requirements. Try a smaller context window.');
         }
         
         // ---- Price history chart
         
         const DAY = 86400000;
         const SERIES = [{ key: 'input', label: 'Input', color: '#257de0' }, { key: 'output', label: 'Output', color: '#f47230' }];
-        const formatDate = date => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
         
         // Price in effect on a date, given points sorted by date
         function valueAt(points, date) {
@@ -663,14 +859,14 @@
             box.innerHTML = `
                 <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-600 mb-2">
                     ${series.map(s => `<span class="inline-flex items-center gap-2">${key(s)}${s.label}, now ${formatPrice(m[s.key])}</span>`).join('')}
-                    <span class="text-gray-500">$ per million tokens</span>
+                    <span class="text-gray-600">$ per million tokens</span>
                 </div>
                 <div id="chart" class="relative"></div>
-                ${entry.partial ? '<p class="text-xs text-gray-500 mt-2">Some changes of this model were not recorded, so dates and steps are approximate.</p>' : ''}
+                ${entry.partial ? '<p class="text-xs text-gray-600 mt-2">Some changes of this model were not recorded, so dates and steps are approximate.</p>' : ''}
                 <details class="mt-3 text-sm">
                     <summary class="cursor-pointer text-brand-700 font-medium">Show as table</summary>
                     <div class="max-h-64 overflow-y-auto mt-2"><table class="w-full text-left">
-                        <thead><tr class="text-gray-500"><th class="py-1 font-medium">From</th><th class="py-1 font-medium">Input / M</th><th class="py-1 font-medium">Output / M</th></tr></thead>
+                        <thead><tr class="text-gray-600"><th class="py-1 font-medium">From</th><th class="py-1 font-medium">Input / M</th><th class="py-1 font-medium">Output / M</th></tr></thead>
                         <tbody>${[...changeDates].reverse().map(d => `<tr class="border-t border-gray-100"><td class="py-1">${formatDate(d)}</td>${series.map(s => `<td class="py-1">${formatPrice(valueAt(s.points, d))}</td>`).join('')}</tr>`).join('')}</tbody>
                     </table></div>
                 </details>`;
@@ -733,31 +929,55 @@
                 el('alternatives').innerHTML = `<div class="md:col-span-3">${loadErrorHtml('the model list')}</div>`;
                 el('model-search').disabled = true;
                 el('model-search').placeholder = 'Could not load the model list';
+                el('selected-model').classList.add('hidden');
+                el('history-card').classList.add('hidden');
                 return;
             }
             byId = new Map(models.map(m => [m.id, m]));
             const requested = new URLSearchParams(location.search).get('model');
-            selectModel(byId.has(requested) ? requested : DEFAULT_MODEL);
+            modelInUrl = byId.has(requested);
+            if (requested && !modelInUrl) {
+                el('missing-model').textContent = `${requested} is not in the price list any more. Showing another model.`;
+                el('missing-model').classList.remove('hidden');
+            }
+            const first = byId.get(modelInUrl ? requested : DEFAULT_MODEL);
+            if (first) await showSelected(first);
+            if (location.hash === '#hosts') el('hosts').scrollIntoView();
         }
         
-        el('model-search').addEventListener('input', debounce(e => showResults(e.target.value), 150));
-        el('model-search').addEventListener('focus', e => showResults(e.target.value));
-        el('model-search').addEventListener('keydown', e => {
-            if (e.key === 'Escape') el('search-results').classList.add('hidden');
+        const search = el('model-search');
+        search.addEventListener('input', debounce(() => showResults(search.value), 150));
+        search.addEventListener('focus', () => showResults(search.value));
+        search.addEventListener('keydown', e => {
+            const open = search.getAttribute('aria-expanded') === 'true';
+            if (e.key === 'Escape') closeResults();
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!open) showResults(search.value);
+                moveOption(e.key === 'ArrowDown' ? 1 : -1);
+            }
             if (e.key === 'Enter') {
-                showResults(e.target.value);
-                el('search-results').querySelector('[data-model-id]')?.click();
+                if (activeOption < 0) showResults(search.value);  // the list may lag behind the typing
+                const options = el('search-results').querySelectorAll('[data-model-id]');
+                if (search.value.trim().length > 1) options[Math.max(0, activeOption)]?.click();
             }
         });
+        el('model-picker').addEventListener('focusout', e => {
+            if (!el('model-picker').contains(e.relatedTarget)) closeResults();
+        });
+        // Keep the focus in the input while the list is clicked or scrolled
+        el('search-results').addEventListener('mousedown', e => e.preventDefault());
         document.addEventListener('click', e => {
             const choice = e.target.closest('[data-model-id]');
             if (choice) selectModel(choice.dataset.modelId);
-            else if (!e.target.closest('#model-search, #search-results')) el('search-results').classList.add('hidden');
         });
         el('clear-model').addEventListener('click', clearSelection);
-        ['input-tokens', 'output-tokens', 'requests', 'cached-percent'].forEach(id => el(id).addEventListener('input', calculate));
+        el('all-hosts').addEventListener('click', () => { showAllHosts = true; calculate(); });
+        extraParams = () => selected && modelInUrl ? [['model', selected.id]] : [];
+        listenToFilters();
         window.addEventListener('resize', debounce(() => drawChart && drawChart(), 150));
         
+        restoreState();
         loadData();
 
     </script>

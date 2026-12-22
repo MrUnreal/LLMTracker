@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Same LLM, Different Price - Compare Hosts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The same AI model often costs several times more at one provider than at another. See the lowest and highest price of each model.">
+    <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
+    <meta property="og:title" content="Same LLM, Different Price - Compare Hosts">
+    <meta property="og:description" content="The same AI model often costs several times more at one provider than at another. See the lowest and highest price of each model.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/hosts.html">
+    <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
+    <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/hosts.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="site.css?v=cc5312e5">
+
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-brand-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+    <nav aria-label="Main" class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2 group">
+                        <img src="images/logo-64.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
+                        <span class="text-xl font-bold bg-gradient-to-r from-brand-500 to-cyan-400 bg-clip-text text-transparent">
+                            LLM Prices
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="compare.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" aria-current="page" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">🏷️ Hosts</a><a href="find.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📁 Data</a>
+                </div>
+                <div class="flex items-center lg:hidden">
+                    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
+                            onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
+                            class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" aria-current="page" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
+        </div>
+    </nav>
+
+    
+    <main id="main" tabindex="-1" class="outline-none max-w-6xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">🏷️ Same Model, Different Price</h1>
+            <p class="text-gray-600">What each provider charges for the same chat model. Pick a model to see every host at your own usage.</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <div class="grid sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none gap-4">
+                <div>
+                    <label for="search" class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                    <input type="text" id="search" placeholder="Search models or hosts..."
+                           class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label for="sort" class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                    <select id="sort" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none bg-white cursor-pointer"><option value="spread_desc" selected>Largest price difference</option><option value="spread_asc">Smallest price difference</option><option value="hosts_desc">Most hosts</option><option value="hosts_asc">Fewest hosts</option><option value="low_asc">Lowest price: low to high</option><option value="low_desc">Lowest price: high to low</option><option value="high_asc">Highest price: low to high</option><option value="high_desc">Highest price: high to low</option><option value="name_asc">Name: A-Z</option><option value="name_desc">Name: Z-A</option></select>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-600" role="status">
+                    Showing <span id="count" class="font-semibold text-brand-700">0</span> of <span id="count-total" class="font-semibold text-brand-700">0</span> models
+                </div>
+                <button type="button" id="reset" class="text-sm text-brand-700 hover:underline font-medium">Reset Filters</button>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Prices">
+                <table class="w-full data-table">
+                    <thead><tr class="text-left text-gray-600 text-xs uppercase sm:tracking-wider bg-gray-50"><th class="py-4 px-2 sm:px-4 font-semibold" data-key="name" data-first="asc"><button type="button" class="uppercase font-semibold hover:text-brand-700 text-left sm:whitespace-nowrap disabled:pointer-events-none">Model <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th><th class="py-4 px-2 sm:px-4 font-semibold" data-key="spread" data-first="desc"><button type="button" class="uppercase font-semibold hover:text-brand-700 text-left sm:whitespace-nowrap disabled:pointer-events-none">Difference <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th><th class="py-4 px-2 sm:px-4 font-semibold" data-key="low" data-first="asc"><button type="button" class="uppercase font-semibold hover:text-brand-700 text-left sm:whitespace-nowrap disabled:pointer-events-none">Lowest <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th><th class="py-4 px-2 sm:px-4 font-semibold" data-key="high" data-first="desc"><button type="button" class="uppercase font-semibold hover:text-brand-700 text-left sm:whitespace-nowrap disabled:pointer-events-none">Highest <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th><th class="hidden sm:table-cell py-4 px-2 sm:px-4 font-semibold" data-key="hosts" data-first="desc"><button type="button" class="uppercase font-semibold hover:text-brand-700 text-left sm:whitespace-nowrap disabled:pointer-events-none">Hosts <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th></tr></thead>
+                    <tbody id="rows"><tr><td colspan="5" class="h-screen align-top py-12 text-center text-gray-600">Loading...</td></tr></tbody>
+                </table>
+            </div>
+            <div class="p-4 text-center">
+                <button type="button" id="show-more" class="hidden bg-brand-700 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-brand-800 transition-colors">Show more</button>
+            </div>
+        </div>
+        <div class="mt-6 text-sm text-gray-600 space-y-2 max-w-3xl">
+            <p>Prices are blended: 3 parts input to 1 part output, in $ per million tokens, using the cheapest listing of each host. Speed, context window and quantisation can differ between hosts.</p>
+            <p>Models are matched by name, including version, size and date. Names that could mean two models are left out. Prices more than 5 times away from the other hosts are left out too, because they are often outdated. Check with the provider before you switch.</p>
+        </div>
+    </main>
+    
+    
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl">💰</span>
+                        <span class="text-xl font-bold">LLM Prices</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md">
+                        Real-time pricing tracker for AI language models. Compare costs across 5,724 models 
+                        from OpenAI, Anthropic, Google, Meta, and more.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="font-semibold mb-4">Tools</h2>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="compare.html" class="hover:text-white transition-colors">Model Comparison</a></li>
+                        <li><a href="calculator.html" class="hover:text-white transition-colors">Cost Calculator</a></li>
+                        <li><a href="hosts.html" class="hover:text-white transition-colors">Host Comparison</a></li>
+                        <li><a href="find.html" class="hover:text-white transition-colors">Model Finder</a></li>
+                        <li><a href="media.html" class="hover:text-white transition-colors">Image, Video and Audio</a></li>
+                        <li><a href="api.html" class="hover:text-white transition-colors">Raw Data</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="font-semibold mb-4">Data Sources</h2>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
+                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
+                        <li><a href="changelog.html" class="hover:text-white transition-colors">Price Changes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-300 underline hover:text-white">MrUnreal</a>
+                </p>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                        <span class="text-sm">GitHub</span>
+                    </a>
+                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank" rel="noopener">
+                        <span class="text-lg">☕</span>
+                        <span class="text-sm">Support</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        const DATA_GENERATED_AT = "2026-12-22T18:17:51.542558+00:00";
+        
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32, undated: 64, batch: 128 };
+        
+        // Model names, ids and providers come from third-party feeds: escape them in HTML
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
+        }
+        
+        // null means the price varies
+        function toPrice(value) {
+            return typeof value === 'number' && value >= 0 ? value : null;
+        }
+        
+        function formatPrice(value) {
+            const p = toPrice(value);
+            if (p === null) return 'Varies';
+            if (p === 0) return 'Free';
+            const [whole, decimals] = p.toFixed(p < 0.01 ? 6 : 4).split('.');
+            return '$' + Number(whole).toLocaleString('en-US') + '.' + decimals.replace(/0+$/, '').padEnd(2, '0');
+        }
+        
+        // An amount of money: cents from $1 up, three significant digits below
+        function formatCost(value) {
+            if (value === 0) return '$0.00';
+            if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const digits = Math.min(12, 2 - Math.floor(Math.log10(value)));
+            return '$' + value.toFixed(digits).replace(/0+$/, '').replace(/\.(\d?)$/, (_, d) => '.' + d.padEnd(2, '0'));
+        }
+        
+        function formatContext(ctx) {
+            if (!ctx) return '-';
+            if (ctx >= 1000000) return (ctx / 1000000).toFixed(1) + 'M';
+            if (ctx >= 1000) return Math.floor(ctx / 1000) + 'k';
+            return String(ctx);
+        }
+        
+        // Output price; models such as embeddings have no output tokens to price
+        function formatOutput(m) {
+            return m.output === 0 && m.input > 0 && m.type !== 'chat' ? '-' : formatPrice(m.output);
+        }
+        
+        // 3 parts input to 1 part output
+        function blendedPrice(m) {
+            return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
+        }
+        
+        const collator = new Intl.Collator('en');  // much faster than localeCompare()
+        
+        // Compare two values; null sorts last in both directions
+        function compareValues(a, b, direction) {
+            if (a === null || b === null) return (a === null) - (b === null);
+            const order = typeof a === 'string' ? collator.compare(a, b) : a - b;
+            return direction === 'desc' ? -order : order;
+        }
+        
+        const today = () => new Date().toISOString().slice(0, 10);
+        const formatDate = date => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        
+        function isShutDown(m, date) {
+            return Boolean(m.shutdown) && m.shutdown < date;
+        }
+        
+        const batchBadge = m => m.flags & FLAG.batch ?
+            '<span class="inline-block text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded sm:whitespace-nowrap" title="Asynchronous: results come within hours, not in the response">Batch, not real-time</span>' : '';
+        
+        function shutdownText(m, date) {
+            return (isShutDown(m, date) ? 'Shut down on ' : 'Shuts down on ') + formatDate(m.shutdown);
+        }
+        
+        // Red once it is gone, amber in the last 90 days, gray before that
+        function shutdownBadge(m) {
+            if (!m.shutdown) return '';
+            const soon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            const colors = isShutDown(m, today()) ? 'bg-red-100 text-red-800' : m.shutdown <= soon ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600';
+            return `<span class="inline-block text-xs ${colors} px-1.5 py-0.5 rounded sm:whitespace-nowrap">${shutdownText(m, today())}</span>`;
+        }
+        
+        // Search text: lower case as it is, and with . - _ as spaces
+        function searchForms(text) {
+            const raw = text.toLowerCase();
+            return { raw, spaced: raw.replace(/[.\-_\s]+/g, ' ') };
+        }
+        
+        // One entry per word: the word and a pattern for its other spellings. "llama-3.1", "llama 3 1"
+        // and "llama31" are the same, but "4.1" is neither "41" nor the start of "4-1106".
+        function searchWords(query) {
+            return query.toLowerCase().trim().replace(/\b(\d)\s+(?=\d\b)/g, '$1.').split(/\s+/).map(word => {
+                let pattern = word.replace(/[.\-_]+/g, ' ').trim().replace(/[^a-z0-9 ]/g, '\\$&');
+                if (/^[a-z]/.test(pattern)) pattern = pattern.replace(/\d(?=\d)/g, '$& ?');
+                pattern = pattern.replace(/([a-z]) ?(?=\d)|(\d) ?(?=[a-z])/g, '$1$2 ?');
+                return { word, other: new RegExp(pattern + (/\d$/.test(pattern) ? '(?!\\d)' : '')) };
+            });
+        }
+        
+        // Every word must occur in the name, id or provider
+        let lastSearch = {};
+        function matchesSearch(m, query) {
+            if (lastSearch.query !== query) lastSearch = { query, words: searchWords(query) };
+            m.search = m.search || searchForms(m.name + ' | ' + m.id + ' | ' + m.provider);
+            return lastSearch.words.every(({ word, other }) => m.search.raw.includes(word) || other.test(m.search.spaced));
+        }
+        
+        function decodeModels(data) {
+            return data.models.map(row => {
+                const m = {};
+                data.fields.forEach((field, i) => { m[field] = row[i]; });
+                m.input = toPrice(m.input);
+                m.output = toPrice(m.output);
+                m.cache_read = toPrice(m.cache_read);
+                m.blended = blendedPrice(m);
+                return m;
+            });
+        }
+        
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+            return response.json();
+        }
+        
+        function loadErrorHtml(what) {
+            return `<div class="py-12 px-4 text-center text-red-700" role="alert"><p class="font-semibold">Could not load ${esc(what)}</p><p class="text-sm mt-1">Check your connection and reload the page.</p></div>`;
+        }
+        
+        function debounce(fn, delay) {
+            let timer;
+            return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+        }
+        
+        // Text for the stale-data banner, or '' while the data is under 24 hours old
+        function staleMessage(generatedAt, now) {
+            const hours = (now - Date.parse(generatedAt)) / 3600000;
+            if (!(hours > 24)) return '';
+            const age = hours < 48 ? Math.floor(hours) + ' hours' : Math.floor(hours / 24).toLocaleString('en-US') + ' days';
+            return `This pricing data is ${age} old. Current prices may differ.`;
+        }
+        
+        function showStaleBanner() {
+            const message = staleMessage(DATA_GENERATED_AT, Date.now());
+            if (!message) return;
+            const banner = document.createElement('div');
+            banner.id = 'stale-banner';
+            banner.setAttribute('role', 'status');
+            banner.className = 'bg-amber-100 border-b border-amber-300 text-amber-900 text-sm text-center px-4 py-3 font-medium';
+            banner.textContent = '⚠️ ' + message;
+            document.querySelector('nav').after(banner);
+        }
+
+        showStaleBanner();
+        
+        // One row per host, its cheapest listing first. price() gives what to compare, or null.
+        function cheapestPerHost(listings, price) {
+            const best = new Map();
+            for (const m of listings) {
+                const value = price(m);
+                if (value === null || value <= 0) continue;
+                const row = { model: m, host: m.host || m.provider, price: value };
+                const other = best.get(row.host);
+                // On a tie, prefer the listing that is not tied to a region
+                if (!other || value < other.price || (value === other.price && !m.region && other.model.region)) best.set(row.host, row);
+            }
+            const rows = [...best.values()].sort((a, b) => a.price - b.price || a.host.localeCompare(b.host));
+            // A price more than 5 times away from the others is more often a stale or wrong
+            // entry in the price feed than an offer. With two hosts there is no telling which.
+            const middle = rows.length ? (rows[(rows.length - 1) >> 1].price + rows[rows.length >> 1].price) / 2 : 0;
+            const twoFarApart = rows.length === 2 && rows[1].price > 5 * rows[0].price;
+            rows.forEach(row => { row.odd = twoFarApart || (rows.length > 2 && (row.price > 5 * middle || row.price < middle / 5)); });
+            return rows;
+        }
+
+        const el = id => document.getElementById(id);
+        let extraParams = () => [];  // what a page keeps in the URL besides its controls
+        
+        function readState() {
+            const state = {};
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                state[key] = control.type === 'checkbox' ? (control.checked ? '1' : '0') : control.value.trim();
+                if (control.type === 'number' && !state[key]) state[key] = '0';
+            }
+            return state;
+        }
+        
+        function setControl(key, value) {
+            const control = el(CONTROLS[key]);
+            if (control.type === 'checkbox') { control.checked = value === '1'; return; }
+            control.value = value;
+            if (control.value !== value) control.value = DEFAULTS[key];  // not an option
+        }
+        
+        // The URL holds what differs from the defaults, so a view can be shared
+        function stateToQuery(state, extra = []) {
+            const params = new URLSearchParams(extra);
+            for (const key in DEFAULTS) {
+                if (state[key] !== DEFAULTS[key]) params.set(key, state[key] || 'all');
+            }
+            return params.toString();
+        }
+        
+        function restoreState() {
+            const params = new URLSearchParams(location.search);
+            for (const key in CONTROLS) {
+                const value = params.has(key) ? params.get(key) : DEFAULTS[key];
+                setControl(key, key !== 'q' && value === 'all' ? '' : value);
+            }
+        }
+        
+        // Browsers limit how often the URL may change, for example while a slider moves
+        const showUrl = debounce(query => history.replaceState(null, '', (query ? '?' + query : location.pathname) + location.hash), 150);
+        
+        // Show the state in the URL and in the column headers
+        function showState(state) {
+            showUrl(stateToQuery(state, extraParams()));
+            const [sortKey, direction] = (state.sort || '').split('_');
+            document.querySelectorAll('th[data-key]').forEach(th => {
+                const active = th.dataset.key === sortKey;
+                if (active) th.setAttribute('aria-sort', direction === 'desc' ? 'descending' : 'ascending');
+                else th.removeAttribute('aria-sort');
+                th.querySelector('.sort-arrow').textContent = active ? (direction === 'desc' ? '▼' : '▲') : '';
+            });
+        }
+        
+        function listenToFilters() {
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                if (key === 'q') control.addEventListener('input', debounce(update, 200));
+                else control.addEventListener(['range', 'number'].includes(control.type) ? 'input' : 'change', update);
+            }
+            el('reset')?.addEventListener('click', () => {
+                for (const key in CONTROLS) setControl(key, DEFAULTS[key]);
+                update();
+            });
+            document.querySelector('thead')?.addEventListener('click', e => {
+                const th = e.target.closest('th[data-key]');
+                if (!th || !e.target.closest('button')) return;
+                const [key, direction] = el('sort').value.split('_');
+                const next = th.dataset.key !== key ? th.dataset.first || 'asc' : direction === 'asc' ? 'desc' : 'asc';
+                el('sort').value = th.dataset.key + '_' + next;
+                update();
+            });
+        }
+
+        const PAGE_SIZE = 50;
+        const DEFAULTS = { q: '', sort: 'spread_desc' };
+        const CONTROLS = { q: 'search', sort: 'sort' };
+        let allGroups = null;
+        let visibleRows = PAGE_SIZE;
+        
+        // OpenRouter's name when there is one, else the most common name that is not a raw id
+        function groupName(listings) {
+            const official = listings.find(m => m.host === 'openrouter' && m.name.includes(': '));
+            if (official) return official.name;
+            const isRaw = name => /[a-z]\.[a-z]|\d:\d/i.test(name);
+            const counts = new Map();
+            listings.forEach(m => counts.set(m.name, (counts.get(m.name) || 0) + 1));
+            return [...counts].sort((a, b) => isRaw(a[0]) - isRaw(b[0]) || b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0];
+        }
+        
+        // Models with a price at two or more hosts, leaving out odd prices and shut down listings
+        function buildGroups(models, today) {
+            const groups = new Map();
+            for (const m of models) {
+                if (!m.group || isShutDown(m, today)) continue;
+                if (!groups.has(m.group)) groups.set(m.group, []);
+                groups.get(m.group).push(m);
+            }
+            return [...groups].map(([key, listings]) => {
+                const all = cheapestPerHost(listings, m => m.blended);
+                const rows = all.filter(row => !row.odd);
+                if (rows.length < 2) return null;
+                const low = rows[0], high = rows[rows.length - 1];
+                return { key, name: groupName(listings), hosts: rows.length, odd: all.length - rows.length, low, high,
+                    spread: high.price / low.price, undated: Boolean(listings[0].flags & FLAG.undated),
+                    search: searchForms([groupName(listings), ...listings.map(m => m.name + ' | ' + m.id + ' | ' + m.host)].join(' | ')) };
+            }).filter(Boolean);
+        }
+        
+        const SORT_KEYS = {
+            name: g => g.name.toLowerCase(),
+            hosts: g => g.hosts,
+            low: g => g.low.price,
+            high: g => g.high.price,
+            spread: g => g.spread
+        };
+        
+        function findGroups(groups, state) {
+            const [key, direction] = state.sort.split('_');
+            return groups.filter(g => matchesSearch(g, state.q))
+                .sort((a, b) => compareValues(SORT_KEYS[key](a), SORT_KEYS[key](b), direction) || b.hosts - a.hosts || a.name.localeCompare(b.name));
+        }
+        
+        function rowHtml(g) {
+            const price = row => `<div class="font-mono text-sm text-gray-900">${formatPrice(row.price)}</div><div class="text-xs text-gray-600 [overflow-wrap:anywhere]">${esc(row.host)}</div>`;
+            const spread = g.spread < 1.005 ? 'Same price' : g.spread.toFixed(g.spread < 10 ? 1 : 0) + 'x';
+            return `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="py-3 px-2 sm:px-4"><a href="calculator.html?model=${encodeURIComponent(g.low.model.id)}#hosts" class="font-medium text-brand-700 hover:underline break-words">${esc(g.name)}</a>
+                        ${g.undated ? '<div class="text-xs text-gray-600">Hosts may serve different snapshots</div>' : ''}
+                        ${g.odd ? `<div class="text-xs text-gray-600">${g.odd} far-off ${g.odd === 1 ? 'price' : 'prices'} left out</div>` : ''}</td>
+                    <td class="py-3 px-2 sm:px-4 font-semibold text-gray-900">${spread}<div class="sm:hidden text-xs font-normal text-gray-600">${g.hosts} hosts</div></td>
+                    <td class="py-3 px-2 sm:px-4">${price(g.low)}</td>
+                    <td class="py-3 px-2 sm:px-4">${price(g.high)}</td>
+                    <td class="hidden sm:table-cell py-3 px-2 sm:px-4 text-sm text-gray-600">${g.hosts}</td>
+                </tr>`;
+        }
+        
+        function render() {
+            const state = readState();
+            showState(state);
+            if (!allGroups) return;
+            const found = findGroups(allGroups, state);
+            const shown = found.slice(0, visibleRows);
+            el('count').textContent = shown.length.toLocaleString('en-US');
+            el('count-total').textContent = found.length.toLocaleString('en-US');
+            el('show-more').classList.toggle('hidden', shown.length === found.length);
+            el('rows').innerHTML = shown.map(rowHtml).join('') ||
+                '<tr><td colspan="5" class="py-12 text-center text-gray-600">No model sold by several hosts matches</td></tr>';
+        }
+        
+        function update() {
+            visibleRows = PAGE_SIZE;
+            render();
+        }
+        
+        async function loadData() {
+            try {
+                allGroups = buildGroups(decodeModels(await fetchJson('data/models.json')), today());
+            } catch (error) {
+                console.error(error);
+                el('rows').innerHTML = `<tr><td colspan="5">${loadErrorHtml('the model list')}</td></tr>`;
+                return;
+            }
+            render();
+        }
+        
+        listenToFilters();
+        el('show-more').addEventListener('click', () => { visibleRows += PAGE_SIZE; render(); });
+        restoreState();
+        loadData();
+
+    </script>
+
+</body>
+</html>

@@ -4,120 +4,40 @@
     <meta charset="UTF-8">
     <title>Compare LLM Prices - Side by Side Model Comparison</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare pricing for 5,639 AI models side by side. Filter by provider, category, and features.">
+    <meta name="description" content="Compare pricing for 5,724 AI models side by side. Filter by provider, category, and features.">
     <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
     <meta property="og:title" content="Compare LLM Prices - Side by Side Model Comparison">
-    <meta property="og:description" content="Compare pricing for 5,639 AI models side by side. Filter by provider, category, and features.">
+    <meta property="og:description" content="Compare pricing for 5,724 AI models side by side. Filter by provider, category, and features.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/compare.html">
     <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
     <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/compare.html">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/jpeg" href="images/icon.jpg">
-    <link rel="apple-touch-icon" href="images/icon.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#ecfeff',
-                            100: '#cffafe',
-                            200: '#a5f3fc',
-                            300: '#67e8f9',
-                            400: '#22d3ee',
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            700: '#0e7490',
-                            800: '#155e75',
-                            900: '#164e63',
-                        },
-                        dark: {
-                            900: '#0d1b2a',
-                            800: '#1b2838',
-                            700: '#2a3f54',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        
-        .gradient-bg { 
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .neon-glow {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.1);
-        }
-        .dark-section {
-            background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%);
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .price-decrease { color: #10b981; }
-        .price-increase { color: #ef4444; }
-        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        /* Table styles */
-        .data-table th { 
-            position: sticky; 
-            top: 0; 
-            background: white; 
-            z-index: 10;
-            border-bottom: 2px solid #e2e8f0;
-        }
-        .data-table tbody tr:hover { background: #f8fafc; }
-    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="site.css?v=cc5312e5">
 
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
     
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-brand-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+    <nav aria-label="Main" class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="index.html" class="flex items-center space-x-2 group">
-                        <img src="images/icon.jpg" alt="LLM Price Tracker" class="w-8 h-8 rounded-lg">
+                        <img src="images/logo-64.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg">
                         <span class="text-xl font-bold bg-gradient-to-r from-brand-500 to-cyan-400 bg-clip-text text-transparent">
                             LLM Prices
                         </span>
                     </a>
                 </div>
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="compare.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📊 Compare</a>
-                    <a href="calculator.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🧮 Calculator</a>
-                    <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🔍 Find Model</a>
-                    <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
-                    <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📁 Data</a>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="compare.html" aria-current="page" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📊 Compare</a><a href="calculator.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-700 hover:bg-brand-50">📁 Data</a>
                 </div>
-                <div class="flex items-center md:hidden">
+                <div class="flex items-center lg:hidden">
                     <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
                             onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
@@ -128,21 +48,17 @@
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
-            <a href="compare.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a>
-            <a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a>
-            <a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a>
-            <a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a>
-            <a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a href="compare.html" aria-current="page" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📊 Compare</a><a href="calculator.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🧮 Calculator</a><a href="hosts.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🏷️ Hosts</a><a href="find.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🔍 Find Model</a><a href="media.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">🎨 Media</a><a href="changelog.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📈 Changes</a><a href="api.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:bg-brand-50">📁 Data</a>
         </div>
     </nav>
 
     
-    <main class="max-w-7xl mx-auto px-4 py-8">
+    <main id="main" tabindex="-1" class="outline-none max-w-7xl mx-auto px-4 py-8">
         <!-- Header -->
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-2">📊 Compare All Models</h1>
-            <p class="text-gray-600">Filter and compare pricing across 5,639 AI models</p>
+            <p class="text-gray-600">Filter and compare pricing across 5,724 AI models</p>
         </div>
         
         <!-- Filters -->
@@ -157,7 +73,7 @@
                     <label for="modelType" class="block text-sm font-medium text-gray-700 mb-2">Type</label>
                     <select id="modelType" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer">
                         <option value="">All Types</option>
-                        <option value="chat" selected>💬 Chat/Text (5,195)</option><option value="embedding">📊 Embedding (153)</option><option value="image_generation">🖼️ Image (88)</option><option value="decisions">Decisions (67)</option><option value="realtime">Realtime (60)</option><option value="audio">🔊 Audio (48)</option><option value="rerank">🔀 Rerank (20)</option><option value="video">🎬 Video (5)</option><option value="extraction">Extraction (2)</option><option value="ocr">📄 OCR (1)</option>
+                        <option value="chat" selected>💬 Chat/Text (5,280)</option><option value="embedding">📊 Embedding (153)</option><option value="image_generation">🖼️ Image (88)</option><option value="decisions">Decisions (67)</option><option value="realtime">Realtime (60)</option><option value="audio">🔊 Audio (48)</option><option value="rerank">🔀 Rerank (20)</option><option value="video">🎬 Video (5)</option><option value="extraction">Extraction (2)</option><option value="ocr">📄 OCR (1)</option>
                     </select>
                 </div>
                 <div>
@@ -195,33 +111,41 @@
                 </div>
             </div>
             <div class="mt-4 flex items-center justify-between">
-                <div class="text-sm text-gray-500" role="status">
+                <div class="text-sm text-gray-600" role="status">
                     Showing <span id="count" class="font-semibold text-brand-700">0</span> of <span id="count-total" class="font-semibold text-brand-700">0</span> models
                 </div>
-                <button type="button" id="reset" class="text-sm text-brand-600 hover:text-brand-700 font-medium">
+                <button type="button" id="reset" class="text-sm text-brand-700 hover:text-brand-700 font-medium">
                     Reset Filters
                 </button>
             </div>
         </div>
         
+        <!-- Side by side -->
+        <section id="comparison" tabindex="-1" aria-labelledby="comparison-title" class="hidden outline-none scroll-mt-20 bg-white rounded-2xl shadow-lg p-4 sm:p-6 mb-8 min-h-[36rem]">
+            <h2 id="comparison-title" class="text-lg font-semibold text-gray-900 mb-2">Side by Side</h2>
+            <div id="comparison-table" class="overflow-x-auto" tabindex="0" role="region" aria-label="Selected models side by side"></div>
+        </section>
+        
         <!-- Table -->
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full data-table" id="models-table">
+            <p class="px-4 pt-4 text-sm text-gray-600">Tick up to 4 models to compare them side by side.</p>
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Models">
+                <table class="w-full table-fixed sm:table-auto data-table" id="models-table">
                     <thead>
-                        <tr class="text-left text-gray-500 text-xs uppercase tracking-wider bg-gray-50">
-                            <th class="py-4 px-4 font-semibold" data-key="name"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Model <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="hidden sm:table-cell py-4 px-4 font-semibold" data-key="provider"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Provider <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="py-4 px-4 font-semibold" data-key="input"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Input $/M <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="py-4 px-4 font-semibold" data-key="output"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Output $/M <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="py-4 px-4 font-semibold" data-key="context"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Context <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="py-4 px-4 font-semibold" data-key="category"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Category <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
-                            <th class="py-4 px-4 font-semibold">Features</th>
-                            <th class="py-4 px-4 font-semibold">Actions</th>
+                        <tr class="text-left text-gray-600 text-xs uppercase tracking-wider bg-gray-50">
+                            <th class="w-8 sm:w-10 py-4 pl-2 sm:pl-4"><span class="sr-only">Compare</span></th>
+                            <th class="py-4 px-2 sm:px-4 font-semibold" data-key="name"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left">Model <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="hidden sm:table-cell py-4 px-4 font-semibold" data-key="provider"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left">Provider <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="w-[4.25rem] sm:w-auto py-4 px-1 sm:px-4 font-semibold" data-key="input"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left"><span class="sm:hidden">In $/M</span><span class="hidden sm:inline">Input $/M</span> <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="w-[4.25rem] sm:w-auto py-4 px-1 sm:px-4 font-semibold" data-key="output"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left"><span class="sm:hidden">Out $/M</span><span class="hidden sm:inline">Output $/M</span> <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="w-12 sm:w-auto py-4 px-1 sm:px-4 font-semibold" data-key="context" data-first="desc"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left"><span class="sm:hidden">Ctx</span><span class="hidden sm:inline">Context</span> <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="hidden sm:table-cell py-4 px-4 font-semibold" data-key="category"><button type="button" class="uppercase font-semibold hover:text-brand-700 sm:whitespace-nowrap text-left">Category <span class="sort-arrow text-brand-700" aria-hidden="true"></span></button></th>
+                            <th class="hidden sm:table-cell py-4 px-4 font-semibold">Features</th>
+                            <th class="hidden sm:table-cell py-4 px-4 font-semibold">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="models-body">
-                        <tr><td colspan="8" class="py-12 text-center text-gray-500">Loading models...</td></tr>
+                        <tr><td colspan="9" class="h-screen align-top py-12 text-center text-gray-600">Loading models...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -233,12 +157,20 @@
         <!-- Support CTA -->
         <div class="mt-8 text-center">
             <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" rel="noopener" 
-               class="inline-flex items-center gap-2 text-gray-500 hover:text-yellow-600 transition-colors group">
+               class="inline-flex items-center gap-2 text-gray-600 hover:text-yellow-800 transition-colors group">
                 <span class="text-lg group-hover:animate-bounce">☕</span>
-                <span class="text-sm">Found a cheaper model? <span class="font-medium text-yellow-600">Buy me a coffee</span></span>
+                <span class="text-sm">Found a cheaper model? <span class="font-medium text-yellow-800">Buy me a coffee</span></span>
             </a>
         </div>
     </main>
+    
+    <div id="pick-bar" role="region" aria-label="Selected models" class="hidden sticky bottom-0 z-40 bg-white border-t border-gray-200 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm">
+            <span id="pick-count" role="status" class="text-gray-700"></span>
+            <button type="button" id="compare-picks" class="bg-brand-700 text-white px-4 py-2 rounded-lg font-medium hover:bg-brand-800 disabled:bg-gray-200 disabled:text-gray-600">Compare<span class="hidden sm:inline"> side by side</span></button>
+            <button type="button" id="clear-picks" class="px-2 py-2 text-gray-700 underline">Clear</button>
+        </div>
+    </div>
     
     
     <footer class="bg-gray-900 text-white">
@@ -250,21 +182,23 @@
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,724 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Tools</h4>
+                    <h2 class="font-semibold mb-4">Tools</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="compare.html" class="hover:text-white transition-colors">Model Comparison</a></li>
                         <li><a href="calculator.html" class="hover:text-white transition-colors">Cost Calculator</a></li>
+                        <li><a href="hosts.html" class="hover:text-white transition-colors">Host Comparison</a></li>
                         <li><a href="find.html" class="hover:text-white transition-colors">Model Finder</a></li>
+                        <li><a href="media.html" class="hover:text-white transition-colors">Image, Video and Audio</a></li>
                         <li><a href="api.html" class="hover:text-white transition-colors">Raw Data</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-semibold mb-4">Data Sources</h4>
+                    <h2 class="font-semibold mb-4">Data Sources</h2>
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
                         <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
@@ -273,8 +207,8 @@
                 </div>
             </div>
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-500 text-sm">
-                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
+                <p class="text-gray-400 text-sm">
+                    Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-300 underline hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
                     <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
@@ -292,9 +226,9 @@
 
     
     <script>
-        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
+        const DATA_GENERATED_AT = "2026-12-22T18:17:51.542558+00:00";
         
-        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32, undated: 64, batch: 128 };
         
         // Model names, ids and providers come from third-party feeds: escape them in HTML
         function esc(value) {
@@ -339,16 +273,60 @@
             return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
         }
         
+        const collator = new Intl.Collator('en');  // much faster than localeCompare()
+        
         // Compare two values; null sorts last in both directions
         function compareValues(a, b, direction) {
             if (a === null || b === null) return (a === null) - (b === null);
-            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            const order = typeof a === 'string' ? collator.compare(a, b) : a - b;
             return direction === 'desc' ? -order : order;
         }
         
+        const today = () => new Date().toISOString().slice(0, 10);
+        const formatDate = date => new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        
+        function isShutDown(m, date) {
+            return Boolean(m.shutdown) && m.shutdown < date;
+        }
+        
+        const batchBadge = m => m.flags & FLAG.batch ?
+            '<span class="inline-block text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded sm:whitespace-nowrap" title="Asynchronous: results come within hours, not in the response">Batch, not real-time</span>' : '';
+        
+        function shutdownText(m, date) {
+            return (isShutDown(m, date) ? 'Shut down on ' : 'Shuts down on ') + formatDate(m.shutdown);
+        }
+        
+        // Red once it is gone, amber in the last 90 days, gray before that
+        function shutdownBadge(m) {
+            if (!m.shutdown) return '';
+            const soon = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            const colors = isShutDown(m, today()) ? 'bg-red-100 text-red-800' : m.shutdown <= soon ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600';
+            return `<span class="inline-block text-xs ${colors} px-1.5 py-0.5 rounded sm:whitespace-nowrap">${shutdownText(m, today())}</span>`;
+        }
+        
+        // Search text: lower case as it is, and with . - _ as spaces
+        function searchForms(text) {
+            const raw = text.toLowerCase();
+            return { raw, spaced: raw.replace(/[.\-_\s]+/g, ' ') };
+        }
+        
+        // One entry per word: the word and a pattern for its other spellings. "llama-3.1", "llama 3 1"
+        // and "llama31" are the same, but "4.1" is neither "41" nor the start of "4-1106".
+        function searchWords(query) {
+            return query.toLowerCase().trim().replace(/\b(\d)\s+(?=\d\b)/g, '$1.').split(/\s+/).map(word => {
+                let pattern = word.replace(/[.\-_]+/g, ' ').trim().replace(/[^a-z0-9 ]/g, '\\$&');
+                if (/^[a-z]/.test(pattern)) pattern = pattern.replace(/\d(?=\d)/g, '$& ?');
+                pattern = pattern.replace(/([a-z]) ?(?=\d)|(\d) ?(?=[a-z])/g, '$1$2 ?');
+                return { word, other: new RegExp(pattern + (/\d$/.test(pattern) ? '(?!\\d)' : '')) };
+            });
+        }
+        
+        // Every word must occur in the name, id or provider
+        let lastSearch = {};
         function matchesSearch(m, query) {
-            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
-            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+            if (lastSearch.query !== query) lastSearch = { query, words: searchWords(query) };
+            m.search = m.search || searchForms(m.name + ' | ' + m.id + ' | ' + m.provider);
+            return lastSearch.words.every(({ word, other }) => m.search.raw.includes(word) || other.test(m.search.spaced));
         }
         
         function decodeModels(data) {
@@ -399,7 +377,80 @@
 
         showStaleBanner();
         
-        const PAGE_SIZE = 200;
+        const el = id => document.getElementById(id);
+        let extraParams = () => [];  // what a page keeps in the URL besides its controls
+        
+        function readState() {
+            const state = {};
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                state[key] = control.type === 'checkbox' ? (control.checked ? '1' : '0') : control.value.trim();
+                if (control.type === 'number' && !state[key]) state[key] = '0';
+            }
+            return state;
+        }
+        
+        function setControl(key, value) {
+            const control = el(CONTROLS[key]);
+            if (control.type === 'checkbox') { control.checked = value === '1'; return; }
+            control.value = value;
+            if (control.value !== value) control.value = DEFAULTS[key];  // not an option
+        }
+        
+        // The URL holds what differs from the defaults, so a view can be shared
+        function stateToQuery(state, extra = []) {
+            const params = new URLSearchParams(extra);
+            for (const key in DEFAULTS) {
+                if (state[key] !== DEFAULTS[key]) params.set(key, state[key] || 'all');
+            }
+            return params.toString();
+        }
+        
+        function restoreState() {
+            const params = new URLSearchParams(location.search);
+            for (const key in CONTROLS) {
+                const value = params.has(key) ? params.get(key) : DEFAULTS[key];
+                setControl(key, key !== 'q' && value === 'all' ? '' : value);
+            }
+        }
+        
+        // Browsers limit how often the URL may change, for example while a slider moves
+        const showUrl = debounce(query => history.replaceState(null, '', (query ? '?' + query : location.pathname) + location.hash), 150);
+        
+        // Show the state in the URL and in the column headers
+        function showState(state) {
+            showUrl(stateToQuery(state, extraParams()));
+            const [sortKey, direction] = (state.sort || '').split('_');
+            document.querySelectorAll('th[data-key]').forEach(th => {
+                const active = th.dataset.key === sortKey;
+                if (active) th.setAttribute('aria-sort', direction === 'desc' ? 'descending' : 'ascending');
+                else th.removeAttribute('aria-sort');
+                th.querySelector('.sort-arrow').textContent = active ? (direction === 'desc' ? '▼' : '▲') : '';
+            });
+        }
+        
+        function listenToFilters() {
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                if (key === 'q') control.addEventListener('input', debounce(update, 200));
+                else control.addEventListener(['range', 'number'].includes(control.type) ? 'input' : 'change', update);
+            }
+            el('reset')?.addEventListener('click', () => {
+                for (const key in CONTROLS) setControl(key, DEFAULTS[key]);
+                update();
+            });
+            document.querySelector('thead')?.addEventListener('click', e => {
+                const th = e.target.closest('th[data-key]');
+                if (!th || !e.target.closest('button')) return;
+                const [key, direction] = el('sort').value.split('_');
+                const next = th.dataset.key !== key ? th.dataset.first || 'asc' : direction === 'asc' ? 'desc' : 'asc';
+                el('sort').value = th.dataset.key + '_' + next;
+                update();
+            });
+        }
+
+        const PAGE_SIZE = 50;
+        const MAX_PICKS = 4;
         const DEFAULTS = { q: '', type: 'chat', provider: '', category: '', sort: 'input_asc' };
         const CONTROLS = { q: 'search', type: 'modelType', provider: 'provider', category: 'category', sort: 'sort' };
         const SORT_KEYS = {
@@ -412,117 +463,146 @@
             category: m => m.category
         };
         let allModels = null;
+        let sorted = {};  // all models in the order of the last sort
         let visibleRows = PAGE_SIZE;
-        const el = id => document.getElementById(id);
+        let picks = [];   // ids for the side by side view
+        let comparing = false;
         
         function filterModels(models, state) {
             return models.filter(m =>
-                (!state.q || matchesSearch(m, state.q)) &&
                 (!state.type || m.type === state.type) &&
                 (!state.provider || m.provider === state.provider) &&
-                (!state.category || m.category === state.category));
+                (!state.category || m.category === state.category) &&
+                (!state.q || matchesSearch(m, state.q)));
         }
         
         function sortModels(models, sort) {
             const [key, direction] = sort.split('_');
-            const value = SORT_KEYS[key];
-            return [...models].sort((a, b) =>
-                compareValues(value(a), value(b), direction) || compareValues(a.blended, b.blended, 'asc') || compareValues(a.name, b.name, 'asc'));
-        }
-        
-        function readState() {
-            const state = {};
-            for (const key in CONTROLS) state[key] = el(CONTROLS[key]).value.trim();
-            return state;
-        }
-        
-        // The URL holds what differs from the defaults, so a view can be shared
-        function stateToQuery(state) {
-            const params = new URLSearchParams();
-            for (const key in DEFAULTS) {
-                if (state[key] !== DEFAULTS[key]) params.set(key, state[key] || 'all');
-            }
-            return params.toString();
-        }
-        
-        function restoreState() {
-            const params = new URLSearchParams(location.search);
-            for (const key in CONTROLS) {
-                const control = el(CONTROLS[key]);
-                let value = params.has(key) ? params.get(key) : DEFAULTS[key];
-                if (key !== 'q' && value === 'all') value = '';
-                control.value = value;
-                if (control.value !== value) control.value = DEFAULTS[key];  // not an option
-            }
+            return models.map(m => [SORT_KEYS[key](m), m]).sort(([x, a], [y, b]) =>
+                compareValues(x, y, direction) || compareValues(a.blended, b.blended, 'asc') || compareValues(a.name, b.name, 'asc')).map(pair => pair[1]);
         }
         
         function priceHtml(text) {
             if (text === 'Free') return '<span class="text-green-700 font-medium">Free</span>';
-            if (text === 'Varies') return '<span class="text-gray-500" title="The price depends on how the request is routed">Varies</span>';
+            if (text === 'Varies') return '<span class="text-gray-600" title="The price depends on how the request is routed">Varies</span>';
             return text;
         }
         
         function badge(text, colors) {
-            return `<span class="text-xs ${colors} px-1.5 py-0.5 rounded whitespace-nowrap">${esc(text)}</span>`;
+            return `<span class="text-xs ${colors} px-1.5 py-0.5 rounded sm:whitespace-nowrap">${esc(text)}</span>`;
         }
         
         function rowHtml(m) {
             const categoryColors = {
-                flagship: 'bg-teal-100 text-teal-700',
-                standard: 'bg-blue-100 text-blue-700',
-                budget: 'bg-green-100 text-green-700',
-                code: 'bg-amber-100 text-amber-700'
+                flagship: 'bg-teal-100 text-teal-800',
+                standard: 'bg-blue-100 text-blue-800',
+                budget: 'bg-green-100 text-green-800',
+                code: 'bg-amber-100 text-amber-800'
             };
-            const model = encodeURIComponent(m.id);
+            const features = `
+                <div class="flex gap-1 flex-wrap">
+                    ${m.type !== 'chat' ? badge(m.type.replace(/_/g, ' '), 'bg-pink-100 text-pink-800') : ''}
+                    ${m.flags & FLAG.vision ? badge('Vision', 'bg-teal-100 text-teal-800') : ''}
+                    ${m.flags & FLAG.functions ? badge('Functions', 'bg-blue-100 text-blue-800') : ''}
+                    ${m.flags & FLAG.tiered ? badge('Long prompts cost more', 'bg-amber-100 text-amber-800') : ''}
+                    ${batchBadge(m)}
+                    ${shutdownBadge(m)}
+                </div>`;
+            const calculate = `calculator.html?model=${encodeURIComponent(m.id)}`;
+            const picked = picks.includes(m.id);
+            // Phones show features and the calculator link below the name
             return `
                 <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                    <td class="py-3 px-4">
-                        <div class="font-medium text-gray-900">${esc(m.name)}</div>
-                        <div class="text-xs text-gray-500 font-mono break-all">${esc(m.id)}</div>
+                    <td class="py-3 pl-2 sm:pl-4 align-top sm:align-middle"><input type="checkbox" data-pick="${esc(m.id)}" aria-label="Compare ${esc(m.name)}" ${picked ? 'checked' : ''} ${!picked && picks.length >= MAX_PICKS ? 'disabled' : ''} class="w-5 h-5 accent-brand-700 cursor-pointer disabled:cursor-not-allowed"></td>
+                    <td class="py-3 px-2 sm:px-4 align-top sm:align-middle">
+                        <div class="font-medium text-gray-900 text-sm sm:text-base break-words">${esc(m.name)}</div>
+                        <div class="text-xs text-gray-600 font-mono break-all">${esc(m.id)}</div>
+                        <div class="sm:hidden mt-1 space-y-1">${features}<a href="${calculate}" class="inline-block py-1 text-xs font-medium text-brand-700 underline">Calculate</a></div>
                     </td>
                     <td class="hidden sm:table-cell py-3 px-4 text-sm text-gray-600">${esc(m.provider)}</td>
-                    <td class="py-3 px-4 font-mono text-sm">${priceHtml(formatPrice(m.input))}</td>
-                    <td class="py-3 px-4 font-mono text-sm">${priceHtml(formatOutput(m))}</td>
-                    <td class="py-3 px-4 text-sm text-gray-600">${formatContext(m.context)}</td>
-                    <td class="py-3 px-4"><span class="text-xs px-2 py-1 rounded-full ${categoryColors[m.category] || 'bg-gray-100 text-gray-700'}">${esc(m.category)}</span></td>
-                    <td class="py-3 px-4">
-                        <div class="flex gap-1 flex-wrap">
-                            ${m.type !== 'chat' ? badge(m.type.replace(/_/g, ' '), 'bg-pink-100 text-pink-700') : ''}
-                            ${m.flags & FLAG.vision ? badge('Vision', 'bg-teal-100 text-teal-700') : ''}
-                            ${m.flags & FLAG.functions ? badge('Functions', 'bg-blue-100 text-blue-700') : ''}
-                            ${m.flags & FLAG.tiered ? badge('Long prompts cost more', 'bg-amber-100 text-amber-800') : ''}
-                        </div>
-                    </td>
-                    <td class="py-3 px-4">
+                    <td class="py-3 px-1 sm:px-4 font-mono text-xs sm:text-sm break-words align-top sm:align-middle">${priceHtml(formatPrice(m.input))}</td>
+                    <td class="py-3 px-1 sm:px-4 font-mono text-xs sm:text-sm break-words align-top sm:align-middle">${priceHtml(formatOutput(m))}</td>
+                    <td class="py-3 px-1 sm:px-4 text-xs sm:text-sm text-gray-600 align-top sm:align-middle">${formatContext(m.context)}</td>
+                    <td class="hidden sm:table-cell py-3 px-4"><span class="text-xs px-2 py-1 rounded-full ${categoryColors[m.category] || 'bg-gray-100 text-gray-700'}">${esc(m.category)}</span></td>
+                    <td class="hidden sm:table-cell py-3 px-4">${features}</td>
+                    <td class="hidden sm:table-cell py-3 px-4">
                         <div class="flex gap-2">
-                            <a href="calculator.html?model=${model}" class="text-xs bg-brand-700 text-white px-3 py-1.5 rounded-lg hover:bg-brand-800 transition-colors whitespace-nowrap">🧮 Calculate</a>
+                            <a href="${calculate}" class="text-xs bg-brand-700 text-white px-3 py-1.5 rounded-lg hover:bg-brand-800 transition-colors whitespace-nowrap">🧮 Calculate</a>
                             ${m.flags & FLAG.openrouter ? `<a href="https://openrouter.ai/models?q=${encodeURIComponent(m.name)}" target="_blank" rel="noopener" class="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors whitespace-nowrap">Try →</a>` : ''}
                         </div>
                     </td>
                 </tr>`;
         }
         
+        // Side by side table: one column per model
+        function comparisonHtml(models) {
+            const yes = flag => m => m.flags & flag ? 'Yes' : 'No';
+            const price = key => ({ value: m => m[key], text: m => key === 'output' ? formatOutput(m) : formatPrice(m[key]) });
+            const rows = [
+                ['Provider', m => m.provider],
+                ['Type', m => m.type.replace(/_/g, ' ')],
+                ['Input / M', price('input')],
+                ['Output / M', price('output')],
+                ['Blended / M', price('blended')],
+                ['Cached input / M', m => m.cache_read === null ? 'Unknown' : formatPrice(m.cache_read)],
+                ['Long prompts', m => (m.tiers || []).map(t => `Above ${formatContext(t[0])}: ${formatPrice(t[1])} / ${formatPrice(t[2])}`).join('; ') || (m.flags & FLAG.tiered ? 'Cost more' : 'Same price')],
+                ['Context', m => formatContext(m.context)],
+                ['Category', m => m.category],
+                ['Vision', yes(FLAG.vision)],
+                ['Function calling', yes(FLAG.functions)],
+                ['Streaming', yes(FLAG.streaming)],
+                ['Real-time', m => m.flags & FLAG.batch ? 'No, batch only' : 'Yes'],
+                ['Shutdown', m => m.shutdown ? shutdownText(m, today()) : 'None announced']
+            ];
+            const label = text => `<th scope="row" class="sticky left-0 bg-white py-2 pr-2 text-left font-medium text-gray-600 align-top">${text}</th>`;
+            return `<table class="w-full text-sm">
+                <thead><tr><td class="sticky left-0 bg-white"></td>${models.map(m => `<th scope="col" class="min-w-[7rem] [overflow-wrap:anywhere] py-2 px-2 text-left align-top"><span class="block font-semibold text-gray-900 break-words">${esc(m.name)}</span><span class="block text-xs font-normal font-mono text-gray-600 break-all">${esc(m.id)}</span></th>`).join('')}</tr></thead>
+                <tbody>${rows.map(([name, cell]) => {
+                    const text = cell.text || cell;
+                    const known = cell.value ? models.map(cell.value).filter(v => v !== null) : [];
+                    const lowest = new Set(known).size > 1 ? Math.min(...known) : null;
+                    return `<tr class="border-t border-gray-100">${label(name)}${models.map(m => {
+                        const best = lowest !== null && cell.value(m) === lowest;
+                        return `<td class="py-2 px-2 align-top break-words ${best ? 'font-semibold text-green-700' : 'text-gray-900'}">${esc(text(m))}${best ? ' <span class="text-xs font-medium whitespace-nowrap">lowest</span>' : ''}</td>`;
+                    }).join('')}</tr>`;
+                }).join('')}
+                <tr class="border-t border-gray-100">${label('')}${models.map(m => `<td class="py-3 px-2 align-top">
+                    <a href="calculator.html?model=${encodeURIComponent(m.id)}" class="block font-medium text-brand-700 underline mb-2">Calculate</a>
+                    <button type="button" data-unpick="${esc(m.id)}" aria-label="Remove ${esc(m.name)}" class="text-gray-600 underline">Remove</button></td>`).join('')}</tr></tbody></table>`;
+        }
+        
+        function renderPicks() {
+            const byId = new Map(allModels.map(m => [m.id, m]));
+            el('pick-bar').classList.toggle('hidden', !picks.length);
+            el('pick-count').textContent = picks.length === MAX_PICKS ? `${MAX_PICKS} models selected, the most that fit` : `${picks.length} ${picks.length === 1 ? 'model' : 'models'} selected`;
+            el('compare-picks').disabled = picks.length < 2;
+            comparing = comparing && picks.length > 0;
+            el('comparison').classList.toggle('hidden', !comparing);
+            el('comparison-table').innerHTML = comparing ? comparisonHtml(picks.map(id => byId.get(id))) : '';
+            document.querySelectorAll('[data-pick]').forEach(box => {
+                box.checked = picks.includes(box.dataset.pick);
+                box.disabled = !box.checked && picks.length >= MAX_PICKS;
+            });
+            showState(readState());
+        }
+        
+        function setPicks(ids) {
+            picks = ids;
+            renderPicks();
+        }
+        
         function render() {
             const state = readState();
-            const query = stateToQuery(state);
-            history.replaceState(null, '', query ? '?' + query : location.pathname);
-            
-            const [sortKey, direction] = state.sort.split('_');
-            document.querySelectorAll('th[data-key]').forEach(th => {
-                const active = th.dataset.key === sortKey;
-                if (active) th.setAttribute('aria-sort', direction === 'desc' ? 'descending' : 'ascending');
-                else th.removeAttribute('aria-sort');
-                th.querySelector('.sort-arrow').textContent = active ? (direction === 'desc' ? '▼' : '▲') : '';
-            });
-            
+            showState(state);
             if (!allModels) return;
-            const found = sortModels(filterModels(allModels, state), state.sort);
+            if (sorted.sort !== state.sort) sorted = { sort: state.sort, models: sortModels(allModels, state.sort) };
+            const found = filterModels(sorted.models, state);
             const shown = found.slice(0, visibleRows);
             el('count').textContent = shown.length.toLocaleString('en-US');
             el('count-total').textContent = found.length.toLocaleString('en-US');
             el('show-more').classList.toggle('hidden', shown.length === found.length);
             el('models-body').innerHTML = shown.map(rowHtml).join('') ||
-                '<tr><td colspan="8" class="py-12 text-center text-gray-500">No models match your filters</td></tr>';
+                '<tr><td colspan="9" class="py-12 text-center text-gray-600">No models match your filters</td></tr>';
         }
         
         function update() {
@@ -535,30 +615,40 @@
                 allModels = decodeModels(await fetchJson('data/models.json'));
             } catch (error) {
                 console.error(error);
-                el('models-body').innerHTML = `<tr><td colspan="8">${loadErrorHtml('the model list')}</td></tr>`;
+                el('models-body').innerHTML = `<tr><td colspan="9">${loadErrorHtml('the model list')}</td></tr>`;
+                el('comparison').classList.add('hidden');
                 return;
             }
+            const known = new Set(allModels.map(m => m.id));
+            picks = picks.filter(id => known.has(id));
             render();
+            renderPicks();
         }
         
-        el('search').addEventListener('input', debounce(update, 200));
-        ['modelType', 'provider', 'category', 'sort'].forEach(id => el(id).addEventListener('change', update));
-        el('reset').addEventListener('click', () => {
-            for (const key in CONTROLS) el(CONTROLS[key]).value = DEFAULTS[key];
-            update();
-        });
+        extraParams = () => picks.map(id => ['pick', id]);
+        listenToFilters();
         el('show-more').addEventListener('click', () => { visibleRows += PAGE_SIZE; render(); });
-        document.querySelector('#models-table thead').addEventListener('click', e => {
-            const th = e.target.closest('th[data-key]');
-            if (!th || !e.target.closest('button')) return;
-            const [key, direction] = el('sort').value.split('_');
-            const first = th.dataset.key === 'context' ? 'desc' : 'asc';
-            const next = th.dataset.key !== key ? first : direction === 'asc' ? 'desc' : 'asc';
-            el('sort').value = th.dataset.key + '_' + next;
-            update();
+        el('models-body').addEventListener('change', e => {
+            const id = e.target.dataset.pick;
+            if (id) setPicks(e.target.checked ? [...picks, id] : picks.filter(p => p !== id));
         });
-        
+        el('compare-picks').addEventListener('click', () => {
+            comparing = true;
+            renderPicks();
+            el('comparison').scrollIntoView();
+            el('comparison').focus({ preventScroll: true });
+        });
+        el('clear-picks').addEventListener('click', () => { setPicks([]); el('search').focus(); });
+        el('comparison-table').addEventListener('click', e => {
+            const id = e.target.dataset.unpick;
+            if (!id) return;
+            setPicks(picks.filter(p => p !== id));
+            (picks.length ? el('comparison') : el('search')).focus();
+        });
         restoreState();
+        picks = [...new Set(new URLSearchParams(location.search).getAll('pick'))].slice(0, MAX_PICKS);
+        comparing = picks.length > 1;
+        el('comparison').classList.toggle('hidden', !comparing);  // keeps its place while the data loads
         loadData();
 
     </script>
