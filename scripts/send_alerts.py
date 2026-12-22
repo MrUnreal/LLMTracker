@@ -7,19 +7,29 @@ Input:
 - data/changelog/latest.json
 
 Environment Variables:
-- DISCORD_WEBHOOK_URL: Discord webhook for notifications
+- DISCORD_WEBHOOK_URL (or WEBHOOK_URL): Discord webhook for notifications
 - SLACK_WEBHOOK_URL: Slack webhook for notifications  
 - BUTTONDOWN_API_KEY: Buttondown API key for email alerts
+- BUTTONDOWN_SEND: must be "true" before email goes out to all subscribers
+
+Exit code is 1 if any configured channel failed. This script's output ends up in
+public GitHub Actions logs: never print exception text or URLs (the webhook URL
+is the secret).
 """
 
+import argparse
+import html
 import json
 import os
+import re
 import sys
-import argparse
+import time
 import httpx
 from pathlib import Path
 from datetime import datetime, timezone
-from typing import Any, Optional
+from email.utils import parsedate_to_datetime
+from typing import Any, Callable, Optional
+from urllib.parse import quote
 
 
 # Paths
@@ -30,6 +40,17 @@ CHANGELOG_DIR = DATA_DIR / "changelog"
 # Configuration
 WEBSITE_URL = "https://mrunreal.github.io/LLMTracker"
 REQUEST_TIMEOUT = 30.0
+MAX_ATTEMPTS = 4
+MAX_RETRY_WAIT = 30.0
+
+# https://docs.buttondown.com/api-emails-create
+BUTTONDOWN_URL = "https://api.buttondown.com/v1/emails"
+
+# Size limits (Discord allows 4096, we keep a margin)
+DISCORD_LIMIT = 4000
+SLACK_SECTION_LIMIT = 3000
+
+CHANNELS = ("discord", "slack", "email")
 
 
 def load_json(filepath: Path) -> dict[str, Any]:
@@ -41,14 +62,24 @@ def load_json(filepath: Path) -> dict[str, Any]:
         return json.load(f)
 
 
-def format_price(price: float) -> str:
+def is_price(value: Any) -> bool:
+    """True for a real price. None and negatives (old sentinel) are not."""
+    return isinstance(value, (int, float)) and value >= 0
+
+
+def format_price(price: Optional[float]) -> str:
     """Format price for display."""
+    if not is_price(price):
+        return "varies"
+    if price == 0:
+        return "free"
+    if price < 0.0001:
+        return f"${price:.6f}"
     if price < 0.01:
         return f"${price:.4f}"
-    elif price < 1:
+    if price < 1:
         return f"${price:.3f}"
-    else:
-        return f"${price:.2f}"
+    return f"${price:.2f}"
 
 
 def format_percent(percent: Optional[float]) -> str:
@@ -59,134 +90,187 @@ def format_percent(percent: Optional[float]) -> str:
     return f"({sign}{percent:.1f}%)"
 
 
-def format_change_line(change: dict[str, Any], include_links: bool = False) -> str:
+def escape_discord(text: str) -> str:
+    """Backslash-escape characters that break Discord markdown or links."""
+    return re.sub(r"([\\\[\]()*_`~|])", r"\\\1", text)
+
+
+def escape_slack(text: str) -> str:
+    """Escape the three control characters of Slack mrkdwn."""
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def calculator_url(model_id: str) -> str:
+    """Calculator deep link, safe to place inside a markdown link."""
+    encoded = quote(model_id, safe="/").replace("_", "%5F").replace("~", "%7E")
+    return f"{WEBSITE_URL}/calculator.html?model={encoded}"
+
+
+def format_change_line(changes: list[dict[str, Any]], style: str = "plain") -> str:
     """
-    Format a single change for text display.
-    
+    Format all changes of one model as a single line (without bullet).
+
     Args:
-        change: The change dictionary
-        include_links: If True, include Discord markdown links to calculator
-        
-    Returns:
-        Formatted change line string
+        changes: One new/removed model change, or the price changes of one model
+        style: "discord" (with calculator link), "slack", "html" or "plain"
     """
-    model_id = change.get("model_id", "unknown")
-    change_type = change.get("change_type", "")
-    field = change.get("field", "")
-    old_value = change.get("old_value")
-    new_value = change.get("new_value")
-    percent = change.get("percent_change")
-    
-    # Get short model name
-    model_name = model_id.split("/")[-1] if "/" in model_id else model_id
-    
-    # Create linked model name for Discord
-    if include_links:
-        from urllib.parse import quote
-        calc_url = f"{WEBSITE_URL}/calculator.html?model={quote(model_id)}"
-        model_display = f"[{model_name}]({calc_url})"
+    first = changes[0]
+    model_id = str(first.get("model_id", "unknown"))
+    change_type = first.get("change_type", "")
+
+    # The full id is shown: the same model is sold by several providers
+    if style == "discord":
+        name = escape_discord(model_id)
+        if change_type != "removed_model":  # No link for removed models
+            name = f"[{name}]({calculator_url(model_id)})"
+    elif style == "slack":
+        name = escape_slack(model_id)
+    elif style == "html":
+        name = html.escape(model_id)
     else:
-        model_display = model_name
-    
+        name = model_id
+
+    if change_type == "removed_model":
+        return name
+
     if change_type == "new_model":
-        if isinstance(new_value, dict):
-            input_price = new_value.get("input_per_million", 0)
-            output_price = new_value.get("output_per_million", 0)
-            return f"• {model_display}: {format_price(input_price)}/{format_price(output_price)} per M tokens"
-        return f"• {model_display}"
-    
-    elif change_type == "removed_model":
-        return f"• {model_name}"  # No link for removed models
-    
-    elif change_type in ("price_increase", "price_decrease"):
-        field_name = "input" if "input" in field else "output"
-        arrow = "→"
-        return f"• {model_display} ({field_name}): {format_price(old_value)} {arrow} {format_price(new_value)} {format_percent(percent)}"
-    
-    else:
-        return f"• {model_display}: {field} changed"
+        value = first.get("new_value")
+        if not isinstance(value, dict):
+            return name
+        prices = [format_price(value.get(f"{side}_per_million")) for side in ("input", "output")]
+        unit = " per M tokens" if any(p.startswith("$") for p in prices) else ""
+        return f"{name}: {prices[0]}/{prices[1]}{unit}"
+
+    parts = []
+    for change in sorted(changes, key=lambda c: str(c.get("field", ""))):
+        label = str(change.get("field", "")).replace("_per_million", "").replace("_", " ")
+        part = (f"{label} {format_price(change.get('old_value'))} → "
+                f"{format_price(change.get('new_value'))} "
+                f"{format_percent(change.get('percent_change'))}")
+        parts.append(part.rstrip())
+    return f"{name}: {', '.join(parts)}"
+
+
+def importance(change: dict[str, Any]) -> float:
+    """Absolute percent change; unknown sorts last."""
+    percent = change.get("percent_change")
+    return abs(percent) if percent is not None else -1.0
+
+
+def group_changes(changelog: dict[str, Any]) -> tuple[dict[str, list], int]:
+    """
+    Group changes for display.
+
+    Returns:
+        (groups, other_count). groups maps price_decrease / price_increase /
+        new_model / removed_model to a list of per-model change lists. Price
+        changes of one model are merged and filed under the direction of its
+        largest change. Everything else is only counted.
+    """
+    groups: dict[str, list] = {
+        "price_decrease": [], "price_increase": [], "new_model": [], "removed_model": []
+    }
+    by_model: dict[str, list] = {}
+    other = 0
+
+    for change in changelog.get("changes", []):
+        change_type = change.get("change_type")
+        if change_type in ("new_model", "removed_model"):
+            groups[change_type].append([change])
+        elif (change_type in ("price_increase", "price_decrease")
+              and is_price(change.get("old_value")) and is_price(change.get("new_value"))):
+            by_model.setdefault(str(change.get("model_id")), []).append(change)
+        else:
+            other += 1
+
+    ranked = sorted(
+        by_model.items(),
+        key=lambda item: (-max(map(importance, item[1])), item[0])
+    )
+    for _, changes in ranked:
+        groups[max(changes, key=importance)["change_type"]].append(changes)
+
+    return groups, other
+
+
+SECTIONS = (
+    ("price_decrease", "📉 Price Decreases"),
+    ("price_increase", "📈 Price Increases"),
+    ("new_model", "🆕 New Models"),
+    ("removed_model", "🗑️ Removed Models"),
+)
+
+
+def summary_text(groups: dict[str, list]) -> str:
+    """One-line summary, counted in models."""
+    return (f"{len(groups['price_decrease'])} price decreases, "
+            f"{len(groups['price_increase'])} price increases, "
+            f"{len(groups['new_model'])} new models, "
+            f"{len(groups['removed_model'])} removed")
+
+
+def render_section(header: str, lines: list[str], total: int, italic: str = "") -> str:
+    """A header, whole lines, and a count of the lines that are not shown."""
+    out = [header, *lines]
+    if total > len(lines):
+        out.append(f"{italic}...and {total - len(lines)} more{italic}")
+    return "\n".join(out)
 
 
 def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
     """
     Create Discord embed format.
-    
+
     Uses Discord embeds with colors:
     - Green (0x00ff00) for price decreases
     - Red (0xff0000) for price increases
-    - Blue (0x0099ff) for new models
-    
+    - Blue (0x0099ff) otherwise
+
     Args:
         changelog: Changelog data
-        
+
     Returns:
         Discord webhook payload
     """
-    summary = changelog.get("summary", {})
-    changes = changelog.get("changes", [])
-    
-    # Determine dominant change type for color
-    if summary.get("price_decreases", 0) > summary.get("price_increases", 0):
-        color = 0x00ff00  # Green
-        emoji = "📉"
-    elif summary.get("price_increases", 0) > 0:
-        color = 0xff0000  # Red
-        emoji = "📈"
+    groups, other = group_changes(changelog)
+    decreases, increases = len(groups["price_decrease"]), len(groups["price_increase"])
+
+    if decreases > increases:
+        color, emoji = 0x00ff00, "📉"
+    elif increases > 0:
+        color, emoji = 0xff0000, "📈"
     else:
-        color = 0x0099ff  # Blue
-        emoji = "🔔"
-    
-    # Build description
-    lines = [f"{emoji} **LLM Price Alert**\n"]
-    
-    # Group changes by type
-    price_decreases = [c for c in changes if c.get("change_type") == "price_decrease"]
-    price_increases = [c for c in changes if c.get("change_type") == "price_increase"]
-    new_models = [c for c in changes if c.get("change_type") == "new_model"]
-    removed_models = [c for c in changes if c.get("change_type") == "removed_model"]
-    
-    if price_decreases:
-        lines.append("**📉 Price Decreases:**")
-        for change in price_decreases[:10]:  # Limit to 10
-            lines.append(format_change_line(change, include_links=True))
-        if len(price_decreases) > 10:
-            lines.append(f"  ...and {len(price_decreases) - 10} more")
-        lines.append("")
-    
-    if price_increases:
-        lines.append("**📈 Price Increases:**")
-        for change in price_increases[:10]:
-            lines.append(format_change_line(change, include_links=True))
-        if len(price_increases) > 10:
-            lines.append(f"  ...and {len(price_increases) - 10} more")
-        lines.append("")
-    
-    if new_models:
-        lines.append("**🆕 New Models:**")
-        for change in new_models[:10]:
-            lines.append(format_change_line(change, include_links=True))
-        if len(new_models) > 10:
-            lines.append(f"  ...and {len(new_models) - 10} more")
-        lines.append("")
-    
-    if removed_models:
-        lines.append("**🗑️ Removed Models:**")
-        for change in removed_models[:5]:
-            lines.append(format_change_line(change))  # No links for removed
-        if len(removed_models) > 5:
-            lines.append(f"  ...and {len(removed_models) - 5} more")
-    
-    # Add quick links section
-    lines.append("")
-    lines.append("**🔗 Quick Links:**")
-    lines.append(f"[📊 Compare Models]({WEBSITE_URL}/compare.html) • [🧮 Calculator]({WEBSITE_URL}/calculator.html) • [📁 Raw Data]({WEBSITE_URL}/api.html)")
-    
-    description = "\n".join(lines)
-    
-    # Truncate if too long (Discord limit is 4096)
-    if len(description) > 4000:
-        description = description[:3997] + "..."
-    
+        color, emoji = 0x0099ff, "🔔"
+
+    sections = []  # [header, shown lines, total]
+    for key, title in SECTIONS:
+        entries = groups[key]
+        if entries:
+            limit = 5 if key == "removed_model" else 10
+            lines = ["• " + format_change_line(e, "discord") for e in entries[:limit]]
+            sections.append([f"**{title}:**", lines, len(entries)])
+
+    quick_links = (
+        "**🔗 Quick Links:**\n"
+        f"[📊 Compare Models]({WEBSITE_URL}/compare.html) • "
+        f"[🧮 Calculator]({WEBSITE_URL}/calculator.html) • "
+        f"[📁 Raw Data]({WEBSITE_URL}/api.html)"
+    )
+
+    def build() -> str:
+        parts = [f"{emoji} **LLM Price Alert**"]
+        parts += [render_section(*section) for section in sections]
+        if other:
+            parts.append(f"Other changes: {other}")
+        parts.append(quick_links)
+        return "\n\n".join(parts)
+
+    # Too long: drop whole lines (least important first) from the longest section
+    description = build()
+    while len(description) > DISCORD_LIMIT and any(s[1] for s in sections):
+        max(reversed(sections), key=lambda s: len(s[1]))[1].pop()
+        description = build()
+
     embed = {
         "title": "LLM Price Tracker Update",
         "description": description,
@@ -197,7 +281,7 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
         },
         "timestamp": changelog.get("generated_at", datetime.now(timezone.utc).isoformat())
     }
-    
+
     return {
         "embeds": [embed]
     }
@@ -206,248 +290,199 @@ def format_discord_message(changelog: dict[str, Any]) -> dict[str, Any]:
 def format_slack_message(changelog: dict[str, Any]) -> dict[str, Any]:
     """
     Create Slack Block Kit format.
-    
+
     Args:
         changelog: Changelog data
-        
+
     Returns:
         Slack webhook payload
     """
-    summary = changelog.get("summary", {})
-    changes = changelog.get("changes", [])
-    
+    groups, other = group_changes(changelog)
+
+    def section(text: str) -> dict[str, Any]:
+        return {"type": "section", "text": {"type": "mrkdwn", "text": text}}
+
     blocks = [
         {
             "type": "header",
-            "text": {
-                "type": "plain_text",
-                "text": "🔔 LLM Price Alert",
-                "emoji": True
-            }
+            "text": {"type": "plain_text", "text": "🔔 LLM Price Alert", "emoji": True}
         },
-        {
-            "type": "section",
-            "text": {
-                "type": "mrkdwn",
-                "text": f"*Summary:* {summary.get('price_decreases', 0)} decreases, {summary.get('price_increases', 0)} increases, {summary.get('new_models', 0)} new models"
-            }
-        },
+        section(f"*Summary:* {summary_text(groups)}"),
         {"type": "divider"}
     ]
-    
-    # Group changes by type
-    price_decreases = [c for c in changes if c.get("change_type") == "price_decrease"]
-    price_increases = [c for c in changes if c.get("change_type") == "price_increase"]
-    new_models = [c for c in changes if c.get("change_type") == "new_model"]
-    
-    if price_decreases:
-        text = "*📉 Price Decreases:*\n"
-        for change in price_decreases[:8]:
-            text += format_change_line(change) + "\n"
-        if len(price_decreases) > 8:
-            text += f"_...and {len(price_decreases) - 8} more_"
-        
-        blocks.append({
-            "type": "section",
-            "text": {"type": "mrkdwn", "text": text}
-        })
-    
-    if price_increases:
-        text = "*📈 Price Increases:*\n"
-        for change in price_increases[:8]:
-            text += format_change_line(change) + "\n"
-        if len(price_increases) > 8:
-            text += f"_...and {len(price_increases) - 8} more_"
-        
-        blocks.append({
-            "type": "section",
-            "text": {"type": "mrkdwn", "text": text}
-        })
-    
-    if new_models:
-        text = "*🆕 New Models:*\n"
-        for change in new_models[:8]:
-            text += format_change_line(change) + "\n"
-        if len(new_models) > 8:
-            text += f"_...and {len(new_models) - 8} more_"
-        
-        blocks.append({
-            "type": "section",
-            "text": {"type": "mrkdwn", "text": text}
-        })
-    
-    # Add footer with link
+
+    for key, title in SECTIONS:
+        entries = groups[key]
+        if not entries:
+            continue
+        header = f"*{title}:*"
+        lines = ["• " + format_change_line(e, "slack") for e in entries[:8]]
+        text = render_section(header, lines, len(entries), "_")
+        while len(text) > SLACK_SECTION_LIMIT and lines:
+            lines.pop()
+            text = render_section(header, lines, len(entries), "_")
+        blocks.append(section(text))
+
+    if other:
+        blocks.append(section(f"Other changes: {other}"))
+
     blocks.append({"type": "divider"})
     blocks.append({
         "type": "context",
         "elements": [
             {
                 "type": "mrkdwn",
-                "text": f"<{WEBSITE_URL}/changelog|View full changelog>"
+                "text": f"<{WEBSITE_URL}/changelog.html|View full changelog>"
             }
         ]
     })
-    
+
     return {"blocks": blocks}
 
 
 def format_email(changelog: dict[str, Any]) -> tuple[str, str]:
     """
     Create HTML email body for Buttondown.
-    
+
     Args:
         changelog: Changelog data
-        
+
     Returns:
         Tuple of (subject, html_body)
     """
-    summary = changelog.get("summary", {})
-    changes = changelog.get("changes", [])
-    
-    total_changes = (
-        summary.get("price_decreases", 0) +
-        summary.get("price_increases", 0) +
-        summary.get("new_models", 0)
-    )
-    
-    subject = f"🔔 LLM Price Alert: {total_changes} changes detected"
-    
-    # Build HTML body
+    groups, other = group_changes(changelog)
+    total = sum(map(len, groups.values())) + other
+
+    subject = f"🔔 LLM Price Alert: {total} change{'' if total == 1 else 's'} detected"
+
     html_parts = [
         "<h2>🔔 LLM Price Alert</h2>",
-        f"<p><strong>Summary:</strong> {summary.get('price_decreases', 0)} price decreases, ",
-        f"{summary.get('price_increases', 0)} price increases, {summary.get('new_models', 0)} new models</p>",
+        f"<p><strong>Summary:</strong> {summary_text(groups)}</p>",
         "<hr>"
     ]
-    
-    # Group changes
-    price_decreases = [c for c in changes if c.get("change_type") == "price_decrease"]
-    price_increases = [c for c in changes if c.get("change_type") == "price_increase"]
-    new_models = [c for c in changes if c.get("change_type") == "new_model"]
-    
-    if price_decreases:
-        html_parts.append("<h3>📉 Price Decreases</h3><ul>")
-        for change in price_decreases[:15]:
-            html_parts.append(f"<li>{format_change_line(change)[2:]}</li>")  # Remove bullet
-        if len(price_decreases) > 15:
-            html_parts.append(f"<li><em>...and {len(price_decreases) - 15} more</em></li>")
+
+    for key, title in SECTIONS:
+        entries = groups[key]
+        if not entries:
+            continue
+        html_parts.append(f"<h3>{title}</h3><ul>")
+        html_parts += [f"<li>{format_change_line(e, 'html')}</li>" for e in entries[:15]]
+        if len(entries) > 15:
+            html_parts.append(f"<li><em>...and {len(entries) - 15} more</em></li>")
         html_parts.append("</ul>")
-    
-    if price_increases:
-        html_parts.append("<h3>📈 Price Increases</h3><ul>")
-        for change in price_increases[:15]:
-            html_parts.append(f"<li>{format_change_line(change)[2:]}</li>")
-        if len(price_increases) > 15:
-            html_parts.append(f"<li><em>...and {len(price_increases) - 15} more</em></li>")
-        html_parts.append("</ul>")
-    
-    if new_models:
-        html_parts.append("<h3>🆕 New Models</h3><ul>")
-        for change in new_models[:15]:
-            html_parts.append(f"<li>{format_change_line(change)[2:]}</li>")
-        if len(new_models) > 15:
-            html_parts.append(f"<li><em>...and {len(new_models) - 15} more</em></li>")
-        html_parts.append("</ul>")
-    
+
+    if other:
+        html_parts.append(f"<p>Other changes: {other}</p>")
+
     html_parts.extend([
         "<hr>",
-        f"<p><a href='{WEBSITE_URL}/changelog'>View full changelog</a></p>",
+        f"<p><a href='{WEBSITE_URL}/changelog.html'>View full changelog</a></p>",
         "<p><small>You're receiving this because you subscribed to LLM Price Tracker alerts.</small></p>"
     ])
-    
+
     return subject, "\n".join(html_parts)
 
 
-def send_discord(message: dict[str, Any]) -> bool:
+def retry_delay(response: httpx.Response, attempt: int) -> float:
+    """Seconds to wait: Retry-After if given, else exponential backoff; capped."""
+    delay = float(2 ** (attempt - 1))
+    header = response.headers.get("Retry-After")
+    if header:
+        try:
+            delay = float(header)
+        except ValueError:
+            try:
+                delay = (parsedate_to_datetime(header) - datetime.now(timezone.utc)).total_seconds()
+            except (TypeError, ValueError):
+                pass
+    return min(max(delay, 0.0), MAX_RETRY_WAIT)
+
+
+def error_code(response: httpx.Response) -> str:
+    """The API's short machine-readable error code, if the body has one."""
+    try:
+        code = str(response.json()["code"])
+    except (ValueError, KeyError, TypeError):
+        return ""
+    return f" ({code})" if re.fullmatch(r"[a-z_]{1,60}", code) else ""
+
+
+def post(name: str, url: str, payload: dict[str, Any],
+         headers: Optional[dict[str, str]] = None) -> bool:
     """
-    Send message to Discord webhook.
-    
-    Args:
-        message: Discord webhook payload
-        
-    Returns:
-        True if successful, False otherwise
+    POST a payload, retrying on 429 and 5xx.
+
+    Only status codes and exception class names are printed: httpx messages
+    contain the URL, which for webhooks is the secret.
     """
-    # Check both WEBHOOK_URL (user's secret name) and DISCORD_WEBHOOK_URL (spec name)
-    webhook_url = os.environ.get("WEBHOOK_URL") or os.environ.get("DISCORD_WEBHOOK_URL")
-    
-    if not webhook_url:
-        print("⚠ WEBHOOK_URL / DISCORD_WEBHOOK_URL not set, skipping Discord notification")
-        return False
-    
     try:
         with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
-            response = client.post(webhook_url, json=message)
-            response.raise_for_status()
-            print("✓ Discord notification sent successfully")
-            return True
-    except httpx.HTTPError as e:
-        print(f"❌ Failed to send Discord notification: {e}")
-        return False
+            for attempt in range(1, MAX_ATTEMPTS + 1):
+                response = client.post(url, json=payload, headers=headers)
+                status = response.status_code
+                if response.is_success:
+                    print(f"✓ {name} notification sent successfully")
+                    return True
+                if (status == 429 or status >= 500) and attempt < MAX_ATTEMPTS:
+                    delay = retry_delay(response, attempt)
+                    print(f"⚠ {name}: HTTP {status}, retrying in {delay:.0f}s")
+                    time.sleep(delay)
+                    continue
+                print(f"❌ Failed to send {name} notification: HTTP {status}{error_code(response)}")
+                return False
+    except Exception as e:  # includes httpx.InvalidURL, which is not an HTTPError
+        print(f"❌ Failed to send {name} notification: {type(e).__name__}")
+    return False
+
+
+def channel_secret(channel: str) -> str:
+    """Webhook URL or API key of a channel; empty if not configured."""
+    names = {
+        # WEBHOOK_URL is the user's secret name, DISCORD_WEBHOOK_URL the spec name
+        "discord": ("WEBHOOK_URL", "DISCORD_WEBHOOK_URL"),
+        "slack": ("SLACK_WEBHOOK_URL",),
+        "email": ("BUTTONDOWN_API_KEY",),
+    }[channel]
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
+def email_enabled() -> bool:
+    """Email reaches every subscriber, up to 4 times a day, so it is opt-in."""
+    return os.environ.get("BUTTONDOWN_SEND", "").strip().lower() == "true"
+
+
+def send_discord(message: dict[str, Any]) -> bool:
+    """Send message to Discord webhook. Returns True if successful."""
+    return post("Discord", channel_secret("discord"), message)
 
 
 def send_slack(message: dict[str, Any]) -> bool:
-    """
-    Send message to Slack webhook.
-    
-    Args:
-        message: Slack webhook payload
-        
-    Returns:
-        True if successful, False otherwise
-    """
-    webhook_url = os.environ.get("SLACK_WEBHOOK_URL")
-    
-    if not webhook_url:
-        print("⚠ SLACK_WEBHOOK_URL not set, skipping Slack notification")
-        return False
-    
-    try:
-        with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
-            response = client.post(webhook_url, json=message)
-            response.raise_for_status()
-            print("✓ Slack notification sent successfully")
-            return True
-    except httpx.HTTPError as e:
-        print(f"❌ Failed to send Slack notification: {e}")
-        return False
+    """Send message to Slack webhook. Returns True if successful."""
+    return post("Slack", channel_secret("slack"), message)
 
 
 def send_email(changelog: dict[str, Any]) -> bool:
-    """
-    Send email via Buttondown API.
-    
-    Args:
-        changelog: Changelog data
-        
-    Returns:
-        True if successful, False otherwise
-    """
-    api_key = os.environ.get("BUTTONDOWN_API_KEY")
-    
-    if not api_key:
-        print("⚠ BUTTONDOWN_API_KEY not set, skipping email notification")
-        return False
-    
+    """Send email via Buttondown API. Returns True if successful."""
     subject, body = format_email(changelog)
-    
-    try:
-        with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
-            response = client.post(
-                "https://api.buttondown.email/v1/emails",
-                headers={"Authorization": f"Token {api_key}"},
-                json={
-                    "subject": subject,
-                    "body": body,
-                    "status": "published"  # Sends immediately to all subscribers
-                }
-            )
-            response.raise_for_status()
-            print("✓ Email notification sent successfully")
-            return True
-    except httpx.HTTPError as e:
-        print(f"❌ Failed to send email notification: {e}")
-        return False
+    return post(
+        "Email",
+        BUTTONDOWN_URL,
+        {
+            "subject": subject,
+            "body": body,
+            "status": "about_to_send"  # Sends to all subscribers
+        },
+        headers={
+            "Authorization": f"Token {channel_secret('email')}",
+            # Required by Buttondown to confirm that a key really may send:
+            # https://buttondown.com/changelog/safer-email-api-defaults
+            "X-Buttondown-Live-Dangerously": "true",
+        },
+    )
 
 
 def create_test_changelog() -> dict[str, Any]:
@@ -497,18 +532,100 @@ def create_test_changelog() -> dict[str, Any]:
     }
 
 
-def main() -> None:
+def save_changelog(path: Path, changelog: dict[str, Any]) -> None:
+    """Write the changelog back atomically."""
+    temp = path.with_name(path.name + ".tmp")
+    with open(temp, "w", encoding="utf-8") as f:
+        json.dump(changelog, f, indent=2, ensure_ascii=False)
+    temp.replace(path)
+
+
+def print_payloads(changelog: dict[str, Any]) -> None:
+    """Show what would be sent, without sending anything."""
+    subject, body = format_email(changelog)
+    for title, payload in (("Discord", format_discord_message(changelog)),
+                           ("Slack", format_slack_message(changelog))):
+        print(f"\n----- {title} -----")
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    print(f"\n----- Email -----\nSubject: {subject}\n{body}")
+
+
+def changes_for(changelog: dict[str, Any], channel: str) -> dict[str, Any]:
+    """
+    Add the changes of earlier alerts that this channel never received.
+
+    Several changes of one price become one, from the oldest to the newest
+    value. Changes that cancelled each other out are dropped.
+    """
+    earlier = [
+        entry["changes"] for entry in changelog.get("undelivered", [])
+        if channel not in entry.get("notified_channels", [])
+    ]
+    if not earlier:
+        return changelog
+
+    merged: dict[tuple, dict[str, Any]] = {}
+    for change in [c for changes in [*earlier, changelog.get("changes", [])] for c in changes]:
+        key = (change.get("model_id"), change.get("field"))
+        before = merged.pop(key, None)
+        if before is None:
+            merged[key] = change
+        elif key[1] == "model":
+            # Added then removed, or removed then added: nothing to report
+            if before.get("change_type") == change.get("change_type"):
+                merged[key] = change
+        else:
+            old, new = before.get("old_value"), change.get("new_value")
+            if old == new:
+                continue
+            combined = {**change, "old_value": old}
+            kinds = ("price_increase", "price_decrease")
+            if before.get("change_type") in kinds and change.get("change_type") in kinds:
+                combined["change_type"] = kinds[0] if new > old else kinds[1]
+                combined["percent_change"] = round((new - old) / old * 100, 2) if old else None
+            elif change.get("change_type") in kinds:
+                combined.update(change_type="pricing_change", percent_change=None)
+            merged[key] = combined
+    return {**changelog, "changes": list(merged.values())}
+
+
+def deliver(changelog: dict[str, Any], channels: list[str],
+            on_sent: Callable[[str], None]) -> dict[str, bool]:
+    """Try every channel; one failure never stops the others."""
+    senders = {
+        "discord": lambda: send_discord(format_discord_message(changes_for(changelog, "discord"))),
+        "slack": lambda: send_slack(format_slack_message(changes_for(changelog, "slack"))),
+        "email": lambda: send_email(changes_for(changelog, "email")),
+    }
+    results = {}
+    for channel in channels:
+        try:
+            results[channel] = senders[channel]()
+        except Exception as e:
+            print(f"❌ Failed to build {channel} notification: {type(e).__name__}")
+            results[channel] = False
+        if results[channel]:
+            on_sent(channel)
+    return results
+
+
+def main(argv: Optional[list[str]] = None) -> int:
     """
     Main entry point for the alert sender.
-    
+
     Workflow:
     1. Load changelog/latest.json (or use test data with --test flag)
-    2. Format messages for each platform
-    3. Send to Discord, Slack, Email (if configured)
-    
+    2. Send to each configured channel that has not received it yet
+    3. Record successful channels in latest.json
+
     Usage:
-        python send_alerts.py          # Send real changelog alerts
-        python send_alerts.py --test    # Send dummy test notification
+        python send_alerts.py                       # Send real changelog alerts
+        python send_alerts.py --test                # Send dummy test notification
+        python send_alerts.py --dry-run             # Print payloads, send nothing
+        python send_alerts.py --dry-run --file X    # Same, for another changelog
+
+    Returns:
+        1 if any configured channel failed, else 0
     """
     parser = argparse.ArgumentParser(
         description="Send LLM Price Tracker alerts to Discord, Slack, and Email"
@@ -518,91 +635,114 @@ def main() -> None:
         action="store_true",
         help="Send a dummy test notification to verify webhook configuration"
     )
-    args = parser.parse_args()
-    
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the payloads without sending or writing anything"
+    )
+    parser.add_argument(
+        "--file",
+        type=Path,
+        help="Changelog to preview (only with --dry-run)"
+    )
+    args = parser.parse_args(argv)
+    if args.file and not args.dry_run:
+        parser.error("--file can only be used with --dry-run")
+
     print("=" * 60)
     print("LLM Price Tracker - Alert Sender")
     if args.test:
         print("🧪 TEST MODE - Using dummy changelog data")
     print(f"Started at: {datetime.now(timezone.utc).isoformat()}")
     print("=" * 60)
-    
+
+    changelog_path = args.file or CHANGELOG_DIR / "latest.json"
+
     # Load changelog (or use test data)
     if args.test:
         print("\n📂 Creating test changelog...")
         changelog = create_test_changelog()
         print("✓ Created test changelog with sample price changes")
     else:
-        changelog_path = CHANGELOG_DIR / "latest.json"
-        
         if not changelog_path.exists():
             print("⚠ No changelog found at", changelog_path)
             print("  Run detect_changes.py first to generate changelog")
             print("  Or use --test to send a test notification")
-            return
-        
+            return 1 if args.file else 0
+
         print("\n📂 Loading changelog...")
         changelog = load_json(changelog_path)
-        
+
         # Check if already notified to prevent duplicate alerts
-        if changelog.get("notified", False):
+        if changelog.get("notified", False) and not args.dry_run:
             print("⚠ This changelog was already notified at:", changelog.get("notified_at", "unknown"))
             print("  Skipping to avoid duplicate alerts")
             print("  (latest.json is kept for API access)")
-            return
-    
+            return 0
+
     changes = changelog.get("changes", [])
-    summary = changelog.get("summary", {})
-    
+
     print(f"✓ Changelog has {len(changes)} changes")
-    print(f"  Summary: {summary}")
-    
+    print(f"  Summary: {changelog.get('summary', {})}")
+
     if not changes:
         print("\n⚠ No changes to report, skipping notifications")
-        return
-    
-    # Send notifications
+        return 0
+
+    if args.dry_run:
+        print_payloads(changelog)
+        print("\n✓ Dry run: nothing was sent")
+        return 0
+
+    configured = []
+    for channel in CHANNELS:
+        if args.test and channel == "email":
+            print("⚠ Skipping email in test mode to avoid spamming subscribers")
+        elif channel == "email" and channel_secret(channel) and not email_enabled():
+            print("⚠ email: key is set, but BUTTONDOWN_SEND is not \"true\", skipping")
+        elif channel_secret(channel):
+            configured.append(channel)
+        else:
+            print(f"⚠ {channel}: not configured")
+
+    if not configured:
+        print("\n⚠ No notification channel configured, nothing sent")
+        return 0
+
+    done = [] if args.test else list(changelog.get("notified_channels", []))
+    for channel in configured:
+        if channel in done:
+            print(f"✓ {channel}: already sent for this changelog")
+    pending = [c for c in configured if c not in done]
+
+    def record(channel: str) -> None:
+        done.append(channel)
+        if not args.test:
+            # Saved after each send, so a later crash cannot cause a re-send
+            changelog["notified_channels"] = done
+            save_changelog(changelog_path, changelog)
+
     print("\n📤 Sending notifications...")
-    
-    results = {
-        "discord": False,
-        "slack": False,
-        "email": False
-    }
-    
-    # Discord
-    discord_message = format_discord_message(changelog)
-    results["discord"] = send_discord(discord_message)
-    
-    # Slack
-    slack_message = format_slack_message(changelog)
-    results["slack"] = send_slack(slack_message)
-    
-    # Email (skip in test mode to avoid spamming subscribers)
-    if args.test:
-        print("⚠ Skipping email in test mode to avoid spamming subscribers")
-    else:
-        results["email"] = send_email(changelog)
-    
-    # Summary
+    results = deliver(changelog, pending, record)
+
+    failed = [c for c, ok in results.items() if not ok]
+
+    if not args.test and not failed:
+        changelog["notified"] = True
+        changelog["notified_at"] = datetime.now(timezone.utc).isoformat()
+        changelog["notified_channels"] = done
+        save_changelog(changelog_path, changelog)
+        print("✓ Marked latest.json as notified (kept for API access)")
+
     print("\n" + "=" * 60)
-    sent_count = sum(1 for v in results.values() if v)
-    skipped_count = sum(1 for v in results.values() if not v)
-    print(f"✅ Alert sending completed: {sent_count} sent, {skipped_count} skipped")
+    print(f"Alert sending completed: {len(results) - len(failed)} sent, {len(failed)} failed")
+    if failed:
+        print(f"❌ Failed channels: {', '.join(failed)}")
     if args.test:
         print("🧪 This was a TEST notification with dummy data")
-    else:
-        # Mark latest.json as notified to prevent duplicate alerts
-        # This keeps the file available for API access while avoiding re-sends
-        changelog_path = CHANGELOG_DIR / "latest.json"
-        if sent_count > 0 and changelog_path.exists():
-            changelog["notified"] = True
-            changelog["notified_at"] = datetime.now(timezone.utc).isoformat()
-            with open(changelog_path, "w", encoding="utf-8") as f:
-                json.dump(changelog, f, indent=2)
-            print("✓ Marked latest.json as notified (kept for API access)")
     print("=" * 60)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
