@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:17:51.542558+00:00",
+  "generated_at": "2026-12-22T23:00:05.099767+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -986,7 +986,7 @@
           "variant": "low/1024-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/low/1024-x-1536/gpt-image-1-mini": {
@@ -1002,7 +1002,7 @@
           "variant": "low/1024-x-1536"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/low/1536-x-1024/gpt-image-1-mini": {
@@ -1018,7 +1018,7 @@
           "variant": "low/1536-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/medium/1024-x-1024/gpt-image-1-mini": {
@@ -1034,7 +1034,7 @@
           "variant": "medium/1024-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/medium/1024-x-1536/gpt-image-1-mini": {
@@ -1050,7 +1050,7 @@
           "variant": "medium/1024-x-1536"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/medium/1536-x-1024/gpt-image-1-mini": {
@@ -1066,7 +1066,7 @@
           "variant": "medium/1536-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/high/1024-x-1024/gpt-image-1-mini": {
@@ -1082,7 +1082,7 @@
           "variant": "high/1024-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/high/1024-x-1536/gpt-image-1-mini": {
@@ -1098,7 +1098,7 @@
           "variant": "high/1024-x-1536"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/high/1536-x-1024/gpt-image-1-mini": {
@@ -1114,7 +1114,7 @@
           "variant": "high/1536-x-1024"
         }
       ],
-      "deprecation_date": "2027-04-07",
+      "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
     "azure/standard/1024-x-1024/dall-e-3": {
@@ -37567,6 +37567,62 @@
       "deprecation_date": null,
       "source": "litellm"
     },
+    "fal_ai/bytedance/seedance-2.6/flash/text-to-video": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/bytedance/seedance-2.6/flash/text-to-video",
+      "display_name": "Bytedance / Seedance 2.6 / Flash / Text To Video",
+      "model_type": "video",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.20304,
+          "variant": null
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.40824,
+          "variant": "1080p"
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.20304,
+          "variant": "720p"
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "fal_ai/bytedance/seedance-2.6/flash/image-to-video": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/bytedance/seedance-2.6/flash/image-to-video",
+      "display_name": "Bytedance / Seedance 2.6 / Flash / Image To Video",
+      "model_type": "video",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.20304,
+          "variant": null
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.40824,
+          "variant": "1080p"
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.20304,
+          "variant": "720p"
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
     "runwayml/seedance2_6": {
       "provider": "runwayml",
       "model_id": "runwayml/seedance2_6",
@@ -37836,13 +37892,45 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "fal_ai/mirelo-ai/sfx2.1/video-to-video": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/mirelo-ai/sfx2.1/video-to-video",
+      "display_name": "Mirelo AI / Sfx2.1 / Video To Video",
+      "model_type": "video",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.02,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "fal_ai/mirelo-ai/sfx2.1/video-to-video/mono": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/mirelo-ai/sfx2.1/video-to-video/mono",
+      "display_name": "Mirelo AI / Sfx2.1 / Video To Video / Mono",
+      "model_type": "video",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.015,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1905,
+    "total_models": 1909,
     "types": {
       "image_generation": 1052,
-      "video": 554,
+      "video": 558,
       "audio": 208,
       "search": 24,
       "ocr": 22,
