@@ -1,6 +1,6 @@
 # 💰 LLM Price Tracker
 
-**Compare pricing for 5,600+ AI models from OpenRouter and LiteLLM. Updated every 6 hours.**
+**Compare pricing for 5,700+ AI models from OpenRouter and LiteLLM. Updated every 6 hours.**
 
 🌐 **[Live Site](https://mrunreal.github.io/LLMTracker/)** · 📊 [Compare Models](https://mrunreal.github.io/LLMTracker/compare.html) · 🧮 [Cost Calculator](https://mrunreal.github.io/LLMTracker/calculator.html)
 
@@ -10,8 +10,10 @@
 
 | Feature | Description |
 |---------|-------------|
-| 📊 **Model Comparison** | Side-by-side comparison of 5,600+ models with sorting and filtering |
+| 📊 **Model Comparison** | Side-by-side comparison of 5,700+ models with sorting and filtering |
 | 🧮 **Cost Calculator** | Estimate monthly costs based on your token usage, with price history charts per model |
+| 🏷️ **Host Comparison** | See what each provider charges for the same model |
+| 🎨 **Media Prices** | 1,900+ image, video and audio models priced per image, second or other unit |
 | 🔍 **Model Finder** | Find models by category, price range, or context window |
 | 📈 **Price Changes** | Track historical price changes over time |
 | 🔌 **Free API** | Access raw JSON data for your own applications |
@@ -77,6 +79,8 @@ Alerts are sent by `scripts/send_alerts.py` when an update has changes. Configur
 - `BUTTONDOWN_API_KEY`: Buttondown API key for subscriber email
 
 Subscriber email also needs the repository variable `BUTTONDOWN_SEND` set to `true`. Without it, email is not sent to subscribers.
+
+Price changes under 5% are counted but not listed. Set the repository variable `ALERT_MIN_PERCENT` to change that (`0` lists everything). A price that drifts in steps smaller than this is never listed.
 
 To preview what would be sent without sending anything:
 
