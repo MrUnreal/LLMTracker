@@ -1,6 +1,43 @@
 {
-  "generated_at": "2026-07-06T19:44:21.139232+00:00",
+  "generated_at": "2026-07-06T19:44:20.840332+00:00",
+  "compared_to": "2026-07-05",
   "changes": [
+    {
+      "model_id": "z-ai/glm-5.2",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.574,
+      "new_value": 0.9086,
+      "percent_change": 58.29,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.2",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 1.804,
+      "new_value": 2.8556,
+      "percent_change": 58.29,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
+    },
+    {
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.0509,
+      "new_value": 0.05,
+      "percent_change": -1.77,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
+    },
+    {
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.335,
+      "new_value": 0.33,
+      "percent_change": -1.49,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
+    },
     {
       "model_id": "nex-agi/nex-n2-mini",
       "change_type": "new_model",
@@ -11,31 +48,37 @@
         "output_per_million": 0.1
       },
       "percent_change": null,
-      "detected_at": "2026-07-06T19:44:21.136914+00:00"
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
     },
     {
-      "model_id": "meta-llama/llama-3.2-3b-instruct",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.0509,
-      "new_value": 0.05,
-      "percent_change": -1.77,
-      "detected_at": "2026-07-06T19:44:21.136914+00:00"
+      "model_id": "tencent/hy3",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.14,
+        "output_per_million": 0.58
+      },
+      "percent_change": null,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
     },
     {
-      "model_id": "meta-llama/llama-3.2-3b-instruct",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.335,
-      "new_value": 0.33,
-      "percent_change": -1.49,
-      "detected_at": "2026-07-06T19:44:21.136914+00:00"
+      "model_id": "tencent/hy3:free",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-07-06T19:44:20.840332+00:00"
     }
   ],
   "summary": {
-    "price_increases": 0,
+    "price_increases": 2,
     "price_decreases": 2,
-    "new_models": 1,
+    "new_models": 3,
     "removed_models": 0,
     "other_changes": 0
   }

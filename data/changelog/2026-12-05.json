@@ -1,77 +1,258 @@
 {
-  "generated_at": "2026-12-05T23:38:39.565820+00:00",
+  "generated_at": "2026-12-05T23:38:39.134312+00:00",
+  "compared_to": "2026-12-04",
   "changes": [
     {
-      "model_id": "mistralai/mistral-large-2407",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 2.0,
-        "output_per_million": 6.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "openai/gpt-oss-120b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.03,
+      "new_value": 0.09,
+      "percent_change": 200.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "openai/gpt-3.5-turbo-0613",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 1.0,
-        "output_per_million": 2.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "groq/openai/gpt-oss-20b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.17,
+      "percent_change": 126.67,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "openai/gpt-3.5-turbo-16k",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 3.0,
-        "output_per_million": 4.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "groq/openai/gpt-oss-safeguard-20b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.17,
+      "percent_change": 126.67,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "openai/gpt-4",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 30.0,
-        "output_per_million": 60.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "tencent/hy4",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.417,
+      "new_value": 0.834,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "mistralai/mistral-large",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 2.0,
-        "output_per_million": 6.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "tencent/hy4",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 1.2505,
+      "new_value": 2.501,
+      "percent_change": 100.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "mistralai/mistral-saba",
+      "model_id": "openai/gpt-oss-120b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.187,
+      "new_value": 0.36,
+      "percent_change": 92.51,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.17,
+      "new_value": 0.03,
+      "percent_change": -82.35,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "gryphe/mythomax-l2-13b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.5,
+      "new_value": 0.11,
+      "percent_change": -78.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "gryphe/mythomax-l2-13b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.3,
+      "new_value": 0.08,
+      "percent_change": -73.33,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.36,
+      "new_value": 0.13,
+      "percent_change": -63.89,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.6",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.65,
+      "new_value": 0.95,
+      "percent_change": 46.15,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-pro",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.7167,
+      "new_value": 0.89,
+      "percent_change": 24.18,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "groq/openai/gpt-oss-20b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.3,
+      "new_value": 0.36,
+      "percent_change": 20.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "groq/openai/gpt-oss-safeguard-20b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.3,
+      "new_value": 0.36,
+      "percent_change": 20.0,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.6",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 3.41,
+      "new_value": 4.0,
+      "percent_change": 17.3,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.5",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.6,
+      "new_value": 0.5,
+      "percent_change": -16.67,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.5",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 3.0,
+      "new_value": 2.5,
+      "percent_change": -16.67,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v3.2",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.38,
+      "new_value": 0.42,
+      "percent_change": 10.53,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 8.8,
+      "new_value": 8.1,
+      "percent_change": -7.95,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v3.2",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.26,
+      "new_value": 0.28,
+      "percent_change": 7.69,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.6-35b-a3b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.9,
+      "new_value": 0.867,
+      "percent_change": -3.67,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.6-35b-a3b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.12,
+      "new_value": 0.116,
+      "percent_change": -3.33,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4-pro",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 1.5216,
+      "new_value": 1.5069,
+      "percent_change": -0.97,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "vertex_ai/gemini-3.5-transcribe",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0,
+      "new_value": 2.0,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "stealth/tinsel-alpha",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "anthracite-org/magnum-v4-72b",
       "change_type": "removed_model",
       "field": "model",
       "old_value": {
-        "input_per_million": 0.2,
-        "output_per_million": 0.6
+        "input_per_million": 2.5,
+        "output_per_million": 5.0
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "mancer/weaver",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.3,
+        "output_per_million": 0.5
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
       "model_id": "mistralai/devstral-2512",
@@ -83,7 +264,43 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "mistralai/mistral-large",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 2.0,
+        "output_per_million": 6.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "mistralai/mistral-large-2407",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 2.0,
+        "output_per_million": 6.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
+    },
+    {
+      "model_id": "mistralai/mistral-saba",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.2,
+        "output_per_million": 0.6
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
       "model_id": "mistralai/mixtral-8x22b-instruct",
@@ -95,113 +312,71 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "qwen/qwen3.6-35b-a3b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.102,
-      "new_value": 0.116,
-      "percent_change": 13.73,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "openai/gpt-3.5-turbo-0613",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 1.0,
+        "output_per_million": 2.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "qwen/qwen3.6-35b-a3b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.765,
-      "new_value": 0.867,
-      "percent_change": 13.33,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "openai/gpt-3.5-turbo-16k",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 3.0,
+        "output_per_million": 4.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "openai/gpt-oss-20b",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.17,
-      "new_value": 0.03,
-      "percent_change": -82.35,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "openai/gpt-4",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 30.0,
+        "output_per_million": 60.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "openai/gpt-oss-20b",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.36,
-      "new_value": 0.13,
-      "percent_change": -63.89,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "model_id": "undi95/remm-slerp-l2-13b",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.3,
+        "output_per_million": 0.5
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     },
     {
-      "model_id": "tencent/hy3",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.132,
-      "new_value": 0.0825,
-      "percent_change": -37.5,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "tencent/hy3",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.528,
-      "new_value": 0.33,
-      "percent_change": -37.5,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "tencent/hy4-preview",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.834,
-      "new_value": 0.7506,
-      "percent_change": -10.0,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "tencent/hy4-preview",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 2.501,
-      "new_value": 2.2509,
-      "percent_change": -10.0,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "minimax/minimax-m3.1-flash",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.15,
-      "new_value": 0.075,
+      "model_id": "gryphe/mythomax-l2-13b",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 8192,
+      "new_value": 4096,
       "percent_change": -50.0,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "minimax/minimax-m3.1-flash",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.6,
-      "new_value": 0.3,
-      "percent_change": -50.0,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
-    },
-    {
-      "model_id": "moonshotai/kimi-k3.1-pro",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 8.8,
-      "new_value": 8.1,
-      "percent_change": -7.95,
-      "detected_at": "2026-12-05T23:38:39.556168+00:00"
+      "detected_at": "2026-12-05T23:38:39.134312+00:00"
     }
   ],
   "summary": {
-    "price_increases": 2,
-    "price_decreases": 9,
-    "new_models": 0,
-    "removed_models": 8,
-    "other_changes": 0
+    "price_increases": 14,
+    "price_decreases": 10,
+    "new_models": 1,
+    "removed_models": 11,
+    "other_changes": 1
   }
 }

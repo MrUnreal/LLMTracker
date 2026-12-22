@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Compare LLM Prices - Side by Side Model Comparison</title>
-    
     <meta charset="UTF-8">
+    <title>Compare LLM Prices - Side by Side Model Comparison</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare pricing for all AI language models side by side. Filter by provider, category, and features.">
+    <meta name="description" content="Compare pricing for 5,639 AI models side by side. Filter by provider, category, and features.">
     <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
-    <meta property="og:title" content="Compare LLM Prices">
-    <meta property="og:description" content="Compare pricing for all AI language models side by side. Filter by provider, category, and features.">
+    <meta property="og:title" content="Compare LLM Prices - Side by Side Model Comparison">
+    <meta property="og:description" content="Compare pricing for 5,639 AI models side by side. Filter by provider, category, and features.">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/compare.html">
+    <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
+    <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/compare.html">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/jpeg" href="images/icon.jpg">
     <link rel="apple-touch-icon" href="images/icon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -109,16 +111,17 @@
                     </a>
                 </div>
                 <div class="hidden md:flex items-center space-x-1">
-                    <a href="compare.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📊 Compare</a>
+                    <a href="compare.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📊 Compare</a>
                     <a href="calculator.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🧮 Calculator</a>
                     <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🔍 Find Model</a>
                     <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
                     <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📁 Data</a>
                 </div>
                 <div class="flex items-center md:hidden">
-                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" 
+                    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
+                            onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
@@ -146,50 +149,56 @@
         <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
             <div class="grid md:grid-cols-5 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                    <label for="search" class="block text-sm font-medium text-gray-700 mb-2">Search</label>
                     <input type="text" id="search" placeholder="Search models..." 
                            class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                    <label for="modelType" class="block text-sm font-medium text-gray-700 mb-2">Type</label>
                     <select id="modelType" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer">
                         <option value="">All Types</option>
-                        <option value="chat" selected>💬 Chat/Text</option>
-                        <option value="image">🖼️ Image</option>
-                        <option value="embedding">📊 Embedding</option>
-                        <option value="audio">🔊 Audio</option>
-                        <option value="rerank">🔀 Rerank</option>
+                        <option value="chat" selected>💬 Chat/Text (5,195)</option><option value="embedding">📊 Embedding (153)</option><option value="image_generation">🖼️ Image (88)</option><option value="decisions">Decisions (67)</option><option value="realtime">Realtime (60)</option><option value="audio">🔊 Audio (48)</option><option value="rerank">🔀 Rerank (20)</option><option value="video">🎬 Video (5)</option><option value="extraction">Extraction (2)</option><option value="ocr">📄 OCR (1)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Provider</label>
+                    <label for="provider" class="block text-sm font-medium text-gray-700 mb-2">Provider</label>
                     <select id="provider" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer">
                         <option value="">All Providers</option>
                         <option value="abliteration">abliteration</option><option value="ai21">ai21</option><option value="aiand">aiand</option><option value="aihubmix">aihubmix</option><option value="aion-labs">aion-labs</option><option value="amazon">amazon</option><option value="amazon_nova">amazon_nova</option><option value="anthropic">anthropic</option><option value="anthropic_google_cloud">anthropic_google_cloud</option><option value="anyscale">anyscale</option><option value="azure">azure</option><option value="azure_ai">azure_ai</option><option value="azure_text">azure_text</option><option value="baidu">baidu</option><option value="baseten">baseten</option><option value="bedrock">bedrock</option><option value="bedrock_converse">bedrock_converse</option><option value="bedrock_mantle">bedrock_mantle</option><option value="bigmodel">bigmodel</option><option value="bivia">bivia</option><option value="bytedance">bytedance</option><option value="bytedance-seed">bytedance-seed</option><option value="cerebras">cerebras</option><option value="clf_ai_gateway">clf_ai_gateway</option><option value="cloudflare">cloudflare</option><option value="cognition">cognition</option><option value="cognitivecomputations">cognitivecomputations</option><option value="cohere">cohere</option><option value="cohere_chat">cohere_chat</option><option value="coralbricks">coralbricks</option><option value="crusoe">crusoe</option><option value="darkbloom">darkbloom</option><option value="dashscope">dashscope</option><option value="databricks">databricks</option><option value="deepinfra">deepinfra</option><option value="deepseek">deepseek</option><option value="eevo">eevo</option><option value="elorian">elorian</option><option value="empiriolabs">empiriolabs</option><option value="eu_jev">eu_jev</option><option value="fal_ai">fal_ai</option><option value="fireworks">fireworks</option><option value="fireworks_ai">fireworks_ai</option><option value="fireworks_ai-embedding-models">fireworks_ai-embedding-models</option><option value="friendliai">friendliai</option><option value="gemini">gemini</option><option value="github_copilot">github_copilot</option><option value="gmi">gmi</option><option value="google">google</option><option value="gradient_ai">gradient_ai</option><option value="groq">groq</option><option value="gryphe">gryphe</option><option value="hostinger_router">hostinger_router</option><option value="huawei_maas">huawei_maas</option><option value="hyperbolic">hyperbolic</option><option value="ibm-granite">ibm-granite</option><option value="inception">inception</option><option value="inclusionai">inclusionai</option><option value="inference-net">inference-net</option><option value="inferenceapis">inferenceapis</option><option value="jina_ai">jina_ai</option><option value="juice">juice</option><option value="kt">kt</option><option value="kyma">kyma</option><option value="lambda_ai">lambda_ai</option><option value="libertai">libertai</option><option value="liquid">liquid</option><option value="llamagate">llamagate</option><option value="lyceum">lyceum</option><option value="meta">meta</option><option value="meta-llama">meta-llama</option><option value="microsoft">microsoft</option><option value="minimax">minimax</option><option value="mistral">mistral</option><option value="mistralai">mistralai</option><option value="moonshot">moonshot</option><option value="moonshotai">moonshotai</option><option value="morph">morph</option><option value="motif-technologies">motif-technologies</option><option value="nace">nace</option><option value="nebius">nebius</option><option value="nex-agi">nex-agi</option><option value="nlp_cloud">nlp_cloud</option><option value="nousresearch">nousresearch</option><option value="novita">novita</option><option value="nscale">nscale</option><option value="nvidia">nvidia</option><option value="oci">oci</option><option value="openai">openai</option><option value="opencode_go">opencode_go</option><option value="openinfer">openinfer</option><option value="openrouter">openrouter</option><option value="ovhcloud">ovhcloud</option><option value="particle-ai">particle-ai</option><option value="perceptron">perceptron</option><option value="perplexity">perplexity</option><option value="perplexity_orchestrator">perplexity_orchestrator</option><option value="pinstripes">pinstripes</option><option value="prime-intellect">prime-intellect</option><option value="prism">prism</option><option value="prism-ml">prism-ml</option><option value="qwen">qwen</option><option value="qwen_ai_platform">qwen_ai_platform</option><option value="qwencloud">qwencloud</option><option value="radixark">radixark</option><option value="recursive">recursive</option><option value="reflection">reflection</option><option value="refuseless">refuseless</option><option value="rekaai">rekaai</option><option value="relace">relace</option><option value="replicate">replicate</option><option value="resetdata">resetdata</option><option value="ricursiveai">ricursiveai</option><option value="sail">sail</option><option value="sakana">sakana</option><option value="sambanova">sambanova</option><option value="sao10k">sao10k</option><option value="sarvam">sarvam</option><option value="scaledown">scaledown</option><option value="scaleway">scaleway</option><option value="scx-ai">scx-ai</option><option value="snowflake">snowflake</option><option value="stepfun">stepfun</option><option value="streamlake">streamlake</option><option value="subquadratic">subquadratic</option><option value="tencent">tencent</option><option value="tensormesh">tensormesh</option><option value="text-completion-inception">text-completion-inception</option><option value="text-completion-openai">text-completion-openai</option><option value="thedrummer">thedrummer</option><option value="thinkingmachines">thinkingmachines</option><option value="tngtech">tngtech</option><option value="together_ai">together_ai</option><option value="typesafe">typesafe</option><option value="upstage">upstage</option><option value="v0">v0</option><option value="vercel_ai_gateway">vercel_ai_gateway</option><option value="vertex_ai">vertex_ai</option><option value="vertex_ai-ai21_models">vertex_ai-ai21_models</option><option value="vertex_ai-anthropic_models">vertex_ai-anthropic_models</option><option value="vertex_ai-deepseek_models">vertex_ai-deepseek_models</option><option value="vertex_ai-embedding-models">vertex_ai-embedding-models</option><option value="vertex_ai-language-models">vertex_ai-language-models</option><option value="vertex_ai-llama_models">vertex_ai-llama_models</option><option value="vertex_ai-minimax_models">vertex_ai-minimax_models</option><option value="vertex_ai-mistral_models">vertex_ai-mistral_models</option><option value="vertex_ai-moonshot_models">vertex_ai-moonshot_models</option><option value="vertex_ai-openai_models">vertex_ai-openai_models</option><option value="vertex_ai-qwen_models">vertex_ai-qwen_models</option><option value="vertex_ai-text-models">vertex_ai-text-models</option><option value="vertex_ai-zai_models">vertex_ai-zai_models</option><option value="vispark">vispark</option><option value="volcengine">volcengine</option><option value="voyage">voyage</option><option value="wally">wally</option><option value="wandb">wandb</option><option value="watsonx">watsonx</option><option value="writer">writer</option><option value="x-ai">x-ai</option><option value="xai">xai</option><option value="xiaomi">xiaomi</option><option value="xiaomi_mimo">xiaomi_mimo</option><option value="z-ai">z-ai</option><option value="zai">zai</option><option value="zerogpu">zerogpu</option><option value="~anthropic">~anthropic</option><option value="~deepseek">~deepseek</option><option value="~google">~google</option><option value="~moonshotai">~moonshotai</option><option value="~openai">~openai</option><option value="~recursive">~recursive</option><option value="~unbiased">~unbiased</option><option value="~x-ai">~x-ai</option><option value="~z-ai">~z-ai</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <label for="category" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
                     <select id="category" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer">
                         <option value="">All Categories</option>
                         <option value="budget">Budget</option><option value="code">Code</option><option value="embedding">Embedding</option><option value="flagship">Flagship</option><option value="standard">Standard</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                    <label for="sort" class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
                     <select id="sort" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer">
-                        <option value="input_asc">Price: Low to High</option>
-                        <option value="input_desc">Price: High to Low</option>
-                        <option value="name">Name A-Z</option>
-                        <option value="context_desc">Context: Largest First</option>
+                        <option value="input_asc">Input price: low to high</option>
+                        <option value="input_desc">Input price: high to low</option>
+                        <option value="output_asc">Output price: low to high</option>
+                        <option value="output_desc">Output price: high to low</option>
+                        <option value="blended_asc">Blended price (3:1): low to high</option>
+                        <option value="blended_desc">Blended price (3:1): high to low</option>
+                        <option value="context_desc">Context: largest first</option>
+                        <option value="context_asc">Context: smallest first</option>
+                        <option value="name_asc">Name: A-Z</option>
+                        <option value="name_desc">Name: Z-A</option>
+                        <option value="provider_asc">Provider: A-Z</option>
+                        <option value="provider_desc">Provider: Z-A</option>
+                        <option value="category_asc">Category: A-Z</option>
+                        <option value="category_desc">Category: Z-A</option>
                     </select>
                 </div>
             </div>
             <div class="mt-4 flex items-center justify-between">
-                <div class="text-sm text-gray-500">
-                    Showing <span id="count" class="font-semibold text-brand-600">0</span> models
+                <div class="text-sm text-gray-500" role="status">
+                    Showing <span id="count" class="font-semibold text-brand-700">0</span> of <span id="count-total" class="font-semibold text-brand-700">0</span> models
                 </div>
-                <button onclick="resetFilters()" class="text-sm text-brand-600 hover:text-brand-700 font-medium">
+                <button type="button" id="reset" class="text-sm text-brand-600 hover:text-brand-700 font-medium">
                     Reset Filters
                 </button>
             </div>
@@ -201,12 +210,12 @@
                 <table class="w-full data-table" id="models-table">
                     <thead>
                         <tr class="text-left text-gray-500 text-xs uppercase tracking-wider bg-gray-50">
-                            <th class="py-4 px-4 font-semibold">Model</th>
-                            <th class="py-4 px-4 font-semibold">Provider</th>
-                            <th class="py-4 px-4 font-semibold">Input $/M</th>
-                            <th class="py-4 px-4 font-semibold">Output $/M</th>
-                            <th class="py-4 px-4 font-semibold">Context</th>
-                            <th class="py-4 px-4 font-semibold">Category</th>
+                            <th class="py-4 px-4 font-semibold" data-key="name"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Model <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
+                            <th class="hidden sm:table-cell py-4 px-4 font-semibold" data-key="provider"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Provider <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
+                            <th class="py-4 px-4 font-semibold" data-key="input"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Input $/M <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
+                            <th class="py-4 px-4 font-semibold" data-key="output"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Output $/M <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
+                            <th class="py-4 px-4 font-semibold" data-key="context"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Context <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
+                            <th class="py-4 px-4 font-semibold" data-key="category"><button type="button" class="uppercase font-semibold hover:text-brand-700 whitespace-nowrap">Category <span class="sort-arrow text-brand-600" aria-hidden="true"></span></button></th>
                             <th class="py-4 px-4 font-semibold">Features</th>
                             <th class="py-4 px-4 font-semibold">Actions</th>
                         </tr>
@@ -216,11 +225,14 @@
                     </tbody>
                 </table>
             </div>
+            <div class="p-4 text-center">
+                <button type="button" id="show-more" class="hidden bg-brand-700 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-brand-800 transition-colors">Show more</button>
+            </div>
         </div>
         
         <!-- Support CTA -->
         <div class="mt-8 text-center">
-            <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" 
+            <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" rel="noopener" 
                class="inline-flex items-center gap-2 text-gray-500 hover:text-yellow-600 transition-colors group">
                 <span class="text-lg group-hover:animate-bounce">☕</span>
                 <span class="text-sm">Found a cheaper model? <span class="font-medium text-yellow-600">Buy me a coffee</span></span>
@@ -232,13 +244,13 @@
     <footer class="bg-gray-900 text-white">
         <div class="max-w-7xl mx-auto px-4 py-12">
             <div class="grid md:grid-cols-4 gap-8 mb-8">
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <div class="flex items-center space-x-2 mb-4">
                         <span class="text-2xl">💰</span>
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 2000+ models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
@@ -254,8 +266,8 @@
                 <div>
                     <h4 class="font-semibold mb-4">Data Sources</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="https://openrouter.ai" target="_blank" class="hover:text-white transition-colors">OpenRouter</a></li>
-                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" class="hover:text-white transition-colors">LiteLLM</a></li>
+                        <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
+                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
                         <li><a href="changelog.html" class="hover:text-white transition-colors">Price Changes</a></li>
                     </ul>
                 </div>
@@ -265,11 +277,11 @@
                     Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
-                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
                         <span class="text-sm">GitHub</span>
                     </a>
-                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <span class="text-lg">☕</span>
                         <span class="text-sm">Support</span>
                     </a>
@@ -280,141 +292,276 @@
 
     
     <script>
-        let allModels = [];
+        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
         
-        async function loadData() {
-            const response = await fetch('data/prices.json');
-            const data = await response.json();
-            allModels = Object.entries(data.models || {}).map(([id, m]) => ({
-                id, ...m,
-                input: m.pricing?.input_per_million || 0,
-                output: m.pricing?.output_per_million || 0
-            }));
-            applyFilters();
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        
+        // Model names, ids and providers come from third-party feeds: escape them in HTML
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
         }
         
-        function formatPrice(p) {
-            if (p === 0) return '<span class="text-green-600 font-medium">Free</span>';
-            if (p < 0) return '<span class="text-gray-400">N/A</span>';
-            if (p < 0.01) return '$' + p.toFixed(4);
-            if (p < 1) return '$' + p.toFixed(3);
-            return '$' + p.toFixed(2);
+        // null means the price varies
+        function toPrice(value) {
+            return typeof value === 'number' && value >= 0 ? value : null;
+        }
+        
+        function formatPrice(value) {
+            const p = toPrice(value);
+            if (p === null) return 'Varies';
+            if (p === 0) return 'Free';
+            const [whole, decimals] = p.toFixed(p < 0.01 ? 6 : 4).split('.');
+            return '$' + Number(whole).toLocaleString('en-US') + '.' + decimals.replace(/0+$/, '').padEnd(2, '0');
+        }
+        
+        // An amount of money: cents from $1 up, three significant digits below
+        function formatCost(value) {
+            if (value === 0) return '$0.00';
+            if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const digits = Math.min(12, 2 - Math.floor(Math.log10(value)));
+            return '$' + value.toFixed(digits).replace(/0+$/, '').replace(/\.(\d?)$/, (_, d) => '.' + d.padEnd(2, '0'));
         }
         
         function formatContext(ctx) {
             if (!ctx) return '-';
-            if (ctx >= 1000000) return (ctx/1000000).toFixed(1) + 'M';
-            if (ctx >= 1000) return Math.floor(ctx/1000) + 'k';
-            return ctx.toString();
+            if (ctx >= 1000000) return (ctx / 1000000).toFixed(1) + 'M';
+            if (ctx >= 1000) return Math.floor(ctx / 1000) + 'k';
+            return String(ctx);
         }
         
-        function getCategoryBadge(cat) {
-            const colors = {
+        // Output price; models such as embeddings have no output tokens to price
+        function formatOutput(m) {
+            return m.output === 0 && m.input > 0 && m.type !== 'chat' ? '-' : formatPrice(m.output);
+        }
+        
+        // 3 parts input to 1 part output
+        function blendedPrice(m) {
+            return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
+        }
+        
+        // Compare two values; null sorts last in both directions
+        function compareValues(a, b, direction) {
+            if (a === null || b === null) return (a === null) - (b === null);
+            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            return direction === 'desc' ? -order : order;
+        }
+        
+        function matchesSearch(m, query) {
+            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
+            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+        }
+        
+        function decodeModels(data) {
+            return data.models.map(row => {
+                const m = {};
+                data.fields.forEach((field, i) => { m[field] = row[i]; });
+                m.input = toPrice(m.input);
+                m.output = toPrice(m.output);
+                m.cache_read = toPrice(m.cache_read);
+                m.blended = blendedPrice(m);
+                return m;
+            });
+        }
+        
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+            return response.json();
+        }
+        
+        function loadErrorHtml(what) {
+            return `<div class="py-12 px-4 text-center text-red-700" role="alert"><p class="font-semibold">Could not load ${esc(what)}</p><p class="text-sm mt-1">Check your connection and reload the page.</p></div>`;
+        }
+        
+        function debounce(fn, delay) {
+            let timer;
+            return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+        }
+        
+        // Text for the stale-data banner, or '' while the data is under 24 hours old
+        function staleMessage(generatedAt, now) {
+            const hours = (now - Date.parse(generatedAt)) / 3600000;
+            if (!(hours > 24)) return '';
+            const age = hours < 48 ? Math.floor(hours) + ' hours' : Math.floor(hours / 24).toLocaleString('en-US') + ' days';
+            return `This pricing data is ${age} old. Current prices may differ.`;
+        }
+        
+        function showStaleBanner() {
+            const message = staleMessage(DATA_GENERATED_AT, Date.now());
+            if (!message) return;
+            const banner = document.createElement('div');
+            banner.id = 'stale-banner';
+            banner.setAttribute('role', 'status');
+            banner.className = 'bg-amber-100 border-b border-amber-300 text-amber-900 text-sm text-center px-4 py-3 font-medium';
+            banner.textContent = '⚠️ ' + message;
+            document.querySelector('nav').after(banner);
+        }
+
+        showStaleBanner();
+        
+        const PAGE_SIZE = 200;
+        const DEFAULTS = { q: '', type: 'chat', provider: '', category: '', sort: 'input_asc' };
+        const CONTROLS = { q: 'search', type: 'modelType', provider: 'provider', category: 'category', sort: 'sort' };
+        const SORT_KEYS = {
+            name: m => m.name.toLowerCase(),
+            provider: m => m.provider.toLowerCase(),
+            input: m => m.input,
+            output: m => m.output,
+            blended: m => m.blended,
+            context: m => m.context || null,
+            category: m => m.category
+        };
+        let allModels = null;
+        let visibleRows = PAGE_SIZE;
+        const el = id => document.getElementById(id);
+        
+        function filterModels(models, state) {
+            return models.filter(m =>
+                (!state.q || matchesSearch(m, state.q)) &&
+                (!state.type || m.type === state.type) &&
+                (!state.provider || m.provider === state.provider) &&
+                (!state.category || m.category === state.category));
+        }
+        
+        function sortModels(models, sort) {
+            const [key, direction] = sort.split('_');
+            const value = SORT_KEYS[key];
+            return [...models].sort((a, b) =>
+                compareValues(value(a), value(b), direction) || compareValues(a.blended, b.blended, 'asc') || compareValues(a.name, b.name, 'asc'));
+        }
+        
+        function readState() {
+            const state = {};
+            for (const key in CONTROLS) state[key] = el(CONTROLS[key]).value.trim();
+            return state;
+        }
+        
+        // The URL holds what differs from the defaults, so a view can be shared
+        function stateToQuery(state) {
+            const params = new URLSearchParams();
+            for (const key in DEFAULTS) {
+                if (state[key] !== DEFAULTS[key]) params.set(key, state[key] || 'all');
+            }
+            return params.toString();
+        }
+        
+        function restoreState() {
+            const params = new URLSearchParams(location.search);
+            for (const key in CONTROLS) {
+                const control = el(CONTROLS[key]);
+                let value = params.has(key) ? params.get(key) : DEFAULTS[key];
+                if (key !== 'q' && value === 'all') value = '';
+                control.value = value;
+                if (control.value !== value) control.value = DEFAULTS[key];  // not an option
+            }
+        }
+        
+        function priceHtml(text) {
+            if (text === 'Free') return '<span class="text-green-700 font-medium">Free</span>';
+            if (text === 'Varies') return '<span class="text-gray-500" title="The price depends on how the request is routed">Varies</span>';
+            return text;
+        }
+        
+        function badge(text, colors) {
+            return `<span class="text-xs ${colors} px-1.5 py-0.5 rounded whitespace-nowrap">${esc(text)}</span>`;
+        }
+        
+        function rowHtml(m) {
+            const categoryColors = {
                 flagship: 'bg-teal-100 text-teal-700',
                 standard: 'bg-blue-100 text-blue-700',
                 budget: 'bg-green-100 text-green-700',
-                code: 'bg-amber-100 text-amber-700',
-                embedding: 'bg-gray-100 text-gray-700'
+                code: 'bg-amber-100 text-amber-700'
             };
-            return `<span class="text-xs px-2 py-1 rounded-full ${colors[cat] || colors.standard}">${cat}</span>`;
-        }
-        
-        function applyFilters() {
-            const search = document.getElementById('search').value.toLowerCase();
-            const modelType = document.getElementById('modelType').value;
-            const provider = document.getElementById('provider').value;
-            const category = document.getElementById('category').value;
-            const sort = document.getElementById('sort').value;
-            
-            let filtered = allModels.filter(m => {
-                if (search && !m.display_name?.toLowerCase().includes(search) && !m.id.toLowerCase().includes(search)) return false;
-                if (modelType && m.model_type !== modelType) return false;
-                if (provider && m.provider !== provider) return false;
-                if (category && m.category !== category) return false;
-                return true;
-            });
-            
-            // Sort
-            filtered.sort((a, b) => {
-                switch(sort) {
-                    case 'input_asc': return (a.input || 999999) - (b.input || 999999);
-                    case 'input_desc': return (b.input || 0) - (a.input || 0);
-                    case 'name': return (a.display_name || '').localeCompare(b.display_name || '');
-                    case 'context_desc': return (b.context_window || 0) - (a.context_window || 0);
-                    default: return 0;
-                }
-            });
-            
-            document.getElementById('count').textContent = filtered.length.toLocaleString();
-            
-            const tbody = document.getElementById('models-body');
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" class="py-12 text-center text-gray-500">No models match your filters</td></tr>';
-                return;
-            }
-            
-            tbody.innerHTML = filtered.slice(0, 500).map(m => `
+            const model = encodeURIComponent(m.id);
+            return `
                 <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                     <td class="py-3 px-4">
-                        <div class="font-medium text-gray-900">${m.display_name || m.id}</div>
-                        <div class="text-xs text-gray-400 font-mono">${m.id}</div>
+                        <div class="font-medium text-gray-900">${esc(m.name)}</div>
+                        <div class="text-xs text-gray-500 font-mono break-all">${esc(m.id)}</div>
                     </td>
-                    <td class="py-3 px-4 text-sm text-gray-600">${m.provider || '-'}</td>
-                    <td class="py-3 px-4 font-mono text-sm">${formatPrice(m.input)}</td>
-                    <td class="py-3 px-4 font-mono text-sm">${formatPrice(m.output)}</td>
-                    <td class="py-3 px-4 text-sm text-gray-600">${formatContext(m.context_window)}</td>
-                    <td class="py-3 px-4">${getCategoryBadge(m.category || 'standard')}</td>
+                    <td class="hidden sm:table-cell py-3 px-4 text-sm text-gray-600">${esc(m.provider)}</td>
+                    <td class="py-3 px-4 font-mono text-sm">${priceHtml(formatPrice(m.input))}</td>
+                    <td class="py-3 px-4 font-mono text-sm">${priceHtml(formatOutput(m))}</td>
+                    <td class="py-3 px-4 text-sm text-gray-600">${formatContext(m.context)}</td>
+                    <td class="py-3 px-4"><span class="text-xs px-2 py-1 rounded-full ${categoryColors[m.category] || 'bg-gray-100 text-gray-700'}">${esc(m.category)}</span></td>
                     <td class="py-3 px-4">
                         <div class="flex gap-1 flex-wrap">
-                            ${getTypeBadge(m.model_type)}
-                            ${m.supports_vision ? '<span class="text-xs bg-teal-100 text-teal-600 px-1.5 py-0.5 rounded">Vision</span>' : ''}
-                            ${m.supports_function_calling ? '<span class="text-xs bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded">Functions</span>' : ''}
+                            ${m.type !== 'chat' ? badge(m.type.replace(/_/g, ' '), 'bg-pink-100 text-pink-700') : ''}
+                            ${m.flags & FLAG.vision ? badge('Vision', 'bg-teal-100 text-teal-700') : ''}
+                            ${m.flags & FLAG.functions ? badge('Functions', 'bg-blue-100 text-blue-700') : ''}
+                            ${m.flags & FLAG.tiered ? badge('Long prompts cost more', 'bg-amber-100 text-amber-800') : ''}
                         </div>
                     </td>
                     <td class="py-3 px-4">
                         <div class="flex gap-2">
-                            <a href="calculator.html?model=${encodeURIComponent(m.id)}" 
-                               class="text-xs bg-brand-500 text-white px-3 py-1.5 rounded-lg hover:bg-brand-600 transition-colors whitespace-nowrap">
-                                🧮 Calculate
-                            </a>
-                            <a href="https://openrouter.ai/models?q=${encodeURIComponent(m.display_name || m.id)}" target="_blank"
-                               class="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors whitespace-nowrap">
-                                Try →
-                            </a>
+                            <a href="calculator.html?model=${model}" class="text-xs bg-brand-700 text-white px-3 py-1.5 rounded-lg hover:bg-brand-800 transition-colors whitespace-nowrap">🧮 Calculate</a>
+                            ${m.flags & FLAG.openrouter ? `<a href="https://openrouter.ai/models?q=${encodeURIComponent(m.name)}" target="_blank" rel="noopener" class="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition-colors whitespace-nowrap">Try →</a>` : ''}
                         </div>
                     </td>
-                </tr>
-            `).join('');
+                </tr>`;
         }
         
-        function getTypeBadge(type) {
-            const badges = {
-                'chat': '',  // Default, no badge needed
-                'image': '<span class="text-xs bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded">🖼️ Image</span>',
-                'image_generation': '<span class="text-xs bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded">🖼️ Image</span>',
-                'embedding': '<span class="text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">📊 Embed</span>',
-                'audio': '<span class="text-xs bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded">🔊 Audio</span>',
-                'rerank': '<span class="text-xs bg-cyan-100 text-cyan-600 px-1.5 py-0.5 rounded">🔀 Rerank</span>'
-            };
-            return badges[type] || '';
+        function render() {
+            const state = readState();
+            const query = stateToQuery(state);
+            history.replaceState(null, '', query ? '?' + query : location.pathname);
+            
+            const [sortKey, direction] = state.sort.split('_');
+            document.querySelectorAll('th[data-key]').forEach(th => {
+                const active = th.dataset.key === sortKey;
+                if (active) th.setAttribute('aria-sort', direction === 'desc' ? 'descending' : 'ascending');
+                else th.removeAttribute('aria-sort');
+                th.querySelector('.sort-arrow').textContent = active ? (direction === 'desc' ? '▼' : '▲') : '';
+            });
+            
+            if (!allModels) return;
+            const found = sortModels(filterModels(allModels, state), state.sort);
+            const shown = found.slice(0, visibleRows);
+            el('count').textContent = shown.length.toLocaleString('en-US');
+            el('count-total').textContent = found.length.toLocaleString('en-US');
+            el('show-more').classList.toggle('hidden', shown.length === found.length);
+            el('models-body').innerHTML = shown.map(rowHtml).join('') ||
+                '<tr><td colspan="8" class="py-12 text-center text-gray-500">No models match your filters</td></tr>';
         }
         
-        function resetFilters() {
-            document.getElementById('search').value = '';
-            document.getElementById('modelType').value = 'chat';
-            document.getElementById('provider').value = '';
-            document.getElementById('category').value = '';
-            document.getElementById('sort').value = 'input_asc';
-            applyFilters();
+        function update() {
+            visibleRows = PAGE_SIZE;
+            render();
         }
         
-        document.getElementById('search').addEventListener('input', applyFilters);
-        document.getElementById('modelType').addEventListener('change', applyFilters);
-        document.getElementById('provider').addEventListener('change', applyFilters);
-        document.getElementById('category').addEventListener('change', applyFilters);
-        document.getElementById('sort').addEventListener('change', applyFilters);
+        async function loadData() {
+            try {
+                allModels = decodeModels(await fetchJson('data/models.json'));
+            } catch (error) {
+                console.error(error);
+                el('models-body').innerHTML = `<tr><td colspan="8">${loadErrorHtml('the model list')}</td></tr>`;
+                return;
+            }
+            render();
+        }
         
+        el('search').addEventListener('input', debounce(update, 200));
+        ['modelType', 'provider', 'category', 'sort'].forEach(id => el(id).addEventListener('change', update));
+        el('reset').addEventListener('click', () => {
+            for (const key in CONTROLS) el(CONTROLS[key]).value = DEFAULTS[key];
+            update();
+        });
+        el('show-more').addEventListener('click', () => { visibleRows += PAGE_SIZE; render(); });
+        document.querySelector('#models-table thead').addEventListener('click', e => {
+            const th = e.target.closest('th[data-key]');
+            if (!th || !e.target.closest('button')) return;
+            const [key, direction] = el('sort').value.split('_');
+            const first = th.dataset.key === 'context' ? 'desc' : 'asc';
+            const next = th.dataset.key !== key ? first : direction === 'asc' ? 'desc' : 'asc';
+            el('sort').value = th.dataset.key + '_' + next;
+            update();
+        });
+        
+        restoreState();
         loadData();
+
     </script>
+
 </body>
 </html>

@@ -1,77 +1,24 @@
 {
-  "generated_at": "2026-01-01T11:57:09.990536+00:00",
+  "generated_at": "2026-01-01T18:04:16.846236+00:00",
+  "compared_to": "2025-12-31",
   "changes": [
     {
-      "model_id": "z-ai/glm-4.5-air",
+      "model_id": "baidu/ernie-4.5-21b-a3b",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.104,
-      "new_value": 0.13,
+      "old_value": 0.056,
+      "new_value": 0.07,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
-      "model_id": "z-ai/glm-4.5-air",
+      "model_id": "baidu/ernie-4.5-21b-a3b",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 0.68,
-      "new_value": 0.85,
+      "old_value": 0.224,
+      "new_value": 0.28,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-vl-30b-a3b-thinking",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.16,
-      "new_value": 0.2,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-vl-30b-a3b-thinking",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.8,
-      "new_value": 1.0,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "thudm/glm-4.1v-9b-thinking",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.028,
-      "new_value": 0.035,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "thudm/glm-4.1v-9b-thinking",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.1104,
-      "new_value": 0.138,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-r1-0528-qwen3-8b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.048,
-      "new_value": 0.06,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-r1-0528-qwen3-8b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.072,
-      "new_value": 0.09,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-21b-a3b-thinking",
@@ -80,7 +27,7 @@
       "old_value": 0.056,
       "new_value": 0.07,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-21b-a3b-thinking",
@@ -89,61 +36,7 @@
       "old_value": 0.224,
       "new_value": 0.28,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-next-80b-a3b-thinking",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.12,
-      "new_value": 0.15,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-next-80b-a3b-thinking",
-      "change_type": "context_change",
-      "field": "context_window",
-      "old_value": 131072,
-      "new_value": 262144,
-      "percent_change": 100.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "baidu/ernie-4.5-vl-28b-a3b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.112,
-      "new_value": 0.14,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "baidu/ernie-4.5-vl-28b-a3b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.448,
-      "new_value": 0.56,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-r1-distill-qwen-14b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.12,
-      "new_value": 0.15,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-r1-distill-qwen-14b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.12,
-      "new_value": 0.15,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-300b-a47b",
@@ -152,7 +45,7 @@
       "old_value": 0.224,
       "new_value": 0.28,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-300b-a47b",
@@ -161,79 +54,25 @@
       "old_value": 0.88,
       "new_value": 1.1,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
-      "model_id": "qwen/qwen3-8b",
+      "model_id": "baidu/ernie-4.5-vl-28b-a3b",
       "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.028,
-      "new_value": 0.035,
+      "old_value": 0.112,
+      "new_value": 0.14,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
-      "model_id": "qwen/qwen3-8b",
+      "model_id": "baidu/ernie-4.5-vl-28b-a3b",
       "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 0.1104,
-      "new_value": 0.138,
+      "old_value": 0.448,
+      "new_value": 0.56,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-vl-8b-instruct",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.064,
-      "new_value": 0.08,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "qwen/qwen3-vl-8b-instruct",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.4,
-      "new_value": 0.5,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "z-ai/glm-4.5v",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.48,
-      "new_value": 0.6,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "z-ai/glm-4.5v",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 1.44,
-      "new_value": 1.8,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "baidu/ernie-4.5-21b-a3b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.056,
-      "new_value": 0.07,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
-    },
-    {
-      "model_id": "baidu/ernie-4.5-21b-a3b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.224,
-      "new_value": 0.28,
-      "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-vl-424b-a47b",
@@ -242,7 +81,7 @@
       "old_value": 0.336,
       "new_value": 0.42,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "baidu/ernie-4.5-vl-424b-a47b",
@@ -251,7 +90,160 @@
       "old_value": 1.0,
       "new_value": 1.25,
       "percent_change": 25.0,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-r1-0528-qwen3-8b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.048,
+      "new_value": 0.06,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-r1-0528-qwen3-8b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.072,
+      "new_value": 0.09,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-r1-distill-qwen-14b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.12,
+      "new_value": 0.15,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-r1-distill-qwen-14b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.12,
+      "new_value": 0.15,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-8b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.028,
+      "new_value": 0.035,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-8b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.1104,
+      "new_value": 0.138,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-next-80b-a3b-thinking",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.12,
+      "new_value": 0.15,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-vl-30b-a3b-thinking",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.16,
+      "new_value": 0.2,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-vl-30b-a3b-thinking",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.8,
+      "new_value": 1.0,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-vl-8b-instruct",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.064,
+      "new_value": 0.08,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-vl-8b-instruct",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.4,
+      "new_value": 0.5,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "thudm/glm-4.1v-9b-thinking",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.028,
+      "new_value": 0.035,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "thudm/glm-4.1v-9b-thinking",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.1104,
+      "new_value": 0.138,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.5-air",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.104,
+      "new_value": 0.13,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.5-air",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.68,
+      "new_value": 0.85,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.5v",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.48,
+      "new_value": 0.6,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-4.5v",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 1.44,
+      "new_value": 1.8,
+      "percent_change": 25.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "deepseek/deepseek-r1-distill-qwen-32b",
@@ -260,7 +252,7 @@
       "old_value": 0.24,
       "new_value": 0.27,
       "percent_change": 12.5,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "deepseek/deepseek-r1-distill-qwen-32b",
@@ -269,7 +261,7 @@
       "old_value": 0.24,
       "new_value": 0.27,
       "percent_change": 12.5,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     },
     {
       "model_id": "deepseek/deepseek-r1-distill-qwen-32b",
@@ -278,7 +270,16 @@
       "old_value": 64000,
       "new_value": 131072,
       "percent_change": 104.8,
-      "detected_at": "2026-01-01T11:57:09.988358+00:00"
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-next-80b-a3b-thinking",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 131072,
+      "new_value": 262144,
+      "percent_change": 100.0,
+      "detected_at": "2026-01-01T18:04:16.846236+00:00"
     }
   ],
   "summary": {

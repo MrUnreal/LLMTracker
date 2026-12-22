@@ -1,33 +1,7 @@
 {
-  "generated_at": "2026-04-17T18:16:13.086819+00:00",
+  "generated_at": "2026-04-17T18:16:12.773687+00:00",
+  "compared_to": "2026-04-16",
   "changes": [
-    {
-      "model_id": "google/gemini-2.0-flash-001",
-      "change_type": "context_change",
-      "field": "context_window",
-      "old_value": 1000000,
-      "new_value": 1048576,
-      "percent_change": 4.86,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v3.2",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.26,
-      "new_value": 0.259,
-      "percent_change": -0.38,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v3.2",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.38,
-      "new_value": 0.42,
-      "percent_change": 10.53,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
-    },
     {
       "model_id": "qwen/qwen3.5-9b",
       "change_type": "price_increase",
@@ -35,16 +9,25 @@
       "old_value": 0.05,
       "new_value": 0.1,
       "percent_change": 100.0,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
     },
     {
-      "model_id": "qwen/qwen3.5-9b",
-      "change_type": "context_change",
-      "field": "context_window",
-      "old_value": 256000,
-      "new_value": 262144,
-      "percent_change": 2.4,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
+      "model_id": "qwen/qwen2.5-vl-72b-instruct",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.8,
+      "new_value": 0.25,
+      "percent_change": -68.75,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-235b-a22b-thinking-2507",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 1.495,
+      "new_value": 0.6,
+      "percent_change": -59.87,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
     },
     {
       "model_id": "google/gemma-4-26b-a4b-it",
@@ -53,7 +36,16 @@
       "old_value": 0.07,
       "new_value": 0.08,
       "percent_change": 14.29,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-235b-a22b-thinking-2507",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.1495,
+      "new_value": 0.13,
+      "percent_change": -13.04,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
     },
     {
       "model_id": "google/gemma-4-26b-a4b-it",
@@ -62,14 +54,230 @@
       "old_value": 0.4,
       "new_value": 0.35,
       "percent_change": -12.5,
-      "detected_at": "2026-04-17T18:16:13.083208+00:00"
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v3.2",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.38,
+      "new_value": 0.42,
+      "percent_change": 10.53,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "nvidia/nemotron-3-super-120b-a12b",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.1,
+      "new_value": 0.09,
+      "percent_change": -10.0,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "nvidia/nemotron-3-super-120b-a12b",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.5,
+      "new_value": 0.45,
+      "percent_change": -10.0,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen2.5-vl-72b-instruct",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.8,
+      "new_value": 0.75,
+      "percent_change": -6.25,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v3.2",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.26,
+      "new_value": 0.259,
+      "percent_change": -0.38,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "anthropic.claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "au.anthropic.claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.5,
+        "output_per_million": 27.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "azure_ai/claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "claude-opus-4-7-20260416",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "eu.anthropic.claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.5,
+        "output_per_million": 27.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "global.anthropic.claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "openrouter/google/gemini-3.1-flash-lite-preview",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.25,
+        "output_per_million": 1.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "us.anthropic.claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.5,
+        "output_per_million": 27.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "vertex_ai/claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "vertex_ai/claude-opus-4-7@default",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "allenai/olmo-2-0325-32b-instruct",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.05,
+        "output_per_million": 0.2
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen2.5-vl-72b-instruct",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 32768,
+      "new_value": 32000,
+      "percent_change": -2.34,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3-235b-a22b-thinking-2507",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 131072,
+      "new_value": 262144,
+      "percent_change": 100.0,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
+    },
+    {
+      "model_id": "qwen/qwen3.5-9b",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 256000,
+      "new_value": 262144,
+      "percent_change": 2.4,
+      "detected_at": "2026-04-17T18:16:12.773687+00:00"
     }
   ],
   "summary": {
     "price_increases": 3,
-    "price_decreases": 2,
-    "new_models": 0,
-    "removed_models": 0,
-    "other_changes": 2
+    "price_decreases": 8,
+    "new_models": 11,
+    "removed_models": 1,
+    "other_changes": 3
   }
 }

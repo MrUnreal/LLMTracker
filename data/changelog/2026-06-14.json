@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-06-14T00:35:51.028025+00:00",
+  "generated_at": "2026-06-14T18:26:43.217168+00:00",
+  "compared_to": "2026-06-13",
   "changes": [
     {
       "model_id": "deepseek/deepseek-v4-flash",
@@ -8,7 +9,7 @@
       "old_value": 0.098,
       "new_value": 0.09,
       "percent_change": -8.16,
-      "detected_at": "2026-06-14T00:35:51.023966+00:00"
+      "detected_at": "2026-06-14T18:26:43.217168+00:00"
     },
     {
       "model_id": "deepseek/deepseek-v4-flash",
@@ -17,7 +18,7 @@
       "old_value": 0.196,
       "new_value": 0.18,
       "percent_change": -8.16,
-      "detected_at": "2026-06-14T00:35:51.023966+00:00"
+      "detected_at": "2026-06-14T18:26:43.217168+00:00"
     }
   ],
   "summary": {

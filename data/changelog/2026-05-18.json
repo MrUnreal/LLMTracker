@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-05-18T00:30:11.527612+00:00",
+  "generated_at": "2026-05-18T18:34:01.607971+00:00",
+  "compared_to": "2026-05-17",
   "changes": [
     {
       "model_id": "openai/gpt-oss-120b",
@@ -8,7 +9,7 @@
       "old_value": 0.19,
       "new_value": 0.18,
       "percent_change": -5.26,
-      "detected_at": "2026-05-18T00:30:11.525505+00:00"
+      "detected_at": "2026-05-18T18:34:01.607971+00:00"
     }
   ],
   "summary": {

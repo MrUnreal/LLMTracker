@@ -1,18 +1,7 @@
 {
-  "generated_at": "2026-02-14T00:14:00.868446+00:00",
+  "generated_at": "2026-02-14T18:04:47.624259+00:00",
+  "compared_to": "2026-02-13",
   "changes": [
-    {
-      "model_id": "tngtech/deepseek-r1t2-chimera:free",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 0.0,
-        "output_per_million": 0.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-02-14T00:14:00.866430+00:00"
-    },
     {
       "model_id": "tngtech/deepseek-r1t-chimera:free",
       "change_type": "removed_model",
@@ -23,7 +12,19 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-02-14T00:14:00.866430+00:00"
+      "detected_at": "2026-02-14T18:04:47.624259+00:00"
+    },
+    {
+      "model_id": "tngtech/deepseek-r1t2-chimera:free",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-02-14T18:04:47.624259+00:00"
     },
     {
       "model_id": "tngtech/tng-r1t-chimera:free",
@@ -35,7 +36,7 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-02-14T00:14:00.866430+00:00"
+      "detected_at": "2026-02-14T18:04:47.624259+00:00"
     }
   ],
   "summary": {

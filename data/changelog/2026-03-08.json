@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-03-08T12:04:47.261755+00:00",
+  "generated_at": "2026-03-08T18:04:18.800118+00:00",
+  "compared_to": "2026-03-07",
   "changes": [
-    {
-      "model_id": "google/gemma-3-27b-it",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.04,
-      "new_value": 0.03,
-      "percent_change": -25.0,
-      "detected_at": "2026-03-08T12:04:47.259592+00:00"
-    },
     {
       "model_id": "google/gemma-3-27b-it",
       "change_type": "price_decrease",
@@ -17,7 +9,16 @@
       "old_value": 0.15,
       "new_value": 0.11,
       "percent_change": -26.67,
-      "detected_at": "2026-03-08T12:04:47.259592+00:00"
+      "detected_at": "2026-03-08T18:04:18.800118+00:00"
+    },
+    {
+      "model_id": "google/gemma-3-27b-it",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.04,
+      "new_value": 0.03,
+      "percent_change": -25.0,
+      "detected_at": "2026-03-08T18:04:18.800118+00:00"
     }
   ],
   "summary": {

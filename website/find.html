@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Find the Perfect LLM - Model Recommendation Engine</title>
-    
     <meta charset="UTF-8">
+    <title>Find the Perfect LLM - Model Recommendation Engine</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Get personalized AI model recommendations based on your requirements. Filter by price, context window, and features.">
     <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
-    <meta property="og:title" content="Find the Perfect LLM">
+    <meta property="og:title" content="Find the Perfect LLM - Model Recommendation Engine">
     <meta property="og:description" content="Get personalized AI model recommendations based on your requirements. Filter by price, context window, and features.">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/find.html">
+    <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
+    <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/find.html">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/jpeg" href="images/icon.jpg">
     <link rel="apple-touch-icon" href="images/icon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -111,14 +113,15 @@
                 <div class="hidden md:flex items-center space-x-1">
                     <a href="compare.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📊 Compare</a>
                     <a href="calculator.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🧮 Calculator</a>
-                    <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">🔍 Find Model</a>
+                    <a href="find.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">🔍 Find Model</a>
                     <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
                     <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📁 Data</a>
                 </div>
                 <div class="flex items-center md:hidden">
-                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" 
+                    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
+                            onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
@@ -138,31 +141,36 @@
     <main class="max-w-6xl mx-auto px-4 py-8">
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-2">🔍 Find the Perfect Model</h1>
-            <p class="text-gray-600">Tell us what you need and we'll recommend the best models</p>
+            <p class="text-gray-600">Tell us what you need and we'll list the cheapest chat models that fit</p>
         </div>
         
         <div class="grid lg:grid-cols-3 gap-8">
             <!-- Filters -->
             <div class="lg:col-span-1">
-                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                <div class="bg-white rounded-2xl shadow-lg p-6 lg:sticky lg:top-24">
                     <h2 class="text-lg font-semibold text-gray-900 mb-6">I need a model that...</h2>
                     
                     <div class="space-y-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">
-                                Max Input Price <span class="text-gray-400">($/M tokens)</span>
+                            <label for="max-price" class="block text-sm font-medium text-gray-700 mb-2">
+                                Max Blended Price <span class="text-gray-500">($/M tokens)</span>
                             </label>
                             <input type="range" id="max-price" min="0" max="50" value="10" step="0.5"
                                    class="w-full accent-brand-500">
                             <div class="flex justify-between text-xs text-gray-500 mt-1">
                                 <span>$0</span>
-                                <span id="price-display" class="font-medium text-brand-600">$10</span>
-                                <span>$50+</span>
+                                <span id="price-display" class="font-medium text-brand-700">$10</span>
+                                <span>No limit</span>
                             </div>
+                            <p class="text-xs text-gray-500 mt-1">3 parts input to 1 part output</p>
+                            <label class="flex items-center gap-3 cursor-pointer mt-3">
+                                <input type="checkbox" id="free" class="w-4 h-4 rounded text-brand-500 focus:ring-brand-500">
+                                <span class="text-sm text-gray-700">Include free models</span>
+                            </label>
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Min Context Window</label>
+                            <label for="min-context" class="block text-sm font-medium text-gray-700 mb-2">Min Context Window</label>
                             <select id="min-context" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none">
                                 <option value="0">Any</option>
                                 <option value="8000">8k+</option>
@@ -174,7 +182,7 @@
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-3">Features</label>
+                            <p class="text-sm font-medium text-gray-700 mb-3">Features</p>
                             <div class="space-y-2">
                                 <label class="flex items-center gap-3 cursor-pointer">
                                     <input type="checkbox" id="vision" class="w-4 h-4 rounded text-brand-500 focus:ring-brand-500">
@@ -192,13 +200,13 @@
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-3">Category</label>
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="setCategory('')" class="cat-btn active px-3 py-1.5 text-sm rounded-lg border transition-all" Data-cat="">All</button>
-                                <button onclick="setCategory('flagship')" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" Data-cat="flagship">Flagship</button>
-                                <button onclick="setCategory('standard')" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" Data-cat="standard">Standard</button>
-                                <button onclick="setCategory('budget')" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" Data-cat="budget">Budget</button>
-                                <button onclick="setCategory('code')" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" Data-cat="code">Code</button>
+                            <p id="category-label" class="text-sm font-medium text-gray-700 mb-3">Category</p>
+                            <div id="categories" role="group" aria-labelledby="category-label" class="flex flex-wrap gap-2">
+                                <button type="button" class="cat-btn active px-3 py-1.5 text-sm rounded-lg border transition-all" data-cat="" aria-pressed="true">All</button>
+                                <button type="button" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-cat="flagship" aria-pressed="false">Flagship</button>
+                                <button type="button" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-cat="standard" aria-pressed="false">Standard</button>
+                                <button type="button" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-cat="budget" aria-pressed="false">Budget</button>
+                                <button type="button" class="cat-btn px-3 py-1.5 text-sm rounded-lg border transition-all" data-cat="code" aria-pressed="false">Code</button>
                             </div>
                         </div>
                     </div>
@@ -208,16 +216,20 @@
             <!-- Results -->
             <div class="lg:col-span-2">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-semibold text-gray-900">Recommendations</h2>
-                    <span id="result-count" class="text-sm text-gray-500">0 models found</span>
+                    <h2 class="text-lg font-semibold text-gray-900">Cheapest Matches</h2>
+                    <span id="result-count" role="status" class="text-sm text-gray-500"></span>
                 </div>
                 <div id="results" class="space-y-4">
                     <p class="text-gray-500 text-center py-12">Loading...</p>
                 </div>
                 
+                <div class="mt-6 text-center">
+                    <button type="button" id="show-more" class="hidden bg-brand-700 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-brand-800 transition-colors">Show more</button>
+                </div>
+                
                 <!-- Support CTA -->
                 <div class="mt-8 text-center">
-                    <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" 
+                    <a href="https://buymeacoffee.com/mrunrealgit" target="_blank" rel="noopener" 
                        class="inline-flex items-center gap-2 text-gray-500 hover:text-yellow-600 transition-colors group">
                         <span class="text-lg group-hover:animate-bounce">☕</span>
                         <span class="text-sm">Found the perfect model? <span class="font-medium text-yellow-600">Buy me a coffee</span></span>
@@ -231,13 +243,13 @@
     <footer class="bg-gray-900 text-white">
         <div class="max-w-7xl mx-auto px-4 py-12">
             <div class="grid md:grid-cols-4 gap-8 mb-8">
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <div class="flex items-center space-x-2 mb-4">
                         <span class="text-2xl">💰</span>
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 2000+ models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
@@ -253,8 +265,8 @@
                 <div>
                     <h4 class="font-semibold mb-4">Data Sources</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="https://openrouter.ai" target="_blank" class="hover:text-white transition-colors">OpenRouter</a></li>
-                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" class="hover:text-white transition-colors">LiteLLM</a></li>
+                        <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
+                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
                         <li><a href="changelog.html" class="hover:text-white transition-colors">Price Changes</a></li>
                     </ul>
                 </div>
@@ -264,11 +276,11 @@
                     Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
-                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
                         <span class="text-sm">GitHub</span>
                     </a>
-                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <span class="text-lg">☕</span>
                         <span class="text-sm">Support</span>
                     </a>
@@ -285,105 +297,219 @@
     </style>
     
     <script>
-        let allModels = [];
+        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
+        
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        
+        // Model names, ids and providers come from third-party feeds: escape them in HTML
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
+        }
+        
+        // null means the price varies
+        function toPrice(value) {
+            return typeof value === 'number' && value >= 0 ? value : null;
+        }
+        
+        function formatPrice(value) {
+            const p = toPrice(value);
+            if (p === null) return 'Varies';
+            if (p === 0) return 'Free';
+            const [whole, decimals] = p.toFixed(p < 0.01 ? 6 : 4).split('.');
+            return '$' + Number(whole).toLocaleString('en-US') + '.' + decimals.replace(/0+$/, '').padEnd(2, '0');
+        }
+        
+        // An amount of money: cents from $1 up, three significant digits below
+        function formatCost(value) {
+            if (value === 0) return '$0.00';
+            if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const digits = Math.min(12, 2 - Math.floor(Math.log10(value)));
+            return '$' + value.toFixed(digits).replace(/0+$/, '').replace(/\.(\d?)$/, (_, d) => '.' + d.padEnd(2, '0'));
+        }
+        
+        function formatContext(ctx) {
+            if (!ctx) return '-';
+            if (ctx >= 1000000) return (ctx / 1000000).toFixed(1) + 'M';
+            if (ctx >= 1000) return Math.floor(ctx / 1000) + 'k';
+            return String(ctx);
+        }
+        
+        // Output price; models such as embeddings have no output tokens to price
+        function formatOutput(m) {
+            return m.output === 0 && m.input > 0 && m.type !== 'chat' ? '-' : formatPrice(m.output);
+        }
+        
+        // 3 parts input to 1 part output
+        function blendedPrice(m) {
+            return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
+        }
+        
+        // Compare two values; null sorts last in both directions
+        function compareValues(a, b, direction) {
+            if (a === null || b === null) return (a === null) - (b === null);
+            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            return direction === 'desc' ? -order : order;
+        }
+        
+        function matchesSearch(m, query) {
+            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
+            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+        }
+        
+        function decodeModels(data) {
+            return data.models.map(row => {
+                const m = {};
+                data.fields.forEach((field, i) => { m[field] = row[i]; });
+                m.input = toPrice(m.input);
+                m.output = toPrice(m.output);
+                m.cache_read = toPrice(m.cache_read);
+                m.blended = blendedPrice(m);
+                return m;
+            });
+        }
+        
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+            return response.json();
+        }
+        
+        function loadErrorHtml(what) {
+            return `<div class="py-12 px-4 text-center text-red-700" role="alert"><p class="font-semibold">Could not load ${esc(what)}</p><p class="text-sm mt-1">Check your connection and reload the page.</p></div>`;
+        }
+        
+        function debounce(fn, delay) {
+            let timer;
+            return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+        }
+        
+        // Text for the stale-data banner, or '' while the data is under 24 hours old
+        function staleMessage(generatedAt, now) {
+            const hours = (now - Date.parse(generatedAt)) / 3600000;
+            if (!(hours > 24)) return '';
+            const age = hours < 48 ? Math.floor(hours) + ' hours' : Math.floor(hours / 24).toLocaleString('en-US') + ' days';
+            return `This pricing data is ${age} old. Current prices may differ.`;
+        }
+        
+        function showStaleBanner() {
+            const message = staleMessage(DATA_GENERATED_AT, Date.now());
+            if (!message) return;
+            const banner = document.createElement('div');
+            banner.id = 'stale-banner';
+            banner.setAttribute('role', 'status');
+            banner.className = 'bg-amber-100 border-b border-amber-300 text-amber-900 text-sm text-center px-4 py-3 font-medium';
+            banner.textContent = '⚠️ ' + message;
+            document.querySelector('nav').after(banner);
+        }
+
+        showStaleBanner();
+        
+        const NO_LIMIT = 50;  // right end of the price slider
+        const PAGE_SIZE = 20;
+        const el = id => document.getElementById(id);
+        let allModels = null;
         let selectedCategory = '';
+        let visibleCards = PAGE_SIZE;
         
-        async function loadData() {
-            const response = await fetch('data/prices.json');
-            const data = await response.json();
-            allModels = Object.entries(data.models || {}).map(([id, m]) => ({
-                id, ...m,
-                input: m.pricing?.input_per_million || 0,
-                output: m.pricing?.output_per_million || 0
-            }));
-            applyFilters();
+        // Chat models that fit, by blended price. Models with a variable price never qualify.
+        function findModels(models, need) {
+            return models
+                .filter(m => m.type === 'chat' && m.blended !== null && (m.input > 0) === (m.output > 0) &&
+                    (need.free || m.blended > 0) &&
+                    (need.maxPrice >= NO_LIMIT || m.blended <= need.maxPrice) &&
+                    m.context >= need.minContext &&
+                    (m.flags & need.flags) === need.flags &&
+                    (!need.category || m.category === need.category))
+                .sort((a, b) => a.blended - b.blended || b.context - a.context || a.name.localeCompare(b.name));
         }
         
-        function setCategory(cat) {
-            selectedCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.cat === cat);
-            });
-            applyFilters();
+        function readNeed() {
+            return {
+                maxPrice: parseFloat(el('max-price').value),
+                minContext: parseInt(el('min-context').value, 10),
+                free: el('free').checked,
+                flags: (el('vision').checked ? FLAG.vision : 0) | (el('functions').checked ? FLAG.functions : 0) | (el('streaming').checked ? FLAG.streaming : 0),
+                category: selectedCategory
+            };
         }
         
-        function applyFilters() {
-            const maxPrice = parseFloat(document.getElementById('max-price').value);
-            const minContext = parseInt(document.getElementById('min-context').value);
-            const needsVision = document.getElementById('vision').checked;
-            const needsFunctions = document.getElementById('functions').checked;
-            const needsStreaming = document.getElementById('streaming').checked;
-            
-            document.getElementById('price-display').textContent = maxPrice >= 50 ? '$50+' : '$' + maxPrice;
-            
-            let filtered = allModels.filter(m => {
-                if (m.input <= 0 || m.input > maxPrice) return false;
-                if ((m.context_window || 0) < minContext) return false;
-                if (needsVision && !m.supports_vision) return false;
-                if (needsFunctions && !m.supports_function_calling) return false;
-                if (needsStreaming && !m.supports_streaming) return false;
-                if (selectedCategory && m.category !== selectedCategory) return false;
-                return true;
-            });
-            
-            filtered.sort((a, b) => a.input - b.input);
-            
-            document.getElementById('result-count').textContent = filtered.length + ' models found';
-            
-            const container = document.getElementById('results');
-            if (filtered.length === 0) {
-                container.innerHTML = '<div class="text-center py-12 text-gray-500"><span class="text-4xl block mb-2">🔍</span>No models match your criteria. Try adjusting filters.</div>';
-                return;
-            }
-            
-            container.innerHTML = filtered.slice(0, 20).map((m, i) => `
+        function cardHtml(m, i) {
+            const stat = (label, value) => `<div><div class="text-xs text-gray-500 mb-1">${label}</div><div class="font-semibold text-gray-900">${value}</div></div>`;
+            const tag = (text, colors) => `<span class="text-xs ${colors} px-2 py-1 rounded-full">${esc(text)}</span>`;
+            const perMillion = p => formatPrice(p) + (p ? '/M' : '');
+            return `
                 <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-900">${m.display_name || m.id}</h3>
-                            <p class="text-sm text-gray-500">${m.provider} • ${m.id}</p>
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="min-w-0">
+                            <h3 class="text-lg font-semibold text-gray-900 break-words">${esc(m.name)}</h3>
+                            <p class="text-sm text-gray-500 break-words">${esc(m.provider)} • ${esc(m.id)}</p>
                         </div>
-                        ${i === 0 ? '<span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-1 rounded-full">⭐ Best Match</span>' : ''}
+                        ${i === 0 ? '<span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded-full whitespace-nowrap">🏆 Lowest price</span>' : ''}
                     </div>
-                    <div class="grid grid-cols-3 gap-4 mb-4">
-                        <div>
-                            <div class="text-xs text-gray-500 mb-1">Input</div>
-                            <div class="font-semibold text-gray-900">$${m.input.toFixed(2)}/M</div>
-                        </div>
-                        <div>
-                            <div class="text-xs text-gray-500 mb-1">Output</div>
-                            <div class="font-semibold text-gray-900">$${m.output.toFixed(2)}/M</div>
-                        </div>
-                        <div>
-                            <div class="text-xs text-gray-500 mb-1">Context</div>
-                            <div class="font-semibold text-gray-900">${m.context_window >= 1000000 ? (m.context_window/1000000).toFixed(1) + 'M' : Math.floor((m.context_window||0)/1000) + 'k'}</div>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+                        ${stat('Input', perMillion(m.input))}
+                        ${stat('Output', perMillion(m.output))}
+                        ${stat('Blended', perMillion(m.blended))}
+                        ${stat('Context', formatContext(m.context))}
                     </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        ${m.supports_vision ? '<span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-full">Vision</span>' : ''}
-                        ${m.supports_function_calling ? '<span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">Functions</span>' : ''}
-                        ${m.supports_streaming ? '<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Streaming</span>' : ''}
-                        <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">${m.category || 'standard'}</span>
+                        ${m.flags & FLAG.vision ? tag('Vision', 'bg-teal-100 text-teal-700') : ''}
+                        ${m.flags & FLAG.functions ? tag('Functions', 'bg-blue-100 text-blue-700') : ''}
+                        ${m.flags & FLAG.streaming ? tag('Streaming', 'bg-green-100 text-green-700') : ''}
+                        ${tag(m.category, 'bg-gray-100 text-gray-700')}
                     </div>
                     <div class="flex gap-2">
-                        <a href="https://openrouter.ai/models?q=${encodeURIComponent(m.display_name || m.id)}" target="_blank" class="flex-1 text-center bg-brand-500 text-white py-2 rounded-lg text-sm font-medium hover:bg-brand-600 transition-colors">
-                            Try on OpenRouter
-                        </a>
-                        <a href="calculator.html" class="px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-                            Calculate
-                        </a>
+                        ${m.flags & FLAG.openrouter ? `<a href="https://openrouter.ai/models?q=${encodeURIComponent(m.name)}" target="_blank" rel="noopener" class="flex-1 text-center bg-brand-700 text-white py-2 rounded-lg text-sm font-medium hover:bg-brand-800 transition-colors">Try on OpenRouter</a>` : ''}
+                        <a href="calculator.html?model=${encodeURIComponent(m.id)}" class="px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Calculate</a>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
         }
         
-        document.getElementById('max-price').addEventListener('input', applyFilters);
-        document.getElementById('min-context').addEventListener('change', applyFilters);
-        document.getElementById('vision').addEventListener('change', applyFilters);
-        document.getElementById('functions').addEventListener('change', applyFilters);
-        document.getElementById('streaming').addEventListener('change', applyFilters);
+        function render() {
+            const need = readNeed();
+            el('price-display').textContent = need.maxPrice >= NO_LIMIT ? 'No limit' : '$' + need.maxPrice;
+            if (!allModels) return;
+            const found = findModels(allModels, need);
+            const shown = found.slice(0, visibleCards);
+            el('result-count').textContent = `Showing ${shown.length.toLocaleString('en-US')} of ${found.length.toLocaleString('en-US')}`;
+            el('show-more').classList.toggle('hidden', shown.length === found.length);
+            el('results').innerHTML = shown.map(cardHtml).join('') ||
+                '<div class="text-center py-12 text-gray-500"><span class="text-4xl block mb-2">🔍</span>No models match your criteria. Try adjusting filters.</div>';
+        }
+        
+        function update() {
+            visibleCards = PAGE_SIZE;
+            render();
+        }
+        
+        async function loadData() {
+            try {
+                allModels = decodeModels(await fetchJson('data/models.json'));
+            } catch (error) {
+                console.error(error);
+                el('results').innerHTML = loadErrorHtml('the model list');
+                return;
+            }
+            render();
+        }
+        
+        el('max-price').addEventListener('input', update);
+        ['min-context', 'free', 'vision', 'functions', 'streaming'].forEach(id => el(id).addEventListener('change', update));
+        el('categories').addEventListener('click', e => {
+            const button = e.target.closest('.cat-btn');
+            if (!button) return;
+            selectedCategory = button.dataset.cat;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.toggle('active', b === button);
+                b.setAttribute('aria-pressed', b === button);
+            });
+            update();
+        });
+        el('show-more').addEventListener('click', () => { visibleCards += PAGE_SIZE; render(); });
         
         loadData();
+
     </script>
+
 </body>
 </html>

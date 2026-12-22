@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-03-15T18:06:42.071103+00:00",
+  "generated_at": "2026-03-15T18:06:41.802142+00:00",
+  "compared_to": "2026-03-14",
   "changes": [
     {
       "model_id": "minimax/minimax-m2.5:free",
@@ -11,7 +12,7 @@
         "output_per_million": 0.0
       },
       "percent_change": null,
-      "detected_at": "2026-03-15T18:06:42.067902+00:00"
+      "detected_at": "2026-03-15T18:06:41.802142+00:00"
     },
     {
       "model_id": "z-ai/glm-5-turbo",
@@ -23,7 +24,7 @@
         "output_per_million": 3.2
       },
       "percent_change": null,
-      "detected_at": "2026-03-15T18:06:42.067902+00:00"
+      "detected_at": "2026-03-15T18:06:41.802142+00:00"
     }
   ],
   "summary": {

@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>LLM Price Data - Free JSON Access</title>
-    
     <meta charset="UTF-8">
+    <title>LLM Price Data - Free JSON Access</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Free access to LLM pricing data as JSON. No authentication required. Updated every 6 hours.">
     <meta name="keywords" content="LLM pricing, AI model costs, GPT pricing, Claude pricing, language model comparison">
-    <meta property="og:title" content="LLM Price Data">
+    <meta property="og:title" content="LLM Price Data - Free JSON Access">
     <meta property="og:description" content="Free access to LLM pricing data as JSON. No authentication required. Updated every 6 hours.">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://mrunreal.github.io/LLMTracker/api.html">
+    <meta property="og:image" content="https://mrunreal.github.io/LLMTracker/images/icon.jpg">
+    <link rel="canonical" href="https://mrunreal.github.io/LLMTracker/api.html">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/jpeg" href="images/icon.jpg">
     <link rel="apple-touch-icon" href="images/icon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -113,12 +115,13 @@
                     <a href="calculator.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🧮 Calculator</a>
                     <a href="find.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">🔍 Find Model</a>
                     <a href="changelog.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-brand-600 hover:bg-brand-50">📈 Changes</a>
-                    <a href="api.html" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📁 Data</a>
+                    <a href="api.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-brand-100 text-brand-700">📁 Data</a>
                 </div>
                 <div class="flex items-center md:hidden">
-                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" 
+                    <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
+                            onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))"
                             class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
@@ -153,7 +156,7 @@
                     <span class="text-amber-500">⚠️</span>
                     <div>
                         <p class="font-medium text-amber-800">Fair Use Policy</p>
-                        <p class="text-sm text-amber-700">Please cache responses on your end. The Data only updates every 6 hours.</p>
+                        <p class="text-sm text-amber-700">Please cache responses on your end. The data only updates every 6 hours. Check <code>generated_at</code> to see how old it is.</p>
                     </div>
                 </div>
             </div>
@@ -162,63 +165,89 @@
         <!-- Endpoints -->
         <div class="space-y-6">
             <div class="bg-white rounded-2xl shadow-lg p-6">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">Current Prices</h3>
-                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto">
-                    GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json
-                </code>
-                <p class="text-gray-600 text-sm">Returns normalized pricing for all models.</p>
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">Current Prices</h2>
+                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto whitespace-nowrap">GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json</code>
+                <p class="text-gray-600 text-sm">Normalized pricing for every model. The fields are described below.</p>
             </div>
-            
             <div class="bg-white rounded-2xl shadow-lg p-6">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">Latest Changes</h3>
-                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto">
-                    GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/changelog/latest.json
-                </code>
-                <p class="text-gray-600 text-sm">Returns the most recent price changes.</p>
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">Changes per Day</h2>
+                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto whitespace-nowrap">GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/changelog/YYYY-MM-DD.json</code>
+                <p class="text-gray-600 text-sm">Everything that changed on one day, compared with the last snapshot of an earlier day (<code>compared_to</code>). It is recomputed on each update during the day. Use this for a record of changes.</p>
             </div>
-            
             <div class="bg-white rounded-2xl shadow-lg p-6">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">Historical Data</h3>
-                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto">
-                    GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/history/YYYY/MM/DD.json
-                </code>
-                <p class="text-gray-600 text-sm">Daily snapshots stored by date.</p>
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">Changes of the Latest Update</h2>
+                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto whitespace-nowrap">GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/changelog/latest.json</code>
+                <p class="text-gray-600 text-sm">Only what the most recent update with changes found, compared with the update before it. Use this for alerts. It is not a summary of the day.</p>
             </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">Price History per Model</h2>
+                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto whitespace-nowrap">GET https://mrunreal.github.io/LLMTracker/data/history.json</code>
+                <p class="text-gray-600 text-sm">The dates on which each current model changed price, as <code>[date, price]</code> points. The first point is the price when tracking began. <code>partial</code> marks models with changes that were not recorded.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">Daily Snapshots</h2>
+                <code class="block bg-gray-900 text-green-400 p-4 rounded-xl text-sm mb-4 overflow-x-auto whitespace-nowrap">GET https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/history/YYYY/MM/DD.json</code>
+                <p class="text-gray-600 text-sm">The full price data as it was on one day, in the format of that time.</p>
+            </div>
+        </div>
+        
+        <!-- Schema -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mt-8">
+            <h2 class="text-lg font-semibold text-gray-900 mb-2">Model Fields</h2>
+            <p class="text-gray-600 text-sm mb-4">In <code>prices.json</code>, <code>models</code> maps each model id to an object with <code>display_name</code>, <code>provider</code> and these fields.</p>
+            <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+                <thead><tr class="text-gray-500"><th class="py-2 pr-4 font-medium">Field</th><th class="py-2 pr-4 font-medium">Type</th><th class="py-2 font-medium">Meaning</th></tr></thead>
+                <tbody><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">pricing.input_per_million,<br>pricing.output_per_million</td><td class="py-2 pr-4 text-gray-500">number or null</td><td class="py-2 text-gray-600">US dollars per million tokens. null when the price varies per request, for example with routers.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">pricing.cache_read_per_million,<br>pricing.cache_write_per_million</td><td class="py-2 pr-4 text-gray-500">number or null</td><td class="py-2 text-gray-600">Price of reading and writing cached input. null when unknown.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">pricing.tiered</td><td class="py-2 pr-4 text-gray-500">boolean</td><td class="py-2 text-gray-600">true when the price is higher above some prompt length. The listed price is the base price.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">pricing.tiers</td><td class="py-2 pr-4 text-gray-500">list</td><td class="py-2 text-gray-600">The long-prompt prices: above_tokens, input_per_million, output_per_million and cache_read_per_million. They apply to the whole request.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">pricing.time_varying</td><td class="py-2 pr-4 text-gray-500">boolean, may be absent</td><td class="py-2 text-gray-600">true when the price depends on the time of day. The listed price is the peak price.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">price_status</td><td class="py-2 pr-4 text-gray-500">string</td><td class="py-2 text-gray-600">priced, free (both prices are 0) or variable (prices are null).</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">model_type</td><td class="py-2 pr-4 text-gray-500">string</td><td class="py-2 text-gray-600">chat, embedding, image_generation, audio, rerank, video, realtime and others.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">category</td><td class="py-2 pr-4 text-gray-500">string</td><td class="py-2 text-gray-600">embedding, code, or a price tier by blended price (3 parts input to 1 part output): flagship above $5, standard above $0.75, budget below.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">context_window,<br>max_output_tokens</td><td class="py-2 pr-4 text-gray-500">number</td><td class="py-2 text-gray-600">Token limits. 0 when unknown.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">supports_vision,<br>supports_function_calling</td><td class="py-2 pr-4 text-gray-500">boolean</td><td class="py-2 text-gray-600">Capabilities reported by the source.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">supports_streaming</td><td class="py-2 pr-4 text-gray-500">boolean</td><td class="py-2 text-gray-600">Assumed true for every model; the sources do not report it.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">sources</td><td class="py-2 pr-4 text-gray-500">object</td><td class="py-2 text-gray-600">Where the price came from: openrouter, litellm or both.</td></tr></tbody>
+            </table></div>
+            <h2 class="text-lg font-semibold text-gray-900 mt-8 mb-2">Change Fields</h2>
+            <p class="text-gray-600 text-sm mb-4">Each entry of <code>changes</code> in a changelog file. Older files can contain negative prices: read those as variable.</p>
+            <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+                <thead><tr class="text-gray-500"><th class="py-2 pr-4 font-medium">Field</th><th class="py-2 pr-4 font-medium">Type</th><th class="py-2 font-medium">Meaning</th></tr></thead>
+                <tbody><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">change_type</td><td class="py-2 pr-4 text-gray-500">string</td><td class="py-2 text-gray-600">price_increase, price_decrease, new_model, removed_model, context_change or pricing_change (a price became or stopped being variable or dependent on the time of day).</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">field,<br>old_value,<br>new_value</td><td class="py-2 pr-4 text-gray-500">string, any, any</td><td class="py-2 text-gray-600">What changed. For new and removed models the value is an object with both prices.</td></tr><tr class="border-t border-gray-100 align-top"><td class="py-2 pr-4 font-mono text-xs text-gray-900">percent_change</td><td class="py-2 pr-4 text-gray-500">number or null</td><td class="py-2 text-gray-600">null when the old price was 0 or either side is variable.</td></tr></tbody>
+            </table></div>
         </div>
         
         <!-- Code Examples -->
         <div class="bg-white rounded-2xl shadow-lg p-6 mt-8">
             <h2 class="text-lg font-semibold text-gray-900 mb-4">Code Examples</h2>
-            
-            <div class="space-y-4">
-                <div>
-                    <h4 class="font-medium text-gray-900 mb-2">JavaScript</h4>
-                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto"><code>const res = await fetch('data/prices.json');
-const Data = await res.json();
+            <div class="space-y-6">
+                <div class="example">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-medium text-gray-900">JavaScript</h3>
+                        <button type="button" class="copy-btn text-sm text-brand-700 font-medium hover:underline" aria-label="Copy the JavaScript example">Copy</button>
+                    </div>
+                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto"><code>const res = await fetch(&quot;https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json&quot;);
+const data = await res.json();
 
-// Find cheapest model
+// Cheapest paid chat model, at 3 input tokens per output token
+const blended = m =&gt; (3 * m.pricing.input_per_million + m.pricing.output_per_million) / 4;
 const cheapest = Object.values(data.models)
-  .filter(m => m.pricing.input_per_million > 0)
-  .sort((a, b) => a.pricing.input_per_million - b.pricing.input_per_million)[0];
+  .filter(m =&gt; m.model_type === &quot;chat&quot; &amp;&amp; m.price_status === &quot;priced&quot;)
+  .sort((a, b) =&gt; blended(a) - blended(b))[0];
 
 console.log(cheapest.display_name, cheapest.pricing);</code></pre>
                 </div>
-                
-                <div>
-                    <h4 class="font-medium text-gray-900 mb-2">Python</h4>
+                <div class="example">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-medium text-gray-900">Python</h3>
+                        <button type="button" class="copy-btn text-sm text-brand-700 font-medium hover:underline" aria-label="Copy the Python example">Copy</button>
+                    </div>
                     <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto"><code>import requests
 
-data = requests.get("https://.../prices.json").json()
+data = requests.get(&quot;https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json&quot;, timeout=30).json()
 
-# Get all OpenAI models
-openai = [m for m in Data["models"].values() if m["provider"] == "openai"]
-for m in openai:
-    print(f"{m['display_name']}: ${m['pricing']['input_per_million']}/M")</code></pre>
+# All OpenAI models with a fixed price
+for model in data[&quot;models&quot;].values():
+    price = model[&quot;pricing&quot;][&quot;input_per_million&quot;]
+    if model[&quot;provider&quot;] == &quot;openai&quot; and price is not None:
+        print(f&quot;{model[&#x27;display_name&#x27;]}: ${price}/M input tokens&quot;)</code></pre>
                 </div>
-                
-                <div>
-                    <h4 class="font-medium text-gray-900 mb-2">cURL</h4>
-                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto"><code>curl -s https://.../prices.json | jq '.metadata'</code></pre>
+                <div class="example">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-medium text-gray-900">cURL</h3>
+                        <button type="button" class="copy-btn text-sm text-brand-700 font-medium hover:underline" aria-label="Copy the cURL example">Copy</button>
+                    </div>
+                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-sm overflow-x-auto"><code>curl -s https://raw.githubusercontent.com/MrUnreal/LLMTracker/main/data/current/prices.json | jq &#x27;.metadata&#x27;</code></pre>
                 </div>
             </div>
         </div>
@@ -229,11 +258,11 @@ for m in openai:
             <ul class="space-y-2">
                 <li class="flex items-center gap-2">
                     <span class="w-2 h-2 bg-brand-500 rounded-full"></span>
-                    <a href="https://openrouter.ai/api/v1/models" target="_blank" class="text-brand-600 hover:underline">OpenRouter API</a>
+                    <a href="https://openrouter.ai/api/v1/models" target="_blank" class="text-brand-700 hover:underline">OpenRouter API</a>
                 </li>
                 <li class="flex items-center gap-2">
                     <span class="w-2 h-2 bg-cyan-500 rounded-full"></span>
-                    <a href="https://github.com/BerriAI/litellm" target="_blank" class="text-brand-600 hover:underline">LiteLLM Model Prices</a>
+                    <a href="https://github.com/BerriAI/litellm" target="_blank" class="text-brand-700 hover:underline">LiteLLM Model Prices</a>
                 </li>
             </ul>
         </div>
@@ -243,13 +272,13 @@ for m in openai:
     <footer class="bg-gray-900 text-white">
         <div class="max-w-7xl mx-auto px-4 py-12">
             <div class="grid md:grid-cols-4 gap-8 mb-8">
-                <div class="col-span-2">
+                <div class="md:col-span-2">
                     <div class="flex items-center space-x-2 mb-4">
                         <span class="text-2xl">💰</span>
                         <span class="text-xl font-bold">LLM Prices</span>
                     </div>
                     <p class="text-gray-400 text-sm max-w-md">
-                        Real-time pricing tracker for AI language models. Compare costs across 2000+ models 
+                        Real-time pricing tracker for AI language models. Compare costs across 5,639 models 
                         from OpenAI, Anthropic, Google, Meta, and more.
                     </p>
                 </div>
@@ -265,8 +294,8 @@ for m in openai:
                 <div>
                     <h4 class="font-semibold mb-4">Data Sources</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="https://openrouter.ai" target="_blank" class="hover:text-white transition-colors">OpenRouter</a></li>
-                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" class="hover:text-white transition-colors">LiteLLM</a></li>
+                        <li><a href="https://openrouter.ai" target="_blank" rel="noopener" class="hover:text-white transition-colors">OpenRouter</a></li>
+                        <li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" class="hover:text-white transition-colors">LiteLLM</a></li>
                         <li><a href="changelog.html" class="hover:text-white transition-colors">Price Changes</a></li>
                     </ul>
                 </div>
@@ -276,11 +305,11 @@ for m in openai:
                     Made with ❤️ by <a href="https://github.com/MrUnreal" class="text-gray-400 hover:text-white">MrUnreal</a>
                 </p>
                 <div class="flex items-center space-x-6 mt-4 md:mt-0">
-                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://github.com/MrUnreal/LLMTracker" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
                         <span class="text-sm">GitHub</span>
                     </a>
-                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank">
+                    <a href="https://buymeacoffee.com/mrunrealgit" class="text-yellow-500 hover:text-yellow-400 transition-colors flex items-center gap-2" target="_blank" rel="noopener">
                         <span class="text-lg">☕</span>
                         <span class="text-sm">Support</span>
                     </a>
@@ -288,6 +317,129 @@ for m in openai:
             </div>
         </div>
     </footer>
+
+    
+    <script>
+        const DATA_GENERATED_AT = "2026-12-22T17:14:40.678250+00:00";
+        
+        const FLAG = { vision: 1, functions: 2, streaming: 4, openrouter: 8, tiered: 16, timeVarying: 32 };
+        
+        // Model names, ids and providers come from third-party feeds: escape them in HTML
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
+        }
+        
+        // null means the price varies
+        function toPrice(value) {
+            return typeof value === 'number' && value >= 0 ? value : null;
+        }
+        
+        function formatPrice(value) {
+            const p = toPrice(value);
+            if (p === null) return 'Varies';
+            if (p === 0) return 'Free';
+            const [whole, decimals] = p.toFixed(p < 0.01 ? 6 : 4).split('.');
+            return '$' + Number(whole).toLocaleString('en-US') + '.' + decimals.replace(/0+$/, '').padEnd(2, '0');
+        }
+        
+        // An amount of money: cents from $1 up, three significant digits below
+        function formatCost(value) {
+            if (value === 0) return '$0.00';
+            if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const digits = Math.min(12, 2 - Math.floor(Math.log10(value)));
+            return '$' + value.toFixed(digits).replace(/0+$/, '').replace(/\.(\d?)$/, (_, d) => '.' + d.padEnd(2, '0'));
+        }
+        
+        function formatContext(ctx) {
+            if (!ctx) return '-';
+            if (ctx >= 1000000) return (ctx / 1000000).toFixed(1) + 'M';
+            if (ctx >= 1000) return Math.floor(ctx / 1000) + 'k';
+            return String(ctx);
+        }
+        
+        // Output price; models such as embeddings have no output tokens to price
+        function formatOutput(m) {
+            return m.output === 0 && m.input > 0 && m.type !== 'chat' ? '-' : formatPrice(m.output);
+        }
+        
+        // 3 parts input to 1 part output
+        function blendedPrice(m) {
+            return m.input === null || m.output === null ? null : (3 * m.input + m.output) / 4;
+        }
+        
+        // Compare two values; null sorts last in both directions
+        function compareValues(a, b, direction) {
+            if (a === null || b === null) return (a === null) - (b === null);
+            const order = typeof a === 'string' ? a.localeCompare(b) : a - b;
+            return direction === 'desc' ? -order : order;
+        }
+        
+        function matchesSearch(m, query) {
+            const text = (m.name + ' ' + m.id + ' ' + m.provider).toLowerCase();
+            return query.toLowerCase().split(/\s+/).every(word => text.includes(word));
+        }
+        
+        function decodeModels(data) {
+            return data.models.map(row => {
+                const m = {};
+                data.fields.forEach((field, i) => { m[field] = row[i]; });
+                m.input = toPrice(m.input);
+                m.output = toPrice(m.output);
+                m.cache_read = toPrice(m.cache_read);
+                m.blended = blendedPrice(m);
+                return m;
+            });
+        }
+        
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+            return response.json();
+        }
+        
+        function loadErrorHtml(what) {
+            return `<div class="py-12 px-4 text-center text-red-700" role="alert"><p class="font-semibold">Could not load ${esc(what)}</p><p class="text-sm mt-1">Check your connection and reload the page.</p></div>`;
+        }
+        
+        function debounce(fn, delay) {
+            let timer;
+            return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+        }
+        
+        // Text for the stale-data banner, or '' while the data is under 24 hours old
+        function staleMessage(generatedAt, now) {
+            const hours = (now - Date.parse(generatedAt)) / 3600000;
+            if (!(hours > 24)) return '';
+            const age = hours < 48 ? Math.floor(hours) + ' hours' : Math.floor(hours / 24).toLocaleString('en-US') + ' days';
+            return `This pricing data is ${age} old. Current prices may differ.`;
+        }
+        
+        function showStaleBanner() {
+            const message = staleMessage(DATA_GENERATED_AT, Date.now());
+            if (!message) return;
+            const banner = document.createElement('div');
+            banner.id = 'stale-banner';
+            banner.setAttribute('role', 'status');
+            banner.className = 'bg-amber-100 border-b border-amber-300 text-amber-900 text-sm text-center px-4 py-3 font-medium';
+            banner.textContent = '⚠️ ' + message;
+            document.querySelector('nav').after(banner);
+        }
+
+        showStaleBanner();
+        
+        document.addEventListener('click', async e => {
+            const button = e.target.closest('.copy-btn');
+            if (!button) return;
+            try {
+                await navigator.clipboard.writeText(button.closest('.example').querySelector('code').textContent);
+                button.textContent = 'Copied';
+            } catch (error) {
+                button.textContent = 'Copy failed';
+            }
+            setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+        });
+
+    </script>
 
 </body>
 </html>

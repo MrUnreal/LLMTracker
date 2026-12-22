@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-04-06T00:17:44.693925+00:00",
+  "generated_at": "2026-04-06T18:17:04.418934+00:00",
+  "compared_to": "2026-04-05",
   "changes": [
     {
       "model_id": "allenai/olmo-3.1-32b-think",
@@ -11,7 +12,7 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-04-06T00:17:44.691464+00:00"
+      "detected_at": "2026-04-06T18:17:04.418934+00:00"
     }
   ],
   "summary": {

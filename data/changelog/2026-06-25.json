@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-06-25T18:42:13.052405+00:00",
+  "generated_at": "2026-06-25T18:42:12.740356+00:00",
+  "compared_to": "2026-06-24",
   "changes": [
-    {
-      "model_id": "minimax/minimax-m2.5",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.15,
-      "new_value": 0.12,
-      "percent_change": -20.0,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
-    },
     {
       "model_id": "minimax/minimax-m2.5",
       "change_type": "price_decrease",
@@ -17,7 +9,7 @@
       "old_value": 0.9,
       "new_value": 0.48,
       "percent_change": -46.67,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
     },
     {
       "model_id": "minimax/minimax-m2.7",
@@ -26,7 +18,7 @@
       "old_value": 0.24,
       "new_value": 0.18,
       "percent_change": -25.0,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
     },
     {
       "model_id": "minimax/minimax-m2.7",
@@ -35,7 +27,7 @@
       "old_value": 0.96,
       "new_value": 0.72,
       "percent_change": -25.0,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
     },
     {
       "model_id": "openai/gpt-oss-120b",
@@ -44,7 +36,16 @@
       "old_value": 0.039,
       "new_value": 0.03,
       "percent_change": -23.08,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
+    },
+    {
+      "model_id": "minimax/minimax-m2.5",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.15,
+      "new_value": 0.12,
+      "percent_change": -20.0,
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
     },
     {
       "model_id": "openai/gpt-oss-120b",
@@ -53,7 +54,7 @@
       "old_value": 0.18,
       "new_value": 0.15,
       "percent_change": -16.67,
-      "detected_at": "2026-06-25T18:42:13.048387+00:00"
+      "detected_at": "2026-06-25T18:42:12.740356+00:00"
     }
   ],
   "summary": {

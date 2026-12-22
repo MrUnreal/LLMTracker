@@ -1,30 +1,7 @@
 {
-  "generated_at": "2026-01-07T00:09:33.885380+00:00",
+  "generated_at": "2026-01-07T18:04:24.559497+00:00",
+  "compared_to": "2026-01-06",
   "changes": [
-    {
-      "model_id": "llamagate/qwen3-8b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.04,
-        "output_per_million": 0.14
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/llama-3.1-8b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.03,
-        "output_per_million": 0.05
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
     {
       "model_id": "amazon.nova-2-multimodal-embeddings-v1:0",
       "change_type": "new_model",
@@ -35,7 +12,7 @@
         "output_per_million": 0.0
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     },
     {
       "model_id": "llamagate/codellama-7b",
@@ -47,43 +24,7 @@
         "output_per_million": 0.12
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/llama-3.2-3b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.04,
-        "output_per_million": 0.08
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/openthinker-7b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.08,
-        "output_per_million": 0.15
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/qwen2.5-coder-7b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.06,
-        "output_per_million": 0.12
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     },
     {
       "model_id": "llamagate/deepseek-coder-6.7b",
@@ -95,79 +36,7 @@
         "output_per_million": 0.12
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/nomic-embed-text",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.02,
-        "output_per_million": 0.0
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/deepseek-r1-8b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.1,
-        "output_per_million": 0.2
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/qwen3-vl-8b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.15,
-        "output_per_million": 0.55
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/llava-7b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.1,
-        "output_per_million": 0.2
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/qwen3-embedding-8b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.02,
-        "output_per_million": 0.0
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
-    },
-    {
-      "model_id": "llamagate/gemma3-4b",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 0.03,
-        "output_per_million": 0.08
-      },
-      "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     },
     {
       "model_id": "llamagate/deepseek-r1-7b-qwen",
@@ -179,7 +48,19 @@
         "output_per_million": 0.15
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/deepseek-r1-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.2
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     },
     {
       "model_id": "llamagate/dolphin3-8b",
@@ -191,7 +72,55 @@
         "output_per_million": 0.15
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/gemma3-4b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.03,
+        "output_per_million": 0.08
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/llama-3.1-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.03,
+        "output_per_million": 0.05
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/llama-3.2-3b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.04,
+        "output_per_million": 0.08
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/llava-7b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.2
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     },
     {
       "model_id": "llamagate/mistral-7b-v0.3",
@@ -203,7 +132,79 @@
         "output_per_million": 0.15
       },
       "percent_change": null,
-      "detected_at": "2026-01-07T00:09:33.883495+00:00"
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/nomic-embed-text",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.02,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/openthinker-7b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.08,
+        "output_per_million": 0.15
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/qwen2.5-coder-7b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.06,
+        "output_per_million": 0.12
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/qwen3-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.04,
+        "output_per_million": 0.14
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/qwen3-embedding-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.02,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
+    },
+    {
+      "model_id": "llamagate/qwen3-vl-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.15,
+        "output_per_million": 0.55
+      },
+      "percent_change": null,
+      "detected_at": "2026-01-07T18:04:24.559497+00:00"
     }
   ],
   "summary": {

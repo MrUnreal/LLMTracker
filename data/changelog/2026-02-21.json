@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-02-21T12:04:53.641830+00:00",
+  "generated_at": "2026-02-21T18:05:04.963161+00:00",
+  "compared_to": "2026-02-20",
   "changes": [
     {
       "model_id": "openrouter/minimax/minimax-m2.5",
@@ -11,7 +12,7 @@
         "output_per_million": 1.1
       },
       "percent_change": null,
-      "detected_at": "2026-02-21T12:04:53.639667+00:00"
+      "detected_at": "2026-02-21T18:05:04.963161+00:00"
     }
   ],
   "summary": {

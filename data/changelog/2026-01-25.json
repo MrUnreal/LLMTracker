@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-01-25T00:11:22.746060+00:00",
+  "generated_at": "2026-01-25T18:03:58.707781+00:00",
+  "compared_to": "2026-01-24",
   "changes": [
     {
       "model_id": "alpindale/goliath-120b",
@@ -8,7 +9,7 @@
       "old_value": 6.0,
       "new_value": 3.75,
       "percent_change": -37.5,
-      "detected_at": "2026-01-25T00:11:22.743258+00:00"
+      "detected_at": "2026-01-25T18:03:58.707781+00:00"
     },
     {
       "model_id": "alpindale/goliath-120b",
@@ -17,7 +18,7 @@
       "old_value": 8.0,
       "new_value": 7.5,
       "percent_change": -6.25,
-      "detected_at": "2026-01-25T00:11:22.743258+00:00"
+      "detected_at": "2026-01-25T18:03:58.707781+00:00"
     }
   ],
   "summary": {

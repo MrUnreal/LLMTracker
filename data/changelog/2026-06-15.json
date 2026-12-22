@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-06-15T19:17:11.362035+00:00",
+  "generated_at": "2026-06-15T19:17:11.054503+00:00",
+  "compared_to": "2026-06-14",
   "changes": [
-    {
-      "model_id": "openrouter/fusion",
-      "change_type": "context_change",
-      "field": "context_window",
-      "old_value": 128000,
-      "new_value": 1000000,
-      "percent_change": 681.25,
-      "detected_at": "2026-06-15T19:17:11.359380+00:00"
-    },
     {
       "model_id": "deepseek/deepseek-v4-flash",
       "change_type": "price_increase",
@@ -17,7 +9,7 @@
       "old_value": 0.09,
       "new_value": 0.098,
       "percent_change": 8.89,
-      "detected_at": "2026-06-15T19:17:11.359380+00:00"
+      "detected_at": "2026-06-15T19:17:11.054503+00:00"
     },
     {
       "model_id": "deepseek/deepseek-v4-flash",
@@ -26,7 +18,16 @@
       "old_value": 0.18,
       "new_value": 0.196,
       "percent_change": 8.89,
-      "detected_at": "2026-06-15T19:17:11.359380+00:00"
+      "detected_at": "2026-06-15T19:17:11.054503+00:00"
+    },
+    {
+      "model_id": "openrouter/fusion",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 128000,
+      "new_value": 1000000,
+      "percent_change": 681.25,
+      "detected_at": "2026-06-15T19:17:11.054503+00:00"
     }
   ],
   "summary": {

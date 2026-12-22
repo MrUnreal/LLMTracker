@@ -1,6 +1,37 @@
 {
-  "generated_at": "2026-02-03T18:16:34.147964+00:00",
+  "generated_at": "2026-02-03T18:16:33.851263+00:00",
+  "compared_to": "2026-02-02",
   "changes": [
+    {
+      "model_id": "moonshotai/kimi-k2.5",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 2.8,
+      "new_value": 2.5,
+      "percent_change": -10.71,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.5",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.5,
+      "new_value": 0.45,
+      "percent_change": -10.0,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
+    },
+    {
+      "model_id": "moonshot/kimi-k2.5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.6,
+        "output_per_million": 3.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
+    },
     {
       "model_id": "together_ai/moonshotai/Kimi-K2.5",
       "change_type": "new_model",
@@ -11,7 +42,7 @@
         "output_per_million": 2.8
       },
       "percent_change": null,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
     },
     {
       "model_id": "together_ai/zai-org/GLM-4.7",
@@ -23,19 +54,7 @@
         "output_per_million": 2.0
       },
       "percent_change": null,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
-    },
-    {
-      "model_id": "qwen/qwen-2.5-vl-7b-instruct:free",
-      "change_type": "removed_model",
-      "field": "model",
-      "old_value": {
-        "input_per_million": 0.0,
-        "output_per_million": 0.0
-      },
-      "new_value": null,
-      "percent_change": null,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
     },
     {
       "model_id": "meta-llama/llama-3.1-405b-instruct:free",
@@ -47,25 +66,19 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
     },
     {
-      "model_id": "moonshotai/kimi-k2.5",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.5,
-      "new_value": 0.45,
-      "percent_change": -10.0,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
-    },
-    {
-      "model_id": "moonshotai/kimi-k2.5",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 2.8,
-      "new_value": 2.5,
-      "percent_change": -10.71,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
+      "model_id": "qwen/qwen-2.5-vl-7b-instruct:free",
+      "change_type": "removed_model",
+      "field": "model",
+      "old_value": {
+        "input_per_million": 0.0,
+        "output_per_million": 0.0
+      },
+      "new_value": null,
+      "percent_change": null,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
     },
     {
       "model_id": "meta-llama/llama-3.3-70b-instruct:free",
@@ -74,14 +87,32 @@
       "old_value": 131072,
       "new_value": 128000,
       "percent_change": -2.34,
-      "detected_at": "2026-02-03T18:16:34.145853+00:00"
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
+    },
+    {
+      "model_id": "openrouter/free",
+      "change_type": "pricing_change",
+      "field": "input_per_million",
+      "old_value": null,
+      "new_value": 0.0,
+      "percent_change": null,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
+    },
+    {
+      "model_id": "openrouter/free",
+      "change_type": "pricing_change",
+      "field": "output_per_million",
+      "old_value": null,
+      "new_value": 0.0,
+      "percent_change": null,
+      "detected_at": "2026-02-03T18:16:33.851263+00:00"
     }
   ],
   "summary": {
     "price_increases": 0,
     "price_decreases": 2,
-    "new_models": 2,
+    "new_models": 3,
     "removed_models": 2,
-    "other_changes": 1
+    "other_changes": 3
   }
 }

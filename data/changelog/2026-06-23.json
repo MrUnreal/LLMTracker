@@ -1,6 +1,88 @@
 {
-  "generated_at": "2026-06-23T18:38:52.366046+00:00",
+  "generated_at": "2026-06-23T18:38:52.039118+00:00",
+  "compared_to": "2026-06-22",
   "changes": [
+    {
+      "model_id": "nex-agi/nex-n2-pro",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 2.5,
+      "new_value": 1.0,
+      "percent_change": -60.0,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "nex-agi/nex-n2-pro",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.5,
+      "new_value": 0.25,
+      "percent_change": -50.0,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "thedrummer/rocinante-12b",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.17,
+      "new_value": 0.25,
+      "percent_change": 47.06,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "thedrummer/rocinante-12b",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.43,
+      "new_value": 0.5,
+      "percent_change": 16.28,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.7-code",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.612,
+      "new_value": 0.68,
+      "percent_change": 11.11,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "moonshotai/kimi-k2.7-code",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 3.069,
+      "new_value": 3.41,
+      "percent_change": 11.11,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "microsoft/phi-4",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.065,
+      "new_value": 0.07,
+      "percent_change": 7.69,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "minimax/minimax-m2.7",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.25,
+      "new_value": 0.24,
+      "percent_change": -4.0,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
+    {
+      "model_id": "minimax/minimax-m2.7",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 1.0,
+      "new_value": 0.96,
+      "percent_change": -4.0,
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
+    },
     {
       "model_id": "essentialai/rnj-1-instruct",
       "change_type": "removed_model",
@@ -11,7 +93,7 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
     },
     {
       "model_id": "prime-intellect/intellect-3",
@@ -23,57 +105,12 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
-    },
-    {
-      "model_id": "thedrummer/rocinante-12b",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.17,
-      "new_value": 0.25,
-      "percent_change": 47.06,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
-    },
-    {
-      "model_id": "thedrummer/rocinante-12b",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.43,
-      "new_value": 0.5,
-      "percent_change": 16.28,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
-    },
-    {
-      "model_id": "minimax/minimax-m2.7",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.25,
-      "new_value": 0.24,
-      "percent_change": -4.0,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
-    },
-    {
-      "model_id": "minimax/minimax-m2.7",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 1.0,
-      "new_value": 0.96,
-      "percent_change": -4.0,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
-    },
-    {
-      "model_id": "microsoft/phi-4",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.065,
-      "new_value": 0.07,
-      "percent_change": 7.69,
-      "detected_at": "2026-06-23T18:38:52.361797+00:00"
+      "detected_at": "2026-06-23T18:38:52.039118+00:00"
     }
   ],
   "summary": {
-    "price_increases": 3,
-    "price_decreases": 2,
+    "price_increases": 5,
+    "price_decreases": 4,
     "new_models": 0,
     "removed_models": 2,
     "other_changes": 0

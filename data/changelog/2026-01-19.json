@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-01-19T18:04:11.109887+00:00",
+  "generated_at": "2026-01-19T18:04:10.850573+00:00",
+  "compared_to": "2026-01-18",
   "changes": [
     {
       "model_id": "z-ai/glm-4.7-flash",
@@ -11,7 +12,7 @@
         "output_per_million": 0.4
       },
       "percent_change": null,
-      "detected_at": "2026-01-19T18:04:11.107406+00:00"
+      "detected_at": "2026-01-19T18:04:10.850573+00:00"
     }
   ],
   "summary": {

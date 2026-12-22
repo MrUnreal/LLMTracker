@@ -1,14 +1,15 @@
 {
-  "generated_at": "2026-10-25T20:11:02.104567+00:00",
+  "generated_at": "2026-10-25T20:11:01.725294+00:00",
+  "compared_to": "2026-10-24",
   "changes": [
     {
-      "model_id": "qwen/qwen3.6-27b",
+      "model_id": "~moonshotai/kimi-latest",
       "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.25,
-      "new_value": 0.32,
-      "percent_change": 28.0,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "field": "output_per_million",
+      "old_value": 8.94,
+      "new_value": 16.0,
+      "percent_change": 78.97,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     },
     {
       "model_id": "qwen/qwen3.6-27b",
@@ -17,68 +18,365 @@
       "old_value": 2.0,
       "new_value": 3.2,
       "percent_change": 60.0,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     },
     {
-      "model_id": "tencent/hy3",
-      "change_type": "price_decrease",
+      "model_id": "qwen/qwen3.6-27b",
+      "change_type": "price_increase",
       "field": "input_per_million",
-      "old_value": 0.132,
-      "new_value": 0.0825,
-      "percent_change": -37.5,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "old_value": 0.25,
+      "new_value": 0.32,
+      "percent_change": 28.0,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     },
     {
-      "model_id": "tencent/hy3",
+      "model_id": "z-ai/glm-5.3",
       "change_type": "price_decrease",
       "field": "output_per_million",
-      "old_value": 0.528,
-      "new_value": 0.33,
-      "percent_change": -37.5,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "old_value": 1.61,
+      "new_value": 1.4,
+      "percent_change": -13.04,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     },
     {
-      "model_id": "tencent/hy4-preview",
+      "model_id": "z-ai/glm-5.3",
       "change_type": "price_decrease",
       "field": "input_per_million",
-      "old_value": 0.834,
-      "new_value": 0.7506,
-      "percent_change": -10.0,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
-    },
-    {
-      "model_id": "tencent/hy4-preview",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 2.501,
-      "new_value": 2.2509,
-      "percent_change": -10.0,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
-    },
-    {
-      "model_id": "~moonshotai/kimi-latest",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.2147,
-      "new_value": 0.214,
-      "percent_change": -0.33,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "old_value": 0.0908,
+      "new_value": 0.079,
+      "percent_change": -13.0,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     },
     {
       "model_id": "~moonshotai/kimi-latest",
       "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.19,
+      "new_value": 0.214,
+      "percent_change": 12.63,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-latest",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.0703,
+      "percent_change": -6.27,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-latest",
+      "change_type": "price_increase",
       "field": "output_per_million",
-      "old_value": 8.1113,
-      "new_value": 16.0,
-      "percent_change": 97.26,
-      "detected_at": "2026-10-25T20:11:02.098967+00:00"
+      "old_value": 4.295,
+      "new_value": 4.3843,
+      "percent_change": 2.08,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.0509,
+      "new_value": 0.05,
+      "percent_change": -1.77,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.335,
+      "new_value": 0.33,
+      "percent_change": -1.49,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-flash-latest",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.0507,
+      "new_value": 0.0513,
+      "percent_change": 1.18,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "~z-ai/glm-flash-latest",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.0702,
+      "new_value": 0.0701,
+      "percent_change": -0.14,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-fable-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 10.0,
+        "output_per_million": 50.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-fable-5-1",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 10.0,
+        "output_per_million": 50.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-haiku-4-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.0,
+        "output_per_million": 5.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-haiku-5-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-4-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-4-6",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-4-7",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-4-8",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 5.0,
+        "output_per_million": 25.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-opus-5-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 4.0,
+        "output_per_million": 20.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-sonnet-4-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-sonnet-4-6",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-sonnet-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "bedrock/claude_platform/claude-sonnet-5-5",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 2.0,
+        "output_per_million": 10.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "cerebras/llama-3.1-70b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.6,
+        "output_per_million": 0.6
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "cerebras/llama-3.1-8b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.1
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "liquid/lfm-2.5-2.6b",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.35,
+        "output_per_million": 0.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "mistral/zai-glm-5-3-flash",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.15,
+        "output_per_million": 0.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "amazon.nova-2-5-sonic",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 0,
+      "new_value": 256000,
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "amazon.nova-2-sonic-v1:0",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 0,
+      "new_value": 1000000,
+      "percent_change": null,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "azure/gpt-chat-latest",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 272000,
+      "new_value": 128000,
+      "percent_change": -52.94,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "azure/us/gpt-chat-latest",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 272000,
+      "new_value": 128000,
+      "percent_change": -52.94,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
+    },
+    {
+      "model_id": "azure_ai/gpt-chat-latest",
+      "change_type": "context_change",
+      "field": "context_window",
+      "old_value": 272000,
+      "new_value": 128000,
+      "percent_change": -52.94,
+      "detected_at": "2026-10-25T20:11:01.725294+00:00"
     }
   ],
   "summary": {
-    "price_increases": 3,
-    "price_decreases": 5,
-    "new_models": 0,
+    "price_increases": 6,
+    "price_decreases": 6,
+    "new_models": 18,
     "removed_models": 0,
-    "other_changes": 0
+    "other_changes": 5
   }
 }

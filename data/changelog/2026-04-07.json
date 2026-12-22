@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-04-07T18:17:41.940533+00:00",
+  "generated_at": "2026-04-07T18:17:41.651394+00:00",
+  "compared_to": "2026-04-06",
   "changes": [
     {
       "model_id": "bedrock/us-gov-east-1/anthropic.claude-sonnet-4-5-20250929-v1:0",
@@ -11,7 +12,7 @@
         "output_per_million": 16.5
       },
       "percent_change": null,
-      "detected_at": "2026-04-07T18:17:41.938368+00:00"
+      "detected_at": "2026-04-07T18:17:41.651394+00:00"
     },
     {
       "model_id": "bedrock/us-gov-west-1/anthropic.claude-sonnet-4-5-20250929-v1:0",
@@ -23,19 +24,7 @@
         "output_per_million": 16.5
       },
       "percent_change": null,
-      "detected_at": "2026-04-07T18:17:41.938368+00:00"
-    },
-    {
-      "model_id": "z-ai/glm-5.1",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 1.0,
-        "output_per_million": 3.2
-      },
-      "percent_change": null,
-      "detected_at": "2026-04-07T18:17:41.938368+00:00"
+      "detected_at": "2026-04-07T18:17:41.651394+00:00"
     },
     {
       "model_id": "us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0",
@@ -47,7 +36,19 @@
         "output_per_million": 16.5
       },
       "percent_change": null,
-      "detected_at": "2026-04-07T18:17:41.938368+00:00"
+      "detected_at": "2026-04-07T18:17:41.651394+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.1",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.0,
+        "output_per_million": 3.2
+      },
+      "percent_change": null,
+      "detected_at": "2026-04-07T18:17:41.651394+00:00"
     }
   ],
   "summary": {

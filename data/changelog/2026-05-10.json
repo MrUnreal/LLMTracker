@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-05-10T00:27:15.968405+00:00",
+  "generated_at": "2026-05-10T18:17:43.719127+00:00",
+  "compared_to": "2026-05-09",
   "changes": [
     {
       "model_id": "openrouter/qwen/qwen3.6-plus",
@@ -11,7 +12,7 @@
         "output_per_million": 1.95
       },
       "percent_change": null,
-      "detected_at": "2026-05-10T00:27:15.965036+00:00"
+      "detected_at": "2026-05-10T18:17:43.719127+00:00"
     }
   ],
   "summary": {

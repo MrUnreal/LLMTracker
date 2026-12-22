@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-01-26T18:04:52.240736+00:00",
+  "generated_at": "2026-01-26T18:04:52.010775+00:00",
+  "compared_to": "2026-01-25",
   "changes": [
     {
       "model_id": "xiaomi/mimo-v2-flash:free",
@@ -11,7 +12,7 @@
       },
       "new_value": null,
       "percent_change": null,
-      "detected_at": "2026-01-26T18:04:52.239021+00:00"
+      "detected_at": "2026-01-26T18:04:52.010775+00:00"
     }
   ],
   "summary": {

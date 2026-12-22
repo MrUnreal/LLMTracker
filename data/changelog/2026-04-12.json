@@ -1,15 +1,7 @@
 {
-  "generated_at": "2026-04-12T12:09:39.189741+00:00",
+  "generated_at": "2026-04-12T18:11:07.891878+00:00",
+  "compared_to": "2026-04-11",
   "changes": [
-    {
-      "model_id": "deepseek/deepseek-r1-0528",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.45,
-      "new_value": 0.5,
-      "percent_change": 11.11,
-      "detected_at": "2026-04-12T12:09:39.187400+00:00"
-    },
     {
       "model_id": "qwen/qwen3-coder-next",
       "change_type": "price_increase",
@@ -17,7 +9,16 @@
       "old_value": 0.12,
       "new_value": 0.15,
       "percent_change": 25.0,
-      "detected_at": "2026-04-12T12:09:39.187400+00:00"
+      "detected_at": "2026-04-12T18:11:07.891878+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-r1-0528",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.45,
+      "new_value": 0.5,
+      "percent_change": 11.11,
+      "detected_at": "2026-04-12T18:11:07.891878+00:00"
     },
     {
       "model_id": "qwen/qwen3-coder-next",
@@ -26,7 +27,7 @@
       "old_value": 0.75,
       "new_value": 0.8,
       "percent_change": 6.67,
-      "detected_at": "2026-04-12T12:09:39.187400+00:00"
+      "detected_at": "2026-04-12T18:11:07.891878+00:00"
     }
   ],
   "summary": {
