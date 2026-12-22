@@ -13,6 +13,7 @@ Output:
 """
 
 import json
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -24,18 +25,46 @@ PROJECT_ROOT = Path(__file__).parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 CURRENT_DIR = DATA_DIR / "current"
 
+# Model names that give away the type when the source does not
+IMAGE_NAME_PATTERNS = (
+    "stable-diffusion", "sdxl", "flux", "dall-e", "midjourney",
+    "playground-v2", "ssd-1b", "japanese-stable"
+)
+
+# "code" as a word of the model name (kimi-k2.7-code, code-llama, coding-glm),
+# or a known code model family. Not "decoder", "barcode" or "encoder".
+CODE_NAME_PATTERN = re.compile(
+    r"(?<![a-z])(code|coder|coding|codex|codestral|codellama|codegemma|starcoder|stablecode)(?![a-z])"
+)
+
+# LiteLLM long-context prices, e.g. input_cost_per_token_above_200k_tokens
+LITELLM_TIER_PATTERN = re.compile(r"(input_cost_per_token|output_cost_per_token|cache_read_input_token_cost)_above_(\d+)k_tokens")
+
+
+class PriceTier(BaseModel):
+    """Prices that apply to a whole request once its prompt is this long."""
+    above_tokens: int
+    input_per_million: float
+    output_per_million: float
+    cache_read_per_million: Optional[float] = None
+
 
 class PricingInfo(BaseModel):
     """Pricing information for a model."""
-    input_per_million: float = Field(description="Cost per million input tokens in USD")
-    output_per_million: float = Field(description="Cost per million output tokens in USD")
+    input_per_million: Optional[float] = Field(description="Cost per million input tokens in USD, null if variable")
+    output_per_million: Optional[float] = Field(description="Cost per million output tokens in USD, null if variable")
+    cache_read_per_million: Optional[float] = Field(default=None, description="Null if unknown")
+    cache_write_per_million: Optional[float] = Field(default=None, description="Null if unknown")
+    tiered: bool = Field(default=False, description="True if long prompts cost more")
+    tiers: list[PriceTier] = Field(default_factory=list, description="Long-prompt prices, shortest prompt first")
+    time_varying: bool = Field(default=False, description="True if the price depends on the time of day; the peak price is listed")
     currency: str = Field(default="USD")
 
 
 class SourceInfo(BaseModel):
     """Price information from a specific source."""
-    price_input: float = Field(description="Input price per million tokens")
-    price_output: float = Field(description="Output price per million tokens")
+    price_input: Optional[float] = Field(description="Input price per million tokens")
+    price_output: Optional[float] = Field(description="Output price per million tokens")
     last_updated: str = Field(description="ISO timestamp of when this was fetched")
 
 
@@ -45,6 +74,7 @@ class ModelInfo(BaseModel):
     model_id: str = Field(description="Model identifier")
     display_name: str = Field(description="Human-readable model name")
     pricing: PricingInfo
+    price_status: str = Field(default="priced", description="priced, free or variable")
     context_window: int = Field(default=0, description="Maximum context window size")
     max_output_tokens: int = Field(default=0, description="Maximum output tokens")
     model_type: str = Field(default="chat", description="Model type: chat, image_generation, embedding, audio, etc.")
@@ -98,8 +128,13 @@ def load_json(filepath: Path) -> dict[str, Any]:
 
 def save_json(filepath: Path, data: Any) -> None:
     """Save data to a JSON file with pretty formatting."""
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    tmp_path = filepath.with_name(filepath.name + ".tmp")
+    try:
+        with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+        tmp_path.replace(filepath)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     print(f"✓ Saved: {filepath}")
 
 
@@ -147,7 +182,6 @@ def create_display_name(model_id: str) -> str:
     name = model_id.split("/")[-1] if "/" in model_id else model_id
     
     # Remove date suffixes
-    import re
     name = re.sub(r"-\d{8}$", "", name)
     name = re.sub(r":\d{8}$", "", name)
     
@@ -168,44 +202,125 @@ def create_display_name(model_id: str) -> str:
     return " ".join(result)
 
 
-def categorize_model(model_id: str, context_window: int, input_price: float) -> str:
+def to_per_million(cost_per_token: Any) -> Optional[float]:
     """
-    Categorize a model based on its characteristics.
+    Convert a per-token cost to USD per million tokens.
+    
+    Returns None for a missing cost and for negative ones: OpenRouter uses -1
+    for models whose price depends on where the request is routed.
+    """
+    if cost_per_token is None or cost_per_token == "":
+        return None
+    cost = float(cost_per_token)
+    if cost < 0:
+        return None
+    return round(cost * 1_000_000, 6)
+
+
+def get_price_status(input_price: Optional[float], output_price: Optional[float]) -> str:
+    """Classify a price pair as priced, free or variable."""
+    if input_price is None or output_price is None:
+        return "variable"
+    if input_price == 0 and output_price == 0:
+        return "free"
+    return "priced"
+
+
+def categorize_model(
+    model_id: str,
+    model_type: str,
+    input_price: Optional[float],
+    output_price: Optional[float]
+) -> str:
+    """
+    Categorize a model by its purpose, or else by its price.
     
     Categories:
-    - flagship: High-end, most capable models
-    - standard: Good balance of capability and cost
-    - budget: Cost-effective models
-    - code: Specialized for code generation
     - embedding: Embedding models
+    - code: Specialized for code generation
+    - flagship / standard / budget: tiers of the blended price per million
+      tokens (3 parts input, 1 part output). Variable prices are "standard".
     """
     model_lower = model_id.lower()
     
     # Check for embedding models
-    if "embed" in model_lower:
+    if model_type == "embedding" or "embed" in model_lower:
         return "embedding"
     
-    # Check for code-specialized models
-    if any(x in model_lower for x in ["codestral", "code-", "coder", "starcoder", "codellama"]):
+    # Check for code-specialized models. Only the last part of the ID is the
+    # model name: "opencode_go/glm-5" is not a code model.
+    if CODE_NAME_PATTERN.search(model_lower.split("/")[-1]):
         return "code"
     
-    # Check for flagship models
-    flagship_patterns = [
-        "gpt-4o", "gpt-4-turbo", "gpt-4-32k",
-        "claude-3-opus", "claude-3.5-sonnet", "claude-4",
-        "gemini-1.5-pro", "gemini-ultra",
-        "o1-preview", "o1-pro"
-    ]
-    if any(pattern in model_lower for pattern in flagship_patterns):
-        return "flagship"
-    
     # Categorize by price
-    if input_price > 5.0:
+    if input_price is None or output_price is None:
+        return "standard"
+    
+    blended_price = (3 * input_price + output_price) / 4
+    if blended_price > 5.0:
         return "flagship"
-    elif input_price > 0.5:
+    elif blended_price > 0.75:
         return "standard"
     else:
         return "budget"
+
+
+def build_tiers(
+    input_price: Optional[float],
+    output_price: Optional[float],
+    cache_read: Optional[float],
+    steps: dict[int, dict[str, Any]]
+) -> list[PriceTier]:
+    """
+    Build the long-prompt prices that are higher than the base price.
+    
+    Args:
+        input_price: Base input price per million tokens, None if variable
+        output_price: Base output price per million tokens
+        cache_read: Base cached-input price per million tokens
+        steps: Raw per-token prices ("input", "output", "cache_read") by prompt length
+    """
+    if input_price is None or output_price is None:
+        return []
+    
+    tiers = []
+    for above, raw in sorted(steps.items()):
+        tier_input, tier_output, tier_cache = (to_per_million(raw.get(k)) for k in ("input", "output", "cache_read"))
+        tier = PriceTier(
+            above_tokens=above,
+            input_per_million=input_price if tier_input is None else tier_input,
+            output_per_million=output_price if tier_output is None else tier_output,
+            cache_read_per_million=cache_read if tier_cache is None else tier_cache
+        )
+        if tier.input_per_million > input_price or tier.output_per_million > output_price:
+            tiers.append(tier)
+    return tiers
+
+
+def use_peak_price(pricing: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """
+    Replace a time-of-day price by the highest price of its schedule.
+    
+    OpenRouter lists whichever price applies right now. Tracking that would
+    report a price change every time the clock enters another time window.
+    
+    Returns:
+        The pricing with peak prices, and whether the price depends on time
+    """
+    windows = [
+        override for override in pricing.get("overrides") or []
+        if "min_prompt_tokens" not in override
+        and any(key.startswith("utc_") for key in override)
+    ]
+    if not windows:
+        return pricing, False
+    
+    peak = dict(pricing)
+    for field in ("prompt", "completion", "input_cache_read", "input_cache_write"):
+        prices = [p[field] for p in [pricing, *windows] if p.get(field) is not None]
+        if prices and not any(float(price) < 0 for price in prices):
+            peak[field] = max(prices, key=float)
+    return peak, True
 
 
 def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str, ModelInfo]:
@@ -242,13 +357,25 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
                 continue
             
             # Parse pricing (OpenRouter uses cost per token as string)
-            pricing_data = item.get("pricing", {})
-            prompt_cost = float(pricing_data.get("prompt", 0) or 0)
-            completion_cost = float(pricing_data.get("completion", 0) or 0)
+            pricing_data, time_varying = use_peak_price(item.get("pricing") or {})
+            input_per_million = to_per_million(pricing_data.get("prompt") or 0)
+            output_per_million = to_per_million(pricing_data.get("completion") or 0)
             
-            # Convert from per-token to per-million
-            input_per_million = prompt_cost * 1_000_000
-            output_per_million = completion_cost * 1_000_000
+            # -1 on either side means the whole price is variable
+            if input_per_million is None or output_per_million is None:
+                input_per_million = output_per_million = None
+            
+            # Overrides also describe time-of-day prices, which have no
+            # min_prompt_tokens and are not a long-prompt tier
+            tiers = build_tiers(
+                input_per_million, output_per_million, to_per_million(pricing_data.get("input_cache_read")),
+                {
+                    int(o["min_prompt_tokens"]): {
+                        "input": o.get("prompt"), "output": o.get("completion"), "cache_read": o.get("input_cache_read")
+                    }
+                    for o in pricing_data.get("overrides") or [] if o.get("min_prompt_tokens")
+                }
+            )
             
             # Get context and output limits
             context_window = int(item.get("context_length", 0) or 0)
@@ -257,24 +384,19 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
             
             # Determine capabilities
             architecture = item.get("architecture", {}) or {}
-            modality = architecture.get("modality", "")
-            output_modalities = architecture.get("output_modalities", [])
+            output_modalities = architecture.get("output_modalities") or []
+            input_modalities = architecture.get("input_modalities") or []
+            supported_parameters = item.get("supported_parameters") or []
             
             # Determine model type from modality and name patterns
             model_name_lower = model_id.lower()
             
-            # Known image model patterns
-            image_patterns = [
-                "stable-diffusion", "sdxl", "flux", "dall-e", "midjourney",
-                "playground-v2", "ssd-1b", "japanese-stable"
-            ]
-            
-            if "image" in (output_modalities or []):
+            if "image" in output_modalities:
                 model_type = "image_generation"
-            elif any(p in model_name_lower for p in image_patterns):
-                model_type = "image"  # Detected by name pattern
-            elif modality and "text" in modality.lower():
-                model_type = "chat"
+            elif any(p in model_name_lower for p in IMAGE_NAME_PATTERNS):
+                model_type = "image_generation"
+            elif "embed" in model_name_lower:
+                model_type = "embedding"
             else:
                 model_type = "chat"  # Default for OpenRouter
             
@@ -285,21 +407,27 @@ def normalize_openrouter(raw_data: dict[str, Any], fetched_at: str) -> dict[str,
                 model_id=model_id,
                 display_name=item.get("name", create_display_name(model_id)),
                 pricing=PricingInfo(
-                    input_per_million=round(input_per_million, 4),
-                    output_per_million=round(output_per_million, 4),
+                    input_per_million=input_per_million,
+                    output_per_million=output_per_million,
+                    cache_read_per_million=to_per_million(pricing_data.get("input_cache_read")),
+                    cache_write_per_million=to_per_million(pricing_data.get("input_cache_write")),
+                    tiered=bool(tiers),
+                    tiers=tiers,
+                    time_varying=time_varying,
                     currency="USD"
                 ),
+                price_status=get_price_status(input_per_million, output_per_million),
                 context_window=context_window,
                 max_output_tokens=max_output,
                 model_type=model_type,
-                supports_vision="image" in modality.lower() if modality else False,
-                supports_function_calling=True,  # Most models on OpenRouter support this
+                supports_vision="image" in input_modalities,
+                supports_function_calling="tools" in supported_parameters,
                 supports_streaming=True,
-                category=categorize_model(model_id, context_window, input_per_million),
+                category=categorize_model(model_id, model_type, input_per_million, output_per_million),
                 sources={
                     "openrouter": SourceInfo(
-                        price_input=round(input_per_million, 4),
-                        price_output=round(output_per_million, 4),
+                        price_input=input_per_million,
+                        price_output=output_per_million,
                         last_updated=fetched_at
                     )
                 }
@@ -351,20 +479,30 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
                 continue
             
             # Get pricing (LiteLLM uses cost per token)
-            input_cost = float(model_data.get("input_cost_per_token", 0) or 0)
-            output_cost = float(model_data.get("output_cost_per_token", 0) or 0)
-            
-            # Convert to per-million
-            input_per_million = input_cost * 1_000_000
-            output_per_million = output_cost * 1_000_000
+            input_per_million = to_per_million(model_data.get("input_cost_per_token") or 0)
+            output_per_million = to_per_million(model_data.get("output_cost_per_token") or 0)
+            if input_per_million is None or output_per_million is None:
+                input_per_million = output_per_million = None
             
             # Skip models with no pricing data
             if input_per_million == 0 and output_per_million == 0:
                 continue
             
+            # Is any long-prompt price higher than its base price?
+            steps: dict[int, dict[str, Any]] = {}
+            for key, value in model_data.items():
+                match = LITELLM_TIER_PATTERN.fullmatch(key)
+                if match:
+                    name = {"input_cost_per_token": "input", "output_cost_per_token": "output"}.get(match.group(1), "cache_read")
+                    steps.setdefault(int(match.group(2)) * 1000, {})[name] = value
+            tiers = build_tiers(
+                input_per_million, output_per_million,
+                to_per_million(model_data.get("cache_read_input_token_cost")), steps
+            )
+            
             # Get context limits
             max_input = int(model_data.get("max_input_tokens", 0) or 0)
-            max_output = int(model_data.get("max_tokens", 0) or model_data.get("max_output_tokens", 0) or 0)
+            max_output = int(model_data.get("max_output_tokens") or model_data.get("max_tokens") or 0)
             
             # LiteLLM uses litellm_provider or we extract from key
             provider = model_data.get("litellm_provider", "") or extract_provider(model_key)
@@ -372,12 +510,7 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
             # Known model name patterns (override incorrect mode classifications)
             model_name_lower = model_key.lower()
             
-            # Image model patterns
-            image_patterns = [
-                "stable-diffusion", "sdxl", "flux", "dall-e", "midjourney",
-                "playground-v2", "ssd-1b", "japanese-stable"
-            ]
-            is_image_by_name = any(p in model_name_lower for p in image_patterns)
+            is_image_by_name = any(p in model_name_lower for p in IMAGE_NAME_PATTERNS)
             
             # Embedding model patterns
             embedding_patterns = ["embedding", "embed"]
@@ -388,13 +521,13 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
             
             # Override with name-based detection
             if is_image_by_name:
-                model_type = "image"
+                model_type = "image_generation"
             elif is_embedding_by_name:
                 model_type = "embedding"
             elif mode in ("chat", "completion", "responses"):
                 model_type = "chat"
             elif mode in ("image_generation", "image_edit"):
-                model_type = "image"
+                model_type = "image_generation"
             elif mode == "embedding":
                 model_type = "embedding"
             elif mode in ("audio_transcription", "audio_speech"):
@@ -415,21 +548,26 @@ def normalize_litellm(raw_data: dict[str, Any], fetched_at: str) -> dict[str, Mo
                 model_id=model_key,
                 display_name=create_display_name(model_key),
                 pricing=PricingInfo(
-                    input_per_million=round(input_per_million, 4),
-                    output_per_million=round(output_per_million, 4),
+                    input_per_million=input_per_million,
+                    output_per_million=output_per_million,
+                    cache_read_per_million=to_per_million(model_data.get("cache_read_input_token_cost")),
+                    cache_write_per_million=to_per_million(model_data.get("cache_creation_input_token_cost")),
+                    tiered=bool(tiers),
+                    tiers=tiers,
                     currency="USD"
                 ),
+                price_status=get_price_status(input_per_million, output_per_million),
                 context_window=max_input,
                 max_output_tokens=max_output,
                 model_type=model_type,
                 supports_vision=supports_vision,
                 supports_function_calling=supports_fc,
                 supports_streaming=True,
-                category=categorize_model(model_key, max_input, input_per_million),
+                category=categorize_model(model_key, model_type, input_per_million, output_per_million),
                 sources={
                     "litellm": SourceInfo(
-                        price_input=round(input_per_million, 4),
-                        price_output=round(output_per_million, 4),
+                        price_input=input_per_million,
+                        price_output=output_per_million,
                         last_updated=fetched_at
                     )
                 }
@@ -475,6 +613,14 @@ def merge_sources(
             # Model exists in OpenRouter - add LiteLLM as additional source
             existing = merged[model_id]
             existing.sources["litellm"] = litellm_model.sources.get("litellm")
+            
+            # Fill unknown cache prices, but only if both sources describe the same offer
+            pricing, other = existing.pricing, litellm_model.pricing
+            if pricing.input_per_million == other.input_per_million:
+                if pricing.cache_read_per_million is None:
+                    pricing.cache_read_per_million = other.cache_read_per_million
+                if pricing.cache_write_per_million is None:
+                    pricing.cache_write_per_million = other.cache_write_per_million
         else:
             # New model from LiteLLM
             merged[model_id] = litellm_model

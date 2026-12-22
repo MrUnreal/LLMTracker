@@ -5,20 +5,24 @@ Purpose: Compare current prices to previous snapshot and generate changelog.
 
 Input:
 - data/current/prices.json (new)
-- data/history/YYYY/MM/DD.json (previous, find most recent)
+- data/history/YYYY/MM/DD.json (previous snapshots, one per day)
 
 Output:
-- data/changelog/latest.json
-- data/changelog/YYYY-MM-DD.json
+- data/changelog/latest.json: what this run changed since the previous run,
+  used for alerts, written only when there are changes
+- data/changelog/YYYY-MM-DD.json: net changes of the whole day, against the
+  most recent snapshot of an earlier day
 - Copies current prices to data/history/YYYY/MM/DD.json
+- has_changes=true/false in the file named by $GITHUB_OUTPUT, if set
 
-Returns: True if changes detected, False otherwise
+Exits nonzero only on failure, whether or not there are changes.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Optional
 from pydantic import BaseModel, Field
 from enum import Enum
@@ -31,6 +35,12 @@ CURRENT_DIR = DATA_DIR / "current"
 HISTORY_DIR = DATA_DIR / "history"
 CHANGELOG_DIR = DATA_DIR / "changelog"
 
+# Changes whose alert failed are kept for another attempt for this long
+ALERT_RETRY_WINDOW = timedelta(hours=48)
+
+# Snapshots from before price_status existed hold prices rounded to 4 decimals
+LEGACY_ROUNDING_ERROR = 0.00005 + 1e-9
+
 
 class ChangeType(str, Enum):
     """Types of changes that can be detected."""
@@ -38,6 +48,7 @@ class ChangeType(str, Enum):
     PRICE_DECREASE = "price_decrease"
     NEW_MODEL = "new_model"
     REMOVED_MODEL = "removed_model"
+    PRICING_CHANGE = "pricing_change"  # to or from a variable or time-of-day price
     CONTEXT_CHANGE = "context_change"
     CAPABILITY_CHANGE = "capability_change"
 
@@ -65,6 +76,7 @@ class ChangelogSummary(BaseModel):
 class Changelog(BaseModel):
     """Complete changelog for a price update."""
     generated_at: str
+    compared_to: Optional[str] = None
     changes: list[Change]
     summary: ChangelogSummary
 
@@ -78,191 +90,207 @@ def load_json(filepath: Path) -> dict[str, Any]:
         return json.load(f)
 
 
-def save_json(filepath: Path, data: Any) -> None:
-    """Save data to a JSON file with pretty formatting."""
+def save_json(filepath: Path, data: Any, compact: bool = False) -> None:
+    """Save data to a JSON file atomically, indented unless compact."""
     filepath.parent.mkdir(parents=True, exist_ok=True)
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    style = {"separators": (",", ":")} if compact else {"indent": 2}
+    tmp_path = filepath.with_name(filepath.name + ".tmp")
+    try:
+        with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, **style)
+        tmp_path.replace(filepath)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     print(f"✓ Saved: {filepath}")
 
 
-def find_previous_snapshot() -> Optional[Path]:
-    """
-    Find most recent file in data/history/.
-    
-    Traverses the history directory structure (YYYY/MM/DD.json) to find
-    the most recent snapshot file.
-    
-    Returns:
-        Path to most recent snapshot, or None if no history exists
-    """
-    if not HISTORY_DIR.exists():
-        print("⚠ No history directory found - this appears to be the first run")
-        return None
-    
-    # Find all JSON files in history
-    json_files = list(HISTORY_DIR.rglob("*.json"))
-    
-    if not json_files:
-        print("⚠ No history files found - this appears to be the first run")
-        return None
-    
-    # Sort by path (which is date-based) and get most recent
-    # Path format: YYYY/MM/DD.json
-    json_files.sort(reverse=True)
-    
-    most_recent = json_files[0]
-    print(f"✓ Found previous snapshot: {most_recent}")
-    
-    return most_recent
+def list_snapshots() -> list[tuple[date, Path]]:
+    """List the data/history/YYYY/MM/DD.json snapshots, oldest first."""
+    snapshots = []
+    for path in HISTORY_DIR.glob("*/*/*.json"):
+        year, month, day = path.with_suffix("").parts[-3:]
+        try:
+            snapshots.append((date(int(year), int(month), int(day)), path))
+        except ValueError:
+            print(f"⚠ Ignoring unexpected history file: {path}")
+    return sorted(snapshots)
 
 
-def calculate_percent_change(old_value: float, new_value: float) -> float:
+def calculate_percent_change(old_value: Optional[float], new_value: Optional[float]) -> Optional[float]:
     """
     Calculate percent change between two values.
     
-    Args:
-        old_value: Previous value
-        new_value: Current value
-        
     Returns:
-        Percent change (positive = increase, negative = decrease)
+        Percent change (positive = increase, negative = decrease), or None
+        when it is undefined because the old value is 0 or a side is unknown
     """
-    if old_value == 0:
-        if new_value == 0:
-            return 0.0
-        return 100.0  # From 0 to any value is 100% increase
+    if old_value is None or new_value is None or old_value == 0:
+        return None
     
     return round(((new_value - old_value) / old_value) * 100, 2)
 
 
+def get_price(model: dict[str, Any], field: str) -> Optional[float]:
+    """Read a price. Old snapshots stored variable prices as -1000000."""
+    price = model.get("pricing", {}).get(field)
+    return None if price is None or price < 0 else price
+
+
+def is_same_price(old_model: dict[str, Any], new_model: dict[str, Any], field: str) -> bool:
+    """
+    Compare a price between two snapshots of a model.
+    
+    Two snapshots of the same format are compared exactly. Across the change
+    from 4 to 6 decimals, prices are the same if the old one can be the rounded
+    form of the new one.
+    """
+    old_price = get_price(old_model, field)
+    new_price = get_price(new_model, field)
+    
+    if old_price == new_price:
+        return True
+    if old_price is None or new_price is None:
+        return False
+    
+    # Old snapshots hold whichever time-of-day price applied at that moment
+    if new_model["pricing"].get("time_varying") and "time_varying" not in old_model["pricing"]:
+        return True
+    
+    is_format_change = ("price_status" in old_model) != ("price_status" in new_model)
+    return is_format_change and abs(new_price - old_price) <= LEGACY_ROUNDING_ERROR
+
+
+def has_schedule_switch(old_model: dict[str, Any], new_model: dict[str, Any]) -> bool:
+    """Check if a model gained or lost time-of-day prices (we list the peak)."""
+    old_value = old_model.get("pricing", {}).get("time_varying")
+    new_value = new_model.get("pricing", {}).get("time_varying")
+    return old_value is not None and new_value is not None and old_value != new_value
+
+
+def sort_key(change: Change) -> tuple:
+    """Order: price changes by size, then new, removed and other changes."""
+    is_price = change.change_type in (ChangeType.PRICE_INCREASE, ChangeType.PRICE_DECREASE)
+    group = 0 if is_price else {
+        ChangeType.NEW_MODEL: 1,
+        ChangeType.REMOVED_MODEL: 2
+    }.get(change.change_type, 3)
+    
+    size = abs(change.percent_change) if is_price and change.percent_change is not None else -1
+    return (group, -size, change.model_id, change.field or "")
+
+
 def detect_price_changes(
     old_data: dict[str, Any],
-    new_data: dict[str, Any]
+    new_data: dict[str, Any],
+    detected_at: Optional[str] = None
 ) -> list[Change]:
     """
     Compare each model's pricing between old and new data.
     
     Detects:
-    - price_increase: Input or output price went up
-    - price_decrease: Input or output price went down
+    - price_increase / price_decrease: Input or output price moved
+    - pricing_change: A price became variable, or stopped being variable
     - new_model: Model exists in new but not old
     - removed_model: Model exists in old but not new
+    - context_change: Context window changed
     
     Args:
         old_data: Previous prices.json content
         new_data: Current prices.json content
+        detected_at: ISO timestamp for the changes, defaults to now
         
     Returns:
-        List of detected changes
+        List of detected changes in a deterministic order
     """
     changes: list[Change] = []
-    now = datetime.now(timezone.utc).isoformat()
+    now = detected_at or datetime.now(timezone.utc).isoformat()
+    price_fields = ("input_per_million", "output_per_million")
     
     old_models = old_data.get("models", {})
     new_models = new_data.get("models", {})
     
-    old_model_ids = set(old_models.keys())
-    new_model_ids = set(new_models.keys())
-    
     # Detect new models
-    for model_id in new_model_ids - old_model_ids:
-        new_model = new_models[model_id]
-        pricing = new_model.get("pricing", {})
+    for model_id in new_models.keys() - old_models.keys():
         changes.append(Change(
             model_id=model_id,
             change_type=ChangeType.NEW_MODEL,
             field="model",
-            old_value=None,
-            new_value={
-                "input_per_million": pricing.get("input_per_million"),
-                "output_per_million": pricing.get("output_per_million")
-            },
+            new_value={field: get_price(new_models[model_id], field) for field in price_fields},
             detected_at=now
         ))
     
     # Detect removed models
-    for model_id in old_model_ids - new_model_ids:
-        old_model = old_models[model_id]
-        pricing = old_model.get("pricing", {})
+    for model_id in old_models.keys() - new_models.keys():
         changes.append(Change(
             model_id=model_id,
             change_type=ChangeType.REMOVED_MODEL,
             field="model",
-            old_value={
-                "input_per_million": pricing.get("input_per_million"),
-                "output_per_million": pricing.get("output_per_million")
-            },
-            new_value=None,
+            old_value={field: get_price(old_models[model_id], field) for field in price_fields},
             detected_at=now
         ))
     
-    # Detect price changes for existing models
-    for model_id in old_model_ids & new_model_ids:
+    # Detect changes of existing models
+    for model_id in old_models.keys() & new_models.keys():
         old_model = old_models[model_id]
         new_model = new_models[model_id]
         
-        old_pricing = old_model.get("pricing", {})
-        new_pricing = new_model.get("pricing", {})
-        
-        # Check input price
-        old_input = old_pricing.get("input_per_million", 0)
-        new_input = new_pricing.get("input_per_million", 0)
-        
-        if old_input != new_input:
-            percent = calculate_percent_change(old_input, new_input)
-            change_type = ChangeType.PRICE_INCREASE if new_input > old_input else ChangeType.PRICE_DECREASE
+        for field in price_fields:
+            if is_same_price(old_model, new_model, field):
+                continue
+            
+            old_price = get_price(old_model, field)
+            new_price = get_price(new_model, field)
+            percent = calculate_percent_change(old_price, new_price)
+            if old_price is None or new_price is None:
+                change_type = ChangeType.PRICING_CHANGE
+            elif has_schedule_switch(old_model, new_model):
+                # Peak price against all-day price: not comparable
+                change_type, percent = ChangeType.PRICING_CHANGE, None
+            elif new_price > old_price:
+                change_type = ChangeType.PRICE_INCREASE
+            else:
+                change_type = ChangeType.PRICE_DECREASE
+            
             changes.append(Change(
                 model_id=model_id,
                 change_type=change_type,
-                field="input_per_million",
-                old_value=old_input,
-                new_value=new_input,
-                percent_change=percent,
-                detected_at=now
-            ))
-        
-        # Check output price
-        old_output = old_pricing.get("output_per_million", 0)
-        new_output = new_pricing.get("output_per_million", 0)
-        
-        if old_output != new_output:
-            percent = calculate_percent_change(old_output, new_output)
-            change_type = ChangeType.PRICE_INCREASE if new_output > old_output else ChangeType.PRICE_DECREASE
-            changes.append(Change(
-                model_id=model_id,
-                change_type=change_type,
-                field="output_per_million",
-                old_value=old_output,
-                new_value=new_output,
+                field=field,
+                old_value=old_price,
+                new_value=new_price,
                 percent_change=percent,
                 detected_at=now
             ))
         
         # Check context window changes
-        old_context = old_model.get("context_window", 0)
-        new_context = new_model.get("context_window", 0)
+        old_context = old_model.get("context_window") or 0
+        new_context = new_model.get("context_window") or 0
         
-        if old_context != new_context and (old_context > 0 or new_context > 0):
+        if old_context != new_context:
             changes.append(Change(
                 model_id=model_id,
                 change_type=ChangeType.CONTEXT_CHANGE,
                 field="context_window",
                 old_value=old_context,
                 new_value=new_context,
-                percent_change=calculate_percent_change(old_context, new_context) if old_context > 0 else None,
+                percent_change=calculate_percent_change(old_context, new_context),
                 detected_at=now
             ))
     
-    return changes
+    return sorted(changes, key=sort_key)
 
 
-def generate_changelog(changes: list[Change]) -> Changelog:
+def generate_changelog(
+    changes: list[Change],
+    generated_at: Optional[str] = None,
+    compared_to: Optional[str] = None
+) -> dict[str, Any]:
     """
-    Create changelog object with summary statistics.
+    Create the JSON-ready changelog with summary statistics.
     
     Args:
         changes: List of detected changes
+        generated_at: ISO timestamp, defaults to now
+        compared_to: Date of the older snapshot, for daily changelogs
         
     Returns:
         Complete changelog with summary
@@ -281,34 +309,69 @@ def generate_changelog(changes: list[Change]) -> Changelog:
         else:
             summary.other_changes += 1
     
-    return Changelog(
-        generated_at=datetime.now(timezone.utc).isoformat(),
+    changelog = Changelog(
+        generated_at=generated_at or datetime.now(timezone.utc).isoformat(),
+        compared_to=compared_to,
         changes=changes,
         summary=summary
-    )
+    ).model_dump(mode="json")
+    
+    if compared_to is None:
+        del changelog["compared_to"]
+    return changelog
 
 
-def save_history_snapshot(prices_data: dict[str, Any]) -> Path:
+def collect_undelivered(now: datetime) -> list[dict[str, Any]]:
     """
-    Save current prices to history directory.
+    Collect changes that some alert channel has not received yet.
     
-    File is saved as: data/history/YYYY/MM/DD.json
-    
-    Args:
-        prices_data: Current prices.json content
-        
-    Returns:
-        Path to saved file
+    latest.json is about to be replaced, so its changes would be lost to every
+    channel that failed. Entries are oldest first and name the channels that
+    already have them.
     """
-    now = datetime.now(timezone.utc)
-    year = str(now.year)
-    month = f"{now.month:02d}"
-    day = f"{now.day:02d}"
+    latest_path = CHANGELOG_DIR / "latest.json"
+    if not latest_path.exists():
+        return []
     
-    history_path = HISTORY_DIR / year / month / f"{day}.json"
-    save_json(history_path, prices_data)
+    latest = load_json(latest_path)
+    if latest.get("notified") is True:
+        return []
     
-    return history_path
+    sent = latest.get("notified_channels", [])
+    entries = [
+        {**entry, "notified_channels": sorted({*entry.get("notified_channels", []), *sent})}
+        for entry in latest.get("undelivered", [])
+    ]
+    entries.append({
+        "generated_at": latest["generated_at"],
+        "changes": latest.get("changes", []),
+        "notified_channels": sorted(sent)
+    })
+    return [
+        entry for entry in entries
+        if entry["changes"] and now - datetime.fromisoformat(entry["generated_at"]) <= ALERT_RETRY_WINDOW
+    ]
+
+
+def has_unsent_changes(now: datetime) -> bool:
+    """Check if latest.json holds recent changes whose alert never went out."""
+    latest_path = CHANGELOG_DIR / "latest.json"
+    if not latest_path.exists():
+        return False
+    
+    latest = load_json(latest_path)
+    if not latest.get("changes") or latest.get("notified") is True:
+        return False
+    
+    return now - datetime.fromisoformat(latest["generated_at"]) <= ALERT_RETRY_WINDOW
+
+
+def write_github_output(has_changes: bool) -> None:
+    """Tell later GitHub Actions steps whether there is something to alert on."""
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as f:
+            f.write(f"has_changes={str(has_changes).lower()}\n")
 
 
 def main() -> bool:
@@ -317,92 +380,94 @@ def main() -> bool:
     
     Workflow:
     1. Load current prices.json
-    2. Find most recent historical snapshot
-    3. Compare and detect changes
-    4. If changes found, save changelog
-    5. Save current prices to history
+    2. Compare with the newest snapshot: latest.json, if anything changed
+    3. Compare with the newest snapshot of an earlier day: today's changelog
+    4. Save current prices to history, replacing today's earlier snapshot
+    5. Report has_changes to GitHub Actions
     
     Returns:
-        True if changes were detected, False otherwise
+        True if there are changes to alert on, False otherwise
+        
+    Raises:
+        FileNotFoundError: If prices.json is missing
+        ValueError: If prices.json contains no models
     """
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    
     print("=" * 60)
     print("LLM Price Tracker - Change Detection")
-    print(f"Started at: {datetime.now(timezone.utc).isoformat()}")
+    print(f"Started at: {now.isoformat()}")
     print("=" * 60)
     
     # Load current data
     print("\n📂 Loading current prices...")
-    current_path = CURRENT_DIR / "prices.json"
+    current_data = load_json(CURRENT_DIR / "prices.json")
+    if not current_data.get("models"):
+        raise ValueError("prices.json contains no models")
+    print(f"✓ Loaded current prices: {len(current_data['models'])} models")
     
-    if not current_path.exists():
-        print("❌ No current prices.json found. Run normalize.py first.")
-        return False
+    # Find the snapshots to compare with
+    print("\n🔍 Looking for previous snapshots...")
+    snapshots = [(day, path) for day, path in list_snapshots() if day <= today]
+    earlier_days = [(day, path) for day, path in snapshots if day < today]
     
-    current_data = load_json(current_path)
-    print(f"✓ Loaded current prices: {current_data.get('metadata', {}).get('total_models', 0)} models")
+    run_changes: list[Change] = []
     
-    # Find previous snapshot
-    print("\n🔍 Looking for previous snapshot...")
-    previous_path = find_previous_snapshot()
-    
-    has_changes = False
-    
-    if previous_path is None:
-        # First run - no changes to detect
+    if not snapshots:
         print("ℹ First run detected - no changes to compare")
     else:
-        # Load previous and detect changes
-        previous_data = load_json(previous_path)
-        print(f"✓ Loaded previous: {previous_data.get('metadata', {}).get('total_models', 0)} models")
+        # Changes since the previous run, for alerts
+        previous_path = snapshots[-1][1]
+        print(f"✓ Previous run: {previous_path}")
+        run_changes = detect_price_changes(load_json(previous_path), current_data, now.isoformat())
         
-        print("\n🔄 Detecting changes...")
-        changes = detect_price_changes(previous_data, current_data)
-        
-        if changes:
-            has_changes = True
-            changelog = generate_changelog(changes)
-            
-            print(f"\n📊 Changes detected:")
-            print(f"   Price increases: {changelog.summary.price_increases}")
-            print(f"   Price decreases: {changelog.summary.price_decreases}")
-            print(f"   New models: {changelog.summary.new_models}")
-            print(f"   Removed models: {changelog.summary.removed_models}")
-            print(f"   Other changes: {changelog.summary.other_changes}")
-            
-            # Save changelog
-            print("\n💾 Saving changelog...")
-            CHANGELOG_DIR.mkdir(parents=True, exist_ok=True)
-            
-            changelog_dict = changelog.model_dump()
-            
-            # Convert enum values to strings for JSON serialization
-            for change in changelog_dict["changes"]:
-                if isinstance(change["change_type"], ChangeType):
-                    change["change_type"] = change["change_type"].value
-            
-            save_json(CHANGELOG_DIR / "latest.json", changelog_dict)
-            
-            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            save_json(CHANGELOG_DIR / f"{today}.json", changelog_dict)
+        if run_changes:
+            changelog = generate_changelog(run_changes, now.isoformat())
+            print(f"📊 Changes since the previous run: {changelog['summary']}")
+            undelivered = collect_undelivered(now)
+            if undelivered:
+                print(f"ℹ Keeping {len(undelivered)} earlier alert(s) that were not delivered everywhere")
+                changelog["undelivered"] = undelivered
+            save_json(CHANGELOG_DIR / "latest.json", changelog)
         else:
-            print("✓ No price changes detected")
+            print("✓ No changes since the previous run")
+    
+    if earlier_days:
+        # Net changes of the day, recomputed on every run
+        baseline_day, baseline_path = earlier_days[-1]
+        if baseline_path == snapshots[-1][1]:
+            day_changes = run_changes
+        else:
+            day_changes = detect_price_changes(load_json(baseline_path), current_data, now.isoformat())
+        
+        day_path = CHANGELOG_DIR / f"{today}.json"
+        # An empty file is only needed to clear changes that were reverted today
+        if day_changes or day_path.exists():
+            changelog = generate_changelog(day_changes, now.isoformat(), str(baseline_day))
+            print(f"📊 Net changes today since {baseline_day}: {changelog['summary']}")
+            save_json(day_path, changelog)
     
     # Save current to history
     print("\n📁 Saving to history...")
-    history_path = save_history_snapshot(current_data)
+    save_json(HISTORY_DIR / f"{today:%Y/%m/%d}.json", current_data, compact=True)
+    
+    has_changes = bool(run_changes)
+    if not has_changes and has_unsent_changes(now):
+        print("ℹ The last alert was not sent - asking for a retry")
+        has_changes = True
+    write_github_output(has_changes)
     
     print("\n" + "=" * 60)
-    if has_changes:
-        print("✅ Change detection completed - CHANGES FOUND!")
-    else:
-        print("✅ Change detection completed - no changes")
+    print(f"✅ Change detection completed - has_changes={str(has_changes).lower()}")
     print("=" * 60)
     
     return has_changes
 
 
 if __name__ == "__main__":
-    result = main()
-    # Exit with code 0 if changes detected (for GitHub Actions to continue with alerts)
-    # This is inverted because we want to trigger alerts when changes exist
-    sys.exit(0 if result else 0)  # Always exit 0 to not fail the workflow
+    try:
+        main()
+    except Exception as e:
+        print(f"❌ Change detection failed: {e!r}")
+        sys.exit(1)
