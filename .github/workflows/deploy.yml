@@ -8,6 +8,8 @@ on:
       - 'website/**'
       - 'data/**'
       - 'scripts/generate_site.py'
+      - '.github/workflows/deploy.yml'
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -22,26 +24,34 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          # data/history is large and the site does not need it
+          sparse-checkout: |
+            scripts
+            data/current
+            data/changelog
+            images
+            website
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: pip install httpx pydantic
-
       - name: Generate site
         run: python scripts/generate_site.py
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
 
+      # v4 leaves out dotfiles such as website/.env.test
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: './website'
 
@@ -50,6 +60,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
