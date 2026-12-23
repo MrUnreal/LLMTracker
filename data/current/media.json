@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:39:26.076895+00:00",
+  "generated_at": "2026-12-23T22:52:44.109283+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -37070,31 +37070,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.06,
+          "price": 0.09,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.11,
+          "price": 0.165,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.14,
+          "price": 0.21,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.205,
+          "price": 0.3075,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.06,
+          "price": 0.09,
           "variant": "720p"
         }
       ],
@@ -37110,31 +37110,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.06,
+          "price": 0.09,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.11,
+          "price": 0.165,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.14,
+          "price": 0.21,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.205,
+          "price": 0.3075,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.06,
+          "price": 0.09,
           "variant": "720p"
         }
       ],
@@ -37150,31 +37150,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.065,
+          "price": 0.0975,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.115,
+          "price": 0.1725,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.15,
+          "price": 0.225,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.22,
+          "price": 0.33,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.065,
+          "price": 0.0975,
           "variant": "720p"
         }
       ],
@@ -37274,31 +37274,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.05,
+          "price": 0.075,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.1,
+          "price": 0.15,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.13,
+          "price": 0.195,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.195,
+          "price": 0.2925,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.05,
+          "price": 0.075,
           "variant": "720p"
         }
       ],
@@ -37314,31 +37314,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.05,
+          "price": 0.075,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.1,
+          "price": 0.15,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.13,
+          "price": 0.195,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.195,
+          "price": 0.2925,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.05,
+          "price": 0.075,
           "variant": "720p"
         }
       ],
@@ -37354,31 +37354,31 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.055,
+          "price": 0.0825,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.105,
+          "price": 0.1575,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.14,
+          "price": 0.21,
           "variant": "2k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.21,
+          "price": 0.315,
           "variant": "4k"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.055,
+          "price": 0.0825,
           "variant": "720p"
         }
       ],
@@ -38020,12 +38020,44 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "fal_ai/meshy/t3-preview/text-to-3d": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/meshy/t3-preview/text-to-3d",
+      "display_name": "Meshy / T3 Preview / Text To 3d",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "generation",
+          "side": "output",
+          "price": 0.8,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "fal_ai/meshy/t3-preview/image-to-3d": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/meshy/t3-preview/image-to-3d",
+      "display_name": "Meshy / T3 Preview / Image To 3d",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "generation",
+          "side": "output",
+          "price": 0.8,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1915,
+    "total_models": 1917,
     "types": {
-      "image_generation": 1058,
+      "image_generation": 1060,
       "video": 558,
       "audio": 208,
       "search": 24,
