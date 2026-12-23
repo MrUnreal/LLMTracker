@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:54:37.715222+00:00",
+  "generated_at": "2026-12-23T13:39:26.076895+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -2085,6 +2085,54 @@
       "deprecation_date": "2027-03-01",
       "source": "litellm"
     },
+    "qwencloud/qwen-image-2.0": {
+      "provider": "qwencloud",
+      "model_id": "qwencloud/qwen-image-2.0",
+      "display_name": "Qwen Image 2.0",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.035,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "qwencloud/qwen-image-2.0-pro": {
+      "provider": "qwencloud",
+      "model_id": "qwencloud/qwen-image-2.0-pro",
+      "display_name": "Qwen Image 2.0 Pro",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.075,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "qwencloud/qwen-image-3.0": {
+      "provider": "qwencloud",
+      "model_id": "qwencloud/qwen-image-3.0",
+      "display_name": "Qwen Image 3.0",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.03,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
     "qwencloud/wan3.0-video": {
       "provider": "qwencloud",
       "model_id": "qwencloud/wan3.0-video",
@@ -2418,6 +2466,54 @@
           "side": "output",
           "price": 0.15,
           "variant": "1080p"
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "qwen_ai_platform/qwen-image-2.0": {
+      "provider": "qwen_ai_platform",
+      "model_id": "qwen_ai_platform/qwen-image-2.0",
+      "display_name": "Qwen Image 2.0",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.028671,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "qwen_ai_platform/qwen-image-2.0-pro": {
+      "provider": "qwen_ai_platform",
+      "model_id": "qwen_ai_platform/qwen-image-2.0-pro",
+      "display_name": "Qwen Image 2.0 Pro",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.071676,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "qwen_ai_platform/qwen-image-3.0": {
+      "provider": "qwen_ai_platform",
+      "model_id": "qwen_ai_platform/qwen-image-3.0",
+      "display_name": "Qwen Image 3.0",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.024754,
+          "variant": null
         }
       ],
       "deprecation_date": null,
@@ -37927,9 +38023,9 @@
     }
   },
   "metadata": {
-    "total_models": 1909,
+    "total_models": 1915,
     "types": {
-      "image_generation": 1052,
+      "image_generation": 1058,
       "video": 558,
       "audio": 208,
       "search": 24,
