@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:58:20.524751+00:00",
+  "generated_at": "2026-12-24T13:44:42.346581+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -3602,7 +3602,13 @@
         {
           "unit": "query",
           "side": "input",
-          "price": 0.005,
+          "price": 0.007,
+          "variant": null
+        },
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.007,
           "variant": "0-25 results"
         },
         {
@@ -3610,6 +3616,86 @@
           "side": "input",
           "price": 0.025,
           "variant": "26-100 results"
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "exa_ai/search-lite": {
+      "provider": "exa_ai",
+      "model_id": "exa_ai/search-lite",
+      "display_name": "Search Lite",
+      "model_type": "search",
+      "prices": [
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.004,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "exa_ai/search-instant": {
+      "provider": "exa_ai",
+      "model_id": "exa_ai/search-instant",
+      "display_name": "Search Instant",
+      "model_type": "search",
+      "prices": [
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.004,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "exa_ai/search-deep": {
+      "provider": "exa_ai",
+      "model_id": "exa_ai/search-deep",
+      "display_name": "Search Deep",
+      "model_type": "search",
+      "prices": [
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.012,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "exa_ai/search-deep-lite": {
+      "provider": "exa_ai",
+      "model_id": "exa_ai/search-deep-lite",
+      "display_name": "Search Deep Lite",
+      "model_type": "search",
+      "prices": [
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.012,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "exa_ai/search-deep-reasoning": {
+      "provider": "exa_ai",
+      "model_id": "exa_ai/search-deep-reasoning",
+      "display_name": "Search Deep Reasoning",
+      "model_type": "search",
+      "prices": [
+        {
+          "unit": "query",
+          "side": "input",
+          "price": 0.015,
+          "variant": null
         }
       ],
       "deprecation_date": null,
@@ -38209,12 +38295,12 @@
     }
   },
   "metadata": {
-    "total_models": 1918,
+    "total_models": 1923,
     "types": {
       "image_generation": 1060,
       "video": 559,
       "audio": 208,
-      "search": 24,
+      "search": 29,
       "ocr": 22,
       "rerank": 17,
       "realtime": 15,
