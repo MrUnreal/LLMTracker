@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:52:44.109283+00:00",
+  "generated_at": "2026-12-24T05:58:20.524751+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -18956,6 +18956,24 @@
           "side": "output",
           "price": 0.15,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.3,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -18972,6 +18990,24 @@
           "side": "output",
           "price": 0.15,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.3,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -18988,6 +19024,30 @@
           "side": "output",
           "price": 0.08,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.06,
+          "variant": "0.5k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.08,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.12,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.16,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -19004,6 +19064,30 @@
           "side": "output",
           "price": 0.08,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.06,
+          "variant": "0.5k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.08,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.12,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.16,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -22054,6 +22138,30 @@
           "side": "output",
           "price": 0.08,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.06,
+          "variant": "0.5k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.08,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.12,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.16,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -22070,6 +22178,24 @@
           "side": "output",
           "price": 0.15,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.15,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.3,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -33292,19 +33418,19 @@
         {
           "unit": "second",
           "side": "output",
-          "price": 0.1,
+          "price": 0.03,
           "variant": null
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.4,
+          "price": 0.24,
           "variant": "1080p"
         },
         {
           "unit": "second",
           "side": "output",
-          "price": 0.2,
+          "price": 0.06,
           "variant": "720p"
         }
       ],
@@ -38052,13 +38178,41 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "fal_ai/kling/v4.5-preview/reference-to-video": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/kling/v4.5-preview/reference-to-video",
+      "display_name": "Kling / V4.5 Preview / Reference To Video",
+      "model_type": "video",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.246,
+          "variant": null
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.246,
+          "variant": "1080p"
+        },
+        {
+          "unit": "second",
+          "side": "output",
+          "price": 0.066,
+          "variant": "480p"
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1917,
+    "total_models": 1918,
     "types": {
       "image_generation": 1060,
-      "video": 558,
+      "video": 559,
       "audio": 208,
       "search": 24,
       "ocr": 22,
