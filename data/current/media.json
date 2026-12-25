@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:48:56.081946+00:00",
+  "generated_at": "2026-12-25T05:53:06.674416+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -33518,6 +33518,42 @@
           "side": "output",
           "price": 0.06,
           "variant": "720p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 0.15,
+          "variant": "5s/540p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 0.3,
+          "variant": "5s/720p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 1.2,
+          "variant": "5s/1080p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 0.45,
+          "variant": "10s/540p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 0.9,
+          "variant": "10s/720p"
+        },
+        {
+          "unit": "video",
+          "side": "output",
+          "price": 3.6,
+          "variant": "10s/1080p"
         }
       ],
       "deprecation_date": null,
@@ -37791,6 +37827,38 @@
       "deprecation_date": "2027-02-19",
       "source": "litellm"
     },
+    "azure/gpt-live-1.2": {
+      "provider": "azure",
+      "model_id": "azure/gpt-live-1.2",
+      "display_name": "GPT Live 1.2",
+      "model_type": "realtime",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 0.0008333333333,
+          "variant": null
+        }
+      ],
+      "deprecation_date": "2027-06-22",
+      "source": "litellm"
+    },
+    "azure/eu/gpt-live-1.2": {
+      "provider": "azure",
+      "model_id": "azure/eu/gpt-live-1.2",
+      "display_name": "Eu / GPT Live 1.2",
+      "model_type": "realtime",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 0.001,
+          "variant": null
+        }
+      ],
+      "deprecation_date": "2027-06-22",
+      "source": "litellm"
+    },
     "gpt-live-1.2": {
       "provider": "openai",
       "model_id": "gpt-live-1.2",
@@ -38360,18 +38428,178 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "opencode/gpt-transcribe": {
+      "provider": "opencode",
+      "model_id": "opencode/gpt-transcribe",
+      "display_name": "GPT Transcribe",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 7.5e-05,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/grok-voice-transcribe-2.0": {
+      "provider": "opencode",
+      "model_id": "opencode/grok-voice-transcribe-2.0",
+      "display_name": "Grok Voice Transcribe 2.0",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 2.777833333e-05,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/grok-voice-tts-1.0": {
+      "provider": "opencode",
+      "model_id": "opencode/grok-voice-tts-1.0",
+      "display_name": "Grok Voice Tts 1.0",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "character_million",
+          "side": "input",
+          "price": 15.0,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/kokoro-82m": {
+      "provider": "opencode",
+      "model_id": "opencode/kokoro-82m",
+      "display_name": "Kokoro 82m",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "character_million",
+          "side": "input",
+          "price": 0.99,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/sonic-3": {
+      "provider": "opencode",
+      "model_id": "opencode/sonic-3",
+      "display_name": "Sonic 3",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "character_million",
+          "side": "input",
+          "price": 65.0,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/voxtral-mini-transcribe-3": {
+      "provider": "opencode",
+      "model_id": "opencode/voxtral-mini-transcribe-3",
+      "display_name": "Voxtral Mini Transcribe 3",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 5.833333333e-05,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/voxtral-small-transcribe-3": {
+      "provider": "opencode",
+      "model_id": "opencode/voxtral-small-transcribe-3",
+      "display_name": "Voxtral Small Transcribe 3",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 6.666666667e-05,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/voxtral-tts-3": {
+      "provider": "opencode",
+      "model_id": "opencode/voxtral-tts-3",
+      "display_name": "Voxtral Tts 3",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "character_million",
+          "side": "input",
+          "price": 13.0,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/whisper-large-v3": {
+      "provider": "opencode",
+      "model_id": "opencode/whisper-large-v3",
+      "display_name": "Whisper Large V3",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 7.5e-06,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "opencode/whisper-large-v3-turbo": {
+      "provider": "opencode",
+      "model_id": "opencode/whisper-large-v3-turbo",
+      "display_name": "Whisper Large V3 Turbo",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 3.333333333e-06,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1925,
+    "total_models": 1937,
     "types": {
       "image_generation": 1060,
       "video": 561,
-      "audio": 208,
+      "audio": 218,
       "search": 29,
       "ocr": 22,
+      "realtime": 17,
       "rerank": 17,
-      "realtime": 15,
       "embedding": 6,
       "chat": 5,
       "decisions": 1,
