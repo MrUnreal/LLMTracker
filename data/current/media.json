@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T22:48:41.902384+00:00",
+  "generated_at": "2026-12-26T05:46:31.027196+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -12901,118 +12901,6 @@
         }
       ],
       "deprecation_date": null,
-      "source": "litellm"
-    },
-    "soniox/stt-rt-v5": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-v5",
-      "display_name": "Stt Rt V5",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": "2026-12-15",
-      "source": "litellm"
-    },
-    "soniox/stt-rt-v6": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-v6",
-      "display_name": "Stt Rt V6",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": null,
-      "source": "litellm"
-    },
-    "soniox/stt-rt-preview": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-preview",
-      "display_name": "Stt Rt Preview",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": null,
-      "source": "litellm"
-    },
-    "soniox/stt-rt-preview-v2": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-preview-v2",
-      "display_name": "Stt Rt Preview V2",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": "2025-10-31",
-      "source": "litellm"
-    },
-    "soniox/stt-rt-v3": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-v3",
-      "display_name": "Stt Rt V3",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": "2026-02-28",
-      "source": "litellm"
-    },
-    "soniox/stt-rt-v3-preview": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-v3-preview",
-      "display_name": "Stt Rt V3 Preview",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": null,
-      "source": "litellm"
-    },
-    "soniox/stt-rt-v4": {
-      "provider": "soniox",
-      "model_id": "soniox/stt-rt-v4",
-      "display_name": "Stt Rt V4",
-      "model_type": "audio",
-      "prices": [
-        {
-          "unit": "second",
-          "side": "input",
-          "price": 3.333e-05,
-          "variant": null
-        }
-      ],
-      "deprecation_date": "2026-06-30",
       "source": "litellm"
     },
     "zoom_ai/add-on/diarization": {
@@ -38591,11 +38479,11 @@
     }
   },
   "metadata": {
-    "total_models": 1937,
+    "total_models": 1930,
     "types": {
       "image_generation": 1060,
       "video": 561,
-      "audio": 218,
+      "audio": 211,
       "search": 29,
       "ocr": 22,
       "realtime": 17,
