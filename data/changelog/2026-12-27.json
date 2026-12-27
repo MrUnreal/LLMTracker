@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:05:49.818929+00:00",
+  "generated_at": "2026-12-27T22:10:56.417511+00:00",
   "compared_to": "2026-12-26",
   "changes": [
     {
@@ -9,7 +9,7 @@
       "old_value": 0.15,
       "new_value": 0.6,
       "percent_change": 300.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "tencent/hy4.1-flash:tee",
@@ -18,7 +18,7 @@
       "old_value": 0.6,
       "new_value": 2.4,
       "percent_change": 300.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "google/gemma-3-27b-it",
@@ -27,7 +27,16 @@
       "old_value": 0.16,
       "new_value": 0.45,
       "percent_change": 181.25,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.04,
+      "new_value": 0.098,
+      "percent_change": 145.0,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "z-ai/glm-5.1",
@@ -36,7 +45,7 @@
       "old_value": 3.036,
       "new_value": 6.2,
       "percent_change": 104.22,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "z-ai/glm-5.1",
@@ -45,7 +54,16 @@
       "old_value": 0.966,
       "new_value": 1.95,
       "percent_change": 101.86,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "embed-multilingual-light-v3.0",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 100.0,
+      "new_value": 0.1,
+      "percent_change": -99.9,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "amazon/ergo-1.0:tee",
@@ -54,7 +72,7 @@
       "old_value": 2.65,
       "new_value": 5.05,
       "percent_change": 90.57,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "amazon/ergo-1.0:tee",
@@ -63,7 +81,7 @@
       "old_value": 0.85,
       "new_value": 1.6,
       "percent_change": 88.24,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "z-ai/glm-5.1:tee",
@@ -72,7 +90,7 @@
       "old_value": 1.25,
       "new_value": 1.95,
       "percent_change": 56.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "z-ai/glm-5.1:tee",
@@ -81,7 +99,7 @@
       "old_value": 4.0,
       "new_value": 6.2,
       "percent_change": 55.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "moonshotai/kimi-k3.1-pro:tee",
@@ -90,7 +108,7 @@
       "old_value": 2.0,
       "new_value": 2.7,
       "percent_change": 35.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "moonshotai/kimi-k3.1-pro:tee",
@@ -99,7 +117,7 @@
       "old_value": 10.0,
       "new_value": 13.5,
       "percent_change": 35.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "~moonshotai/kimi-pro-latest:tee",
@@ -108,7 +126,7 @@
       "old_value": 2.0,
       "new_value": 2.7,
       "percent_change": 35.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "~moonshotai/kimi-pro-latest:tee",
@@ -117,7 +135,7 @@
       "old_value": 10.0,
       "new_value": 13.5,
       "percent_change": 35.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "qwen/qwen3.8-27b",
@@ -126,25 +144,7 @@
       "old_value": 0.06,
       "new_value": 0.04,
       "percent_change": -33.33,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.151,
-      "new_value": 0.115,
-      "percent_change": -23.84,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.026,
-      "new_value": 0.02,
-      "percent_change": -23.08,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "qwen/qwen3.8-27b",
@@ -153,16 +153,34 @@
       "old_value": 1.96,
       "new_value": 2.3,
       "percent_change": 17.35,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.026,
+      "new_value": 0.023,
+      "percent_change": -11.54,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.151,
+      "new_value": 0.135,
+      "percent_change": -10.6,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "amazon/ergo-1.0:batch",
       "change_type": "price_increase",
       "field": "output_per_million",
       "old_value": 1.286,
-      "new_value": 1.466,
-      "percent_change": 14.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "new_value": 1.337,
+      "percent_change": 3.97,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "meta/muse-glimmer-1.5",
@@ -171,16 +189,7 @@
       "old_value": 0.3,
       "new_value": 0.29,
       "percent_change": -3.33,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
-    },
-    {
-      "model_id": "amazon/ergo-1.0:batch",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.5,
-      "new_value": 0.485,
-      "percent_change": -3.0,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "google/gemma-4-31b-it:tee",
@@ -189,7 +198,16 @@
       "old_value": 0.296,
       "new_value": 0.29,
       "percent_change": -2.03,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.3,
+      "new_value": 0.294,
+      "percent_change": -2.0,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "google/gemma-4-31b-it:tee",
@@ -198,7 +216,7 @@
       "old_value": 0.096,
       "new_value": 0.095,
       "percent_change": -1.04,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "deepseek/deepseek-v3.2:tee",
@@ -210,7 +228,7 @@
         "output_per_million": 4.7
       },
       "percent_change": null,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "meta/muse-glimmer-1.5:tee",
@@ -222,7 +240,7 @@
         "output_per_million": 1.2
       },
       "percent_change": null,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     },
     {
       "model_id": "openai/gpt-oss-120b:tee",
@@ -234,13 +252,145 @@
         "output_per_million": 0.5
       },
       "percent_change": null,
-      "detected_at": "2026-12-27T13:05:49.818929+00:00"
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/gemini-decision-1",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/gemini-decision-2",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/gpt-6-luna-decision",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.1,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/jev-1.13",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.042,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/jev-1.14",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.042,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "opencode/jev-1.16",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.021,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "perplexity/anthropic/claude-opus-5-6",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 4.0,
+        "output_per_million": 20.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "perplexity/google/gemini-helium",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 1.5,
+        "output_per_million": 7.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "perplexity/guardian-1-decider",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.02,
+        "output_per_million": 0.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "perplexity/openai/gpt-6.3-astra",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 8.0,
+        "output_per_million": 40.0
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
+    },
+    {
+      "model_id": "perplexity/perplexity/hydra-1-flash",
+      "change_type": "new_model",
+      "field": "model",
+      "old_value": null,
+      "new_value": {
+        "input_per_million": 0.15,
+        "output_per_million": 0.5
+      },
+      "percent_change": null,
+      "detected_at": "2026-12-27T22:10:56.417511+00:00"
     }
   ],
   "summary": {
-    "price_increases": 15,
-    "price_decreases": 7,
-    "new_models": 3,
+    "price_increases": 16,
+    "price_decreases": 8,
+    "new_models": 14,
     "removed_models": 0,
     "other_changes": 0
   }
