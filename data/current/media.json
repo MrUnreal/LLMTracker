@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:35:30.159319+00:00",
+  "generated_at": "2026-12-29T01:48:54.385301+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -31828,10 +31828,22 @@
           "variant": null
         },
         {
-          "unit": "megapixel",
+          "unit": "image",
           "side": "output",
-          "price": 0.04577636719,
-          "variant": null
+          "price": 0.048,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.1,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.607,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
@@ -31958,10 +31970,22 @@
           "variant": null
         },
         {
-          "unit": "megapixel",
+          "unit": "image",
           "side": "output",
-          "price": 0.04577636719,
-          "variant": null
+          "price": 0.048,
+          "variant": "1k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.1,
+          "variant": "2k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.607,
+          "variant": "4k"
         }
       ],
       "deprecation_date": null,
