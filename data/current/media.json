@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:48:54.385301+00:00",
+  "generated_at": "2026-12-29T14:56:42.827826+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -8766,6 +8766,12 @@
           "side": "input",
           "price": 70.0,
           "variant": null
+        },
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 0.00011,
+          "variant": null
         }
       ],
       "deprecation_date": null,
@@ -8797,6 +8803,22 @@
           "unit": "character_million",
           "side": "input",
           "price": 70.0,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "gradium/stt-translate": {
+      "provider": "gradium",
+      "model_id": "gradium/stt-translate",
+      "display_name": "Stt Translate",
+      "model_type": "audio",
+      "prices": [
+        {
+          "unit": "second",
+          "side": "input",
+          "price": 0.000165,
           "variant": null
         }
       ],
@@ -31830,6 +31852,12 @@
         {
           "unit": "image",
           "side": "output",
+          "price": 0.07,
+          "variant": "1.5k"
+        },
+        {
+          "unit": "image",
+          "side": "output",
           "price": 0.048,
           "variant": "1k"
         },
@@ -31968,6 +31996,12 @@
           "side": "output",
           "price": 0.048,
           "variant": null
+        },
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.07,
+          "variant": "1.5k"
         },
         {
           "unit": "image",
@@ -38500,14 +38534,62 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "fal_ai/krea/v2/large/image-to-image": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/krea/v2/large/image-to-image",
+      "display_name": "Krea / V2 / Large / Image To Image",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.06,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "fal_ai/krea/v2/medium/image-to-image": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/krea/v2/medium/image-to-image",
+      "display_name": "Krea / V2 / Medium / Image To Image",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.03,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "fal_ai/krea/v2/medium/turbo/image-to-image": {
+      "provider": "fal_ai",
+      "model_id": "fal_ai/krea/v2/medium/turbo/image-to-image",
+      "display_name": "Krea / V2 / Medium / Turbo / Image To Image",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.015,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1930,
+    "total_models": 1934,
     "types": {
-      "image_generation": 1060,
+      "image_generation": 1063,
       "video": 561,
-      "audio": 211,
+      "audio": 212,
       "search": 29,
       "ocr": 22,
       "realtime": 17,
