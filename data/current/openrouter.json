@@ -1,6 +1,6 @@
 {
   "source": "openrouter",
-  "fetched_at": "2026-12-29T14:56:42.009736+00:00",
+  "fetched_at": "2026-12-29T23:30:46.692749+00:00",
   "api_url": "https://openrouter.ai/api/v1/models",
   "model_count": 491,
   "data": [
@@ -4389,8 +4389,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000005",
-        "completion": "0.000001337",
+        "prompt": "0.000000489",
+        "completion": "0.000001467",
         "input_cache_read": "0.000000015"
       },
       "top_provider": {
@@ -11437,9 +11437,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015",
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075",
         "overrides": [
           {
             "utc_start": 1500,
@@ -30187,9 +30187,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000062",
-        "completion": "0.00000242",
-        "input_cache_read": "0.00000014"
+        "prompt": "0.000000065",
+        "completion": "0.0000052",
+        "input_cache_read": "0.000000055"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -36455,7 +36455,7 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000089",
+        "prompt": "0.00000087894",
         "completion": "0.0000015069",
         "input_cache_read": "0.0000002"
       },
@@ -36469,6 +36469,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_completion_tokens",
         "max_tokens",
         "min_p",
@@ -36485,6 +36486,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "default_parameters": {
@@ -37865,9 +37867,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.000000225",
-        "input_cache_read": "0.0000000375"
+        "prompt": "0.00000006375",
+        "completion": "0.00000019125",
+        "input_cache_read": "0.000000031875"
       },
       "top_provider": {
         "context_length": 262144,
@@ -38140,9 +38142,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000083",
-        "completion": "0.000000139",
-        "input_cache_read": "0.000000042"
+        "prompt": "0.000000103",
+        "completion": "0.000000173",
+        "input_cache_read": "0.000000052"
       },
       "top_provider": {
         "context_length": 262144,

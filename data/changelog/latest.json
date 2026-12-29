@@ -1,134 +1,104 @@
 {
-  "generated_at": "2026-12-29T14:56:43.272573+00:00",
+  "generated_at": "2026-12-29T23:30:47.546341+00:00",
   "changes": [
     {
-      "model_id": "thinkingmachines/inkling-2-small",
+      "model_id": "z-ai/glm-5.2",
       "change_type": "price_increase",
       "field": "output_per_million",
+      "old_value": 2.42,
+      "new_value": 5.2,
+      "percent_change": 114.88,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "z-ai/glm-5.2",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.62,
+      "new_value": 0.065,
+      "percent_change": -89.52,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "google/gemma-4-31b-it",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 0.139,
+      "new_value": 0.173,
+      "percent_change": 24.46,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "google/gemma-4-31b-it",
+      "change_type": "price_increase",
+      "field": "input_per_million",
+      "old_value": 0.083,
+      "new_value": 0.103,
+      "percent_change": 24.1,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
+      "old_value": 0.075,
+      "new_value": 0.06375,
+      "percent_change": -15.0,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "change_type": "price_decrease",
+      "field": "output_per_million",
+      "old_value": 0.225,
+      "new_value": 0.19125,
+      "percent_change": -15.0,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "amazon/ergo-1.0:batch",
+      "change_type": "price_increase",
+      "field": "output_per_million",
+      "old_value": 1.337,
+      "new_value": 1.467,
+      "percent_change": 9.72,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
+    },
+    {
+      "model_id": "amazon/ergo-1.0:batch",
+      "change_type": "price_decrease",
+      "field": "input_per_million",
       "old_value": 0.5,
-      "new_value": 1.5,
-      "percent_change": 200.0,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
+      "new_value": 0.489,
+      "percent_change": -2.2,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
     },
     {
-      "model_id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.023,
-      "new_value": 0.038,
-      "percent_change": 65.22,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1214",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.1,
-      "new_value": 0.06,
-      "percent_change": -40.0,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "~deepseek/deepseek-flash-latest",
-      "change_type": "price_decrease",
-      "field": "output_per_million",
-      "old_value": 0.1,
-      "new_value": 0.06,
-      "percent_change": -40.0,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "thinkingmachines/inkling-2-small",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.15,
-      "new_value": 0.19,
-      "percent_change": 26.67,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "model_id": "deepseek/deepseek-v4-pro",
       "change_type": "price_decrease",
       "field": "input_per_million",
-      "old_value": 0.02,
-      "new_value": 0.015,
-      "percent_change": -25.0,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
+      "old_value": 0.89,
+      "new_value": 0.87894,
+      "percent_change": -1.24,
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
     },
     {
-      "model_id": "~deepseek/deepseek-flash-latest",
-      "change_type": "price_decrease",
-      "field": "input_per_million",
-      "old_value": 0.02,
-      "new_value": 0.015,
-      "percent_change": -25.0,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "google/gemma-4-26b-a4b-it",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.06375,
-      "new_value": 0.075,
-      "percent_change": 17.65,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "google/gemma-4-26b-a4b-it",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.19125,
-      "new_value": 0.225,
-      "percent_change": 17.65,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "google/gemma-4-31b-it",
-      "change_type": "price_increase",
-      "field": "output_per_million",
-      "old_value": 0.133,
-      "new_value": 0.139,
-      "percent_change": 4.51,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "google/gemma-4-31b-it",
-      "change_type": "price_increase",
-      "field": "input_per_million",
-      "old_value": 0.08,
-      "new_value": 0.083,
-      "percent_change": 3.75,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "databricks/system.ai.claude-fable-5-1-pre-efs-zdr",
+      "model_id": "oathbreaker/oathbreaker-hy4.1-flash",
       "change_type": "new_model",
       "field": "model",
       "old_value": null,
       "new_value": {
-        "input_per_million": 9.99999,
-        "output_per_million": 50.00002
+        "input_per_million": 0.16,
+        "output_per_million": 0.48
       },
       "percent_change": null,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
-    },
-    {
-      "model_id": "databricks/system.ai.claude-fable-5-2-pre-efs-zdr",
-      "change_type": "new_model",
-      "field": "model",
-      "old_value": null,
-      "new_value": {
-        "input_per_million": 8.00002,
-        "output_per_million": 40.00003
-      },
-      "percent_change": null,
-      "detected_at": "2026-12-29T14:56:43.272573+00:00"
+      "detected_at": "2026-12-29T23:30:47.546341+00:00"
     }
   ],
   "summary": {
-    "price_increases": 7,
-    "price_decreases": 4,
-    "new_models": 2,
+    "price_increases": 4,
+    "price_decreases": 5,
+    "new_models": 1,
     "removed_models": 0,
     "other_changes": 0
   }
