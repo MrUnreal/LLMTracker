@@ -1,6 +1,6 @@
 {
   "source": "openrouter",
-  "fetched_at": "2026-12-30T14:12:36.420936+00:00",
+  "fetched_at": "2026-12-30T23:34:47.729476+00:00",
   "api_url": "https://openrouter.ai/api/v1/models",
   "model_count": 491,
   "data": [
@@ -4591,8 +4591,8 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000496",
-        "completion": "0.000001451",
+        "prompt": "0.000000458",
+        "completion": "0.000001338",
         "input_cache_read": "0.000000015"
       },
       "top_provider": {
@@ -11674,9 +11674,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015",
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075",
         "overrides": [
           {
             "utc_start": 1500,
@@ -19448,9 +19448,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.00000005",
-        "completion": "0.00000024",
-        "input_cache_read": "0.000000018"
+        "prompt": "0.00000013",
+        "completion": "0.00000059",
+        "input_cache_read": "0.000000002"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -36816,9 +36816,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.0000009",
-        "completion": "0.0000017",
-        "input_cache_read": "0.00000008"
+        "prompt": "0.00000089908",
+        "completion": "0.00000179816",
+        "input_cache_read": "0.00000007448"
       },
       "top_provider": {
         "context_length": 1048576,
@@ -38501,9 +38501,9 @@
         "instruct_type": null
       },
       "pricing": {
-        "prompt": "0.000000061",
-        "completion": "0.000000103",
-        "input_cache_read": "0.000000031"
+        "prompt": "0.000000087",
+        "completion": "0.000000146",
+        "input_cache_read": "0.000000044"
       },
       "top_provider": {
         "context_length": 262144,
