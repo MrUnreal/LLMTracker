@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:30:47.256860+00:00",
+  "generated_at": "2026-12-30T06:10:38.175817+00:00",
   "models": {
     "azure/gpt-realtime-translate-2026-05-06": {
       "provider": "azure",
@@ -38582,12 +38582,60 @@
       ],
       "deprecation_date": null,
       "source": "litellm"
+    },
+    "replicate/ideogram-ai/ideogram-v4-turbo": {
+      "provider": "replicate",
+      "model_id": "replicate/ideogram-ai/ideogram-v4-turbo",
+      "display_name": "Ideogram AI / Ideogram V4 Turbo",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.03,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "replicate/recraft-ai/recraft-v4-styles": {
+      "provider": "replicate",
+      "model_id": "replicate/recraft-ai/recraft-v4-styles",
+      "display_name": "Recraft AI / Recraft V4 Styles",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.035,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
+    },
+    "replicate/recraft-ai/recraft-v4-styles-svg": {
+      "provider": "replicate",
+      "model_id": "replicate/recraft-ai/recraft-v4-styles-svg",
+      "display_name": "Recraft AI / Recraft V4 Styles Svg",
+      "model_type": "image_generation",
+      "prices": [
+        {
+          "unit": "image",
+          "side": "output",
+          "price": 0.05,
+          "variant": null
+        }
+      ],
+      "deprecation_date": null,
+      "source": "litellm"
     }
   },
   "metadata": {
-    "total_models": 1934,
+    "total_models": 1937,
     "types": {
-      "image_generation": 1063,
+      "image_generation": 1066,
       "video": 561,
       "audio": 212,
       "search": 29,
